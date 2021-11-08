@@ -3327,7 +3327,7 @@ void display_combo()
 {
 	static unsigned long temp_combo;
 	static unsigned char i;
-
+	static unsigned char digit;
 	temp_combo = combo_count; //cur_score;
 
 	// clear out any old score.
@@ -3336,7 +3336,7 @@ void display_combo()
 	i = 0;
 	while (temp_combo != 0)
 	{
-		unsigned char digit = temp_combo % 10;
+		digit = temp_combo % 10;
 		one_vram_buffer('0' + digit, get_ppu_addr(cur_nt, (28 << 3) - (i << 3), (8 << 3)));
 
 		temp_combo = temp_combo / 10;
@@ -3349,7 +3349,7 @@ void display_highscore()
 {
 	static unsigned long temp_score;
 	static unsigned char i;
-
+	static unsigned char digit;
 	temp_score = high_scores[attack_style];
 
 	// clear out any old score.
@@ -3358,7 +3358,7 @@ void display_highscore()
 	i = 0;
 	while (temp_score != 0)
 	{
-		unsigned char digit = temp_score % 10;
+		digit = temp_score % 10;
 		one_vram_buffer('0' + digit, get_ppu_addr(0, (23 << 3) - (i << 3), 27 << 3));
 
 		temp_score = temp_score / 10;
@@ -3373,7 +3373,7 @@ void display_level()
 	// comparing it to lines (eg. lines is 80, level is 8).
 	static unsigned char temp_level;
 	static unsigned char i;
-
+	static unsigned char digit;
 	temp_level = cur_level;
 	i = 0;
 
@@ -3384,7 +3384,7 @@ void display_level()
 
 	while (temp_level != 0)
 	{
-		unsigned char digit = temp_level % 10;
+		digit = temp_level % 10;
 		one_vram_buffer('0' + digit, get_ppu_addr(cur_nt, (6 << 3) - (i << 3), 9 << 3));
 
 		temp_level = temp_level / 10;
