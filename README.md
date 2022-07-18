@@ -6,16 +6,15 @@ Details on the game, along with downloads (for the original game, not including 
 
 For the NES version containing the changes below, see [main.nes](game/main.nes)
 
-For the NES version containing the changes below including having the Ghost Piece.
-(NOTE: there may be some slow down and flickering due to exceeding the NES sprite limitation), see [main-ghost.nes](game/main-ghost.nes)
-
 Differences from the original:
 1. The use of SRS rotation system (https://tetris.fandom.com/wiki/SRS) instead of Nintendo Rotation System - Right Handed version (https://harddrop.com/wiki/Nintendo_Rotation_System) used in Tetris (NES) with the added Wall Kick. So you are now able to do T-Spins with Twists.
 2. T-Spin, Combo, Back to Back Tetris, Perfect Clear: score is calculated
 3. Soft Drop adds 1 per line to score, and Hard Drop add 2 points per line to score.
 4. T-Spin triple plays Tetris sound with the shake 
 5. Can hold a piece using SELECT button (you lose the ability to taunt the Kraken though 😢)
-6. A secret song can be played
+6. Ghost Piece is shown
+7. Lock delay added to make spinning easier
+8. A secret song can be played
 
 # COMPILING
 

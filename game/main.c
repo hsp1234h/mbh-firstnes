@@ -1122,7 +1122,7 @@ void main(void)
 			{
 				--hit_reaction_remaining;
 			}
-
+			
 			if (row_to_clear >= 0)
 			{
 
@@ -1172,13 +1172,17 @@ void main(void)
 			{
 				movement();
 			}
+			
 
 			//PROFILE_POKE(PROF_B);
 
 			draw_gameplay_sprites(1);
 
 			//PROFILE_POKE(PROF_W);
-
+			if (lock_delay_remaining != 0)
+			{
+				--lock_delay_remaining;
+			}
 			if (attack_style == ATTACK_ON_TIME && attack_queue_ticks_remaining != 0)
 			{
 				--attack_queue_ticks_remaining;
@@ -1835,13 +1839,13 @@ void draw_gameplay_sprites(unsigned char draw_cluster)
 
 void movement(void)
 {
-	static unsigned char hard_drop_performed, old_is_last_rotate;
+	static unsigned char hard_drop_performed, old_is_last_rotate, old_lock_delay_remaining;
 
 	hit = 0;
 	temp_fall_frame_counter = 0;
 	old_x = 0;
 	delay_lock_skip = 0;
-
+	
 	if (start_delay_remaining == 0)
 	{
 		--fall_frame_counter;
@@ -1903,10 +1907,14 @@ void movement(void)
 	if (pad_all_new & PAD_A)
 	{
 		rotate_cur_cluster(1);
+		old_lock_delay_remaining = lock_delay_remaining;
+		lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 	}
 	else if (pad_all_new & PAD_B)
 	{
 		rotate_cur_cluster(-1);
+		old_lock_delay_remaining = lock_delay_remaining;
+		lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 	}
 
 	if (horz_button_delay > 0)
@@ -1929,6 +1937,9 @@ void movement(void)
 		cur_block.x += 1;
 		old_is_last_rotate = is_last_rotate;
 		is_last_rotate = 0;
+		old_lock_delay_remaining = lock_delay_remaining;
+		lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
+		
 		// }
 		// else
 		// {
@@ -1955,6 +1966,8 @@ void movement(void)
 						  // }
 		old_is_last_rotate = is_last_rotate;
 		is_last_rotate = 0;
+		old_lock_delay_remaining = lock_delay_remaining;
+		lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 	}
 
 	// Only check for collision if we actually moved horz.
@@ -1964,6 +1977,7 @@ void movement(void)
 	{
 		cur_block.x = old_x;
 		is_last_rotate = old_is_last_rotate;
+		lock_delay_remaining = old_lock_delay_remaining;
 		// This pains me, but I am NOT implementing this fix for the NES version to avoid
 		// complicating high scores ("which version did you get the score on!?").
 #if VS_SYS_ENABLED
@@ -2014,6 +2028,8 @@ void movement(void)
 				}
 				old_is_last_rotate = is_last_rotate;
 				is_last_rotate = 0;
+				old_lock_delay_remaining = lock_delay_remaining;
+				lock_delay_remaining = 0;
 				display_score();
 				// No delay lock on hard drops.
 				delay_lock_skip = 1;
@@ -2065,6 +2081,8 @@ void movement(void)
 			cur_score += 1;
 			old_is_last_rotate = is_last_rotate;
 			is_last_rotate = 0;
+			old_lock_delay_remaining = lock_delay_remaining;
+			lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 			//display_score();
 		}
 
@@ -2111,11 +2129,13 @@ void movement(void)
 
 		// Move it above the collided tile.
 		cur_block.y -= 1;
-		if (delay_lock_remaining == 0 || delay_lock_skip)
+		if ((delay_lock_remaining == 0 || delay_lock_skip) && lock_delay_remaining == 0)
 		{
 			hit = 1;
 			is_last_rotate = old_is_last_rotate;
 			delay_lock_remaining = -1;
+			old_lock_delay_remaining = lock_delay_remaining;
+			lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 		}
 	}
 	else
@@ -2134,6 +2154,7 @@ void movement(void)
 		display_combo();
 	}
 	//PROFILE_POKE(0x1e); //none
+	//lock_delay_remaining--;
 }
 
 unsigned char check_tspin()
@@ -2271,7 +2292,7 @@ void put_cur_cluster()
 		//PROFILE_POKE(0x3f); //red
 		// hide the sprite while we work.
 		cur_block.y = 255;
-
+		//lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 		// We want to hid the sprite that just landed.
 		// TODO: Shouldn't this only be if we clear a line?
 		oam_set(0);
@@ -2433,7 +2454,7 @@ unsigned char find_ghost_delta_y()
 	}
 
 #if DEBUG_ENABLED
-	debug_display_number(cur_block.x + local_ix + x, 1);
+	debug_display_number(lock_delay_remaining, 1);
 #endif
 
 	i = (cur_block.x + local_ix + x);
