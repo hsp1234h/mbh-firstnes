@@ -2048,6 +2048,7 @@ void movement(void)
 			fall_frame_counter = MIN(fall_frame_counter, 1);
 			cur_score += 1;
 			is_last_rotate = 0;
+			old_is_last_rotate = 0;
 			old_lock_delay_remaining = lock_delay_remaining;
 			lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 			//display_score();

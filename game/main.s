@@ -10,7 +10,7 @@
 	.importzp	sp, sreg, regsave, regbank
 	.importzp	tmp1, tmp2, tmp3, tmp4, ptr1, ptr2, ptr3, ptr4
 	.macpack	longbranch
-	.dbg		file, "main.c", 108483, 1658312870
+	.dbg		file, "main.c", 108511, 1658313502
 	.dbg		file, "LIB/neslib.h", 9361, 1658312613
 	.dbg		file, "LIB/nesdoug.h", 6862, 1658312613
 	.dbg		file, "BG/game_area.h", 4059, 1658312613
@@ -3536,30 +3536,30 @@ _metasprite_tentacle_title:
 	.byte	$91
 	.byte	$01
 	.byte	$80
-L15EE:
+L15F0:
 	.byte	$42,$2D,$51,$55,$49,$54,$20,$20,$20,$20,$00
-L15DA:
+L15DC:
 	.byte	$47,$41,$4D,$45,$20,$4F,$56,$45,$52,$21,$00
-L15E4:
+L15E6:
 	.byte	$41,$2D,$52,$45,$53,$54,$41,$52,$54,$20,$00
-L19B0:
+L19B2:
 	.byte	$20,$20,$30,$30,$30,$30,$30,$00
-L16C2:
+L16C4:
 	.byte	$30,$30,$30,$30,$30,$30,$30,$00
-L17E0:
+L17E2:
 	.byte	$20,$20,$20,$20,$20,$00
-L17D5:
+L17D7:
 	.byte	$54,$53,$50,$49,$4E,$00
-L181A:
+L181C:
 	.byte	$43,$4C,$45,$41,$52,$00
-L177D	:=	L17E0+0
-L17C8:
+L177F	:=	L17E2+0
+L17CA:
 	.byte	$42,$54,$42,$2D,$54,$00
-L1772	:=	L17D5+0
-L169C	:=	L15EE+7
-L19F1	:=	L19B0+4
-L1A16	:=	L19B0+4
-L16E8	:=	L19B0+5
+L1774	:=	L17D7+0
+L169E	:=	L15F0+7
+L19F3	:=	L19B2+4
+L1A18	:=	L19B2+4
+L16EA	:=	L19B2+5
 
 .segment	"BSS"
 
@@ -3748,25 +3748,25 @@ _is_last_rotate:
 ;
 ; {
 ;
-	.dbg	line, "main.c", 2568
+	.dbg	line, "main.c", 2569
 	jsr     pusha
 ;
 ; for (i = n - 1; i > 0; i--)
 ;
-	.dbg	line, "main.c", 2572
+	.dbg	line, "main.c", 2573
 	jsr     decsp1
 	ldy     #$01
 	lda     (sp),y
 	sec
 	sbc     #$01
 	dey
-L1B6A:	sta     (sp),y
+L1B6C:	sta     (sp),y
 	lda     (sp),y
-	beq     L13B3
+	beq     L13B5
 ;
 ; unsigned char j = rand() % (i + 1);
 ;
-	.dbg	line, "main.c", 2575
+	.dbg	line, "main.c", 2576
 	jsr     _rand
 	jsr     pushax
 	ldy     #$02
@@ -3774,14 +3774,14 @@ L1B6A:	sta     (sp),y
 	lda     (sp),y
 	clc
 	adc     #$01
-	bcc     L13BD
+	bcc     L13BF
 	inx
-L13BD:	jsr     tosumodax
+L13BF:	jsr     tosumodax
 	jsr     pusha
 ;
 ; swap(&arr[i], &arr[j]);
 ;
-	.dbg	line, "main.c", 2578
+	.dbg	line, "main.c", 2579
 	ldy     #$01
 	lda     (sp),y
 	clc
@@ -3809,22 +3809,22 @@ L13BD:	jsr     tosumodax
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2579
+	.dbg	line, "main.c", 2580
 	jsr     incsp1
 ;
 ; for (i = n - 1; i > 0; i--)
 ;
-	.dbg	line, "main.c", 2572
+	.dbg	line, "main.c", 2573
 	ldy     #$00
 	lda     (sp),y
 	sec
 	sbc     #$01
-	jmp     L1B6A
+	jmp     L1B6C
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2580
-L13B3:	jmp     incsp4
+	.dbg	line, "main.c", 2581
+L13B5:	jmp     incsp4
 	.dbg	line
 
 .endproc
@@ -3847,12 +3847,12 @@ L13B3:	jmp     incsp4
 ;
 ; {
 ;
-	.dbg	line, "main.c", 2583
+	.dbg	line, "main.c", 2584
 	jsr     pushax
 ;
 ; unsigned char temp = *a;
 ;
-	.dbg	line, "main.c", 2584
+	.dbg	line, "main.c", 2585
 	ldy     #$03
 	lda     (sp),y
 	sta     ptr1+1
@@ -3865,7 +3865,7 @@ L13B3:	jmp     incsp4
 ;
 ; *a = *b;
 ;
-	.dbg	line, "main.c", 2585
+	.dbg	line, "main.c", 2586
 	ldy     #$06
 	jsr     pushwysp
 	ldy     #$04
@@ -3880,7 +3880,7 @@ L13B3:	jmp     incsp4
 ;
 ; *b = temp;
 ;
-	.dbg	line, "main.c", 2586
+	.dbg	line, "main.c", 2587
 	ldy     #$02
 	lda     (sp),y
 	sta     ptr1+1
@@ -3893,7 +3893,7 @@ L13B3:	jmp     incsp4
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2587
+	.dbg	line, "main.c", 2588
 	jmp     incsp5
 	.dbg	line
 
@@ -3911,9 +3911,9 @@ L13B3:	jmp     incsp4
 
 .segment	"BSS"
 
-L1ADF:
+L1AE1:
 	.res	1,$00
-L1AE0:
+L1AE2:
 	.res	1,$00
 
 .segment	"CODE"
@@ -3921,156 +3921,37 @@ L1AE0:
 ;
 ; can_hold_cluster = 0;
 ;
-	.dbg	line, "main.c", 4144
+	.dbg	line, "main.c", 4145
 	lda     #$00
 	sta     _can_hold_cluster
 ;
 ; if (held_cluster_id == NULL_CLUSTER) //Nothing is held
 ;
-	.dbg	line, "main.c", 4146
+	.dbg	line, "main.c", 4147
 	lda     _held_cluster_id
 	cmp     #$FF
-	bne     L1B73
+	bne     L1B75
 ;
 ; held_cluster_id = cur_cluster.id;
-;
-	.dbg	line, "main.c", 4149
-	lda     _cur_cluster+21
-	sta     _held_cluster_id
-;
-; held_cluster_rot = cur_rot;
 ;
 	.dbg	line, "main.c", 4150
-	lda     _cur_rot
-	sta     _held_cluster_rot
-;
-; memcpy(held_cluster_def, cluster_defs_classic[held_cluster_id], (4 * 4));
-;
-	.dbg	line, "main.c", 4151
-	lda     #<(_held_cluster_def)
-	ldx     #>(_held_cluster_def)
-	jsr     pushax
-	ldx     #$00
-	lda     _held_cluster_id
-	asl     a
-	bcc     L1B70
-	inx
-	clc
-L1B70:	adc     #<(_cluster_defs_classic)
-	sta     ptr1
-	txa
-	adc     #>(_cluster_defs_classic)
-	sta     ptr1+1
-	ldy     #$01
-	lda     (ptr1),y
-	tax
-	dey
-	lda     (ptr1),y
-	jsr     pushax
-	ldx     #$00
-	lda     #$10
-	jsr     _memcpy
-;
-; spawn_new_cluster();
-;
-	.dbg	line, "main.c", 4154
-	jsr     _spawn_new_cluster
-;
-; can_hold_cluster = 1;
-;
-	.dbg	line, "main.c", 4155
-	lda     #$01
-	sta     _can_hold_cluster
-;
-; else
-;
-	.dbg	line, "main.c", 4157
-	jmp     L1B74
-;
-; staging_cluster_id = held_cluster_id;
-;
-	.dbg	line, "main.c", 4160
-L1B73:	lda     _held_cluster_id
-	sta     _staging_cluster_id
-;
-; staging_cluster_rot = held_cluster_rot;
-;
-	.dbg	line, "main.c", 4161
-	lda     _held_cluster_rot
-	sta     _staging_cluster_rot
-;
-; held_cluster_id = cur_cluster.id;
-;
-	.dbg	line, "main.c", 4164
 	lda     _cur_cluster+21
 	sta     _held_cluster_id
 ;
 ; held_cluster_rot = cur_rot;
 ;
-	.dbg	line, "main.c", 4165
+	.dbg	line, "main.c", 4151
 	lda     _cur_rot
 	sta     _held_cluster_rot
 ;
 ; memcpy(held_cluster_def, cluster_defs_classic[held_cluster_id], (4 * 4));
 ;
-	.dbg	line, "main.c", 4166
+	.dbg	line, "main.c", 4152
 	lda     #<(_held_cluster_def)
 	ldx     #>(_held_cluster_def)
 	jsr     pushax
 	ldx     #$00
 	lda     _held_cluster_id
-	asl     a
-	bcc     L1B71
-	inx
-	clc
-L1B71:	adc     #<(_cluster_defs_classic)
-	sta     ptr1
-	txa
-	adc     #>(_cluster_defs_classic)
-	sta     ptr1+1
-	ldy     #$01
-	lda     (ptr1),y
-	tax
-	dey
-	lda     (ptr1),y
-	jsr     pushax
-	ldx     #$00
-	lda     #$10
-	jsr     _memcpy
-;
-; cur_cluster.id = staging_cluster_id; //id
-;
-	.dbg	line, "main.c", 4169
-	lda     _staging_cluster_id
-	sta     _cur_cluster+21
-;
-; cur_rot = staging_cluster_rot;
-;
-	.dbg	line, "main.c", 4170
-	lda     _staging_cluster_rot
-	sta     _cur_rot
-;
-; cur_block.x = 3; // Reset the block.
-;
-	.dbg	line, "main.c", 4171
-	lda     #$03
-	sta     _cur_block
-;
-; cur_block.y = cluster_offsets[staging_cluster_id];
-;
-	.dbg	line, "main.c", 4172
-	ldy     _staging_cluster_id
-	lda     _cluster_offsets,y
-	sta     _cur_block+1
-;
-; memcpy(cur_cluster.def, cluster_defs_classic[staging_cluster_id], 4 * 4); //cluster_defs_classic[id]
-;
-	.dbg	line, "main.c", 4173
-	lda     #<(_cur_cluster+4)
-	ldx     #>(_cur_cluster+4)
-	jsr     pushax
-	ldx     #$00
-	lda     _staging_cluster_id
 	asl     a
 	bcc     L1B72
 	inx
@@ -4090,9 +3971,128 @@ L1B72:	adc     #<(_cluster_defs_classic)
 	lda     #$10
 	jsr     _memcpy
 ;
-; memcpy(cur_cluster.layout, cur_cluster.def[cur_rot], 4);
+; spawn_new_cluster();
+;
+	.dbg	line, "main.c", 4155
+	jsr     _spawn_new_cluster
+;
+; can_hold_cluster = 1;
+;
+	.dbg	line, "main.c", 4156
+	lda     #$01
+	sta     _can_hold_cluster
+;
+; else
+;
+	.dbg	line, "main.c", 4158
+	jmp     L1B76
+;
+; staging_cluster_id = held_cluster_id;
+;
+	.dbg	line, "main.c", 4161
+L1B75:	lda     _held_cluster_id
+	sta     _staging_cluster_id
+;
+; staging_cluster_rot = held_cluster_rot;
+;
+	.dbg	line, "main.c", 4162
+	lda     _held_cluster_rot
+	sta     _staging_cluster_rot
+;
+; held_cluster_id = cur_cluster.id;
+;
+	.dbg	line, "main.c", 4165
+	lda     _cur_cluster+21
+	sta     _held_cluster_id
+;
+; held_cluster_rot = cur_rot;
+;
+	.dbg	line, "main.c", 4166
+	lda     _cur_rot
+	sta     _held_cluster_rot
+;
+; memcpy(held_cluster_def, cluster_defs_classic[held_cluster_id], (4 * 4));
+;
+	.dbg	line, "main.c", 4167
+	lda     #<(_held_cluster_def)
+	ldx     #>(_held_cluster_def)
+	jsr     pushax
+	ldx     #$00
+	lda     _held_cluster_id
+	asl     a
+	bcc     L1B73
+	inx
+	clc
+L1B73:	adc     #<(_cluster_defs_classic)
+	sta     ptr1
+	txa
+	adc     #>(_cluster_defs_classic)
+	sta     ptr1+1
+	ldy     #$01
+	lda     (ptr1),y
+	tax
+	dey
+	lda     (ptr1),y
+	jsr     pushax
+	ldx     #$00
+	lda     #$10
+	jsr     _memcpy
+;
+; cur_cluster.id = staging_cluster_id; //id
+;
+	.dbg	line, "main.c", 4170
+	lda     _staging_cluster_id
+	sta     _cur_cluster+21
+;
+; cur_rot = staging_cluster_rot;
+;
+	.dbg	line, "main.c", 4171
+	lda     _staging_cluster_rot
+	sta     _cur_rot
+;
+; cur_block.x = 3; // Reset the block.
+;
+	.dbg	line, "main.c", 4172
+	lda     #$03
+	sta     _cur_block
+;
+; cur_block.y = cluster_offsets[staging_cluster_id];
+;
+	.dbg	line, "main.c", 4173
+	ldy     _staging_cluster_id
+	lda     _cluster_offsets,y
+	sta     _cur_block+1
+;
+; memcpy(cur_cluster.def, cluster_defs_classic[staging_cluster_id], 4 * 4); //cluster_defs_classic[id]
 ;
 	.dbg	line, "main.c", 4174
+	lda     #<(_cur_cluster+4)
+	ldx     #>(_cur_cluster+4)
+	jsr     pushax
+	ldx     #$00
+	lda     _staging_cluster_id
+	asl     a
+	bcc     L1B74
+	inx
+	clc
+L1B74:	adc     #<(_cluster_defs_classic)
+	sta     ptr1
+	txa
+	adc     #>(_cluster_defs_classic)
+	sta     ptr1+1
+	ldy     #$01
+	lda     (ptr1),y
+	tax
+	dey
+	lda     (ptr1),y
+	jsr     pushax
+	ldx     #$00
+	lda     #$10
+	jsr     _memcpy
+;
+; memcpy(cur_cluster.layout, cur_cluster.def[cur_rot], 4);
+;
+	.dbg	line, "main.c", 4175
 	lda     #<(_cur_cluster)
 	ldx     #>(_cur_cluster)
 	jsr     pushax
@@ -4113,25 +4113,25 @@ L1B72:	adc     #<(_cluster_defs_classic)
 ;
 ; cur_cluster.sprite = cluster_sprites[staging_cluster_id]; //cluster_sprites[id]
 ;
-	.dbg	line, "main.c", 4175
+	.dbg	line, "main.c", 4176
 	ldy     _staging_cluster_id
 	lda     _cluster_sprites,y
 	sta     _cur_cluster+20
 ;
 ; local_iy = 0;
 ;
-	.dbg	line, "main.c", 4179
-L1B74:	lda     #$00
+	.dbg	line, "main.c", 4180
+L1B76:	lda     #$00
 	sta     _local_iy
 ;
 ; local_ix = 0;
 ;
-	.dbg	line, "main.c", 4180
+	.dbg	line, "main.c", 4181
 	sta     _local_ix
 ;
 ; local_t = cluster_sprites[held_cluster_id];
 ;
-	.dbg	line, "main.c", 4181
+	.dbg	line, "main.c", 4182
 	ldy     _held_cluster_id
 	sta     _local_t+1
 	lda     _cluster_sprites,y
@@ -4139,18 +4139,18 @@ L1B74:	lda     #$00
 ;
 ; delay(1);
 ;
-	.dbg	line, "main.c", 4184
+	.dbg	line, "main.c", 4185
 	lda     #$01
 	jsr     _delay
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 4185
+	.dbg	line, "main.c", 4186
 	jsr     _clear_vram_buffer
 ;
 ; multi_vram_buffer_horz(empty_row_hold, 4, get_ppu_addr(cur_nt, 220, 32));
 ;
-	.dbg	line, "main.c", 4188
+	.dbg	line, "main.c", 4189
 	jsr     decsp3
 	lda     #<(_empty_row_hold)
 	ldy     #$01
@@ -4174,7 +4174,7 @@ L1B74:	lda     #$00
 ;
 ; multi_vram_buffer_horz(empty_row_hold, 4, get_ppu_addr(cur_nt, 220, 40));
 ;
-	.dbg	line, "main.c", 4189
+	.dbg	line, "main.c", 4190
 	jsr     decsp3
 	lda     #<(_empty_row_hold)
 	ldy     #$01
@@ -4198,18 +4198,18 @@ L1B74:	lda     #$00
 ;
 ; delay(1);
 ;
-	.dbg	line, "main.c", 4191
+	.dbg	line, "main.c", 4192
 	lda     #$01
 	jsr     _delay
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 4192
+	.dbg	line, "main.c", 4193
 	jsr     _clear_vram_buffer
 ;
 ; multi_vram_buffer_horz(empty_row_hold, 4, get_ppu_addr(cur_nt, 220, 48));
 ;
-	.dbg	line, "main.c", 4194
+	.dbg	line, "main.c", 4195
 	jsr     decsp3
 	lda     #<(_empty_row_hold)
 	ldy     #$01
@@ -4233,7 +4233,7 @@ L1B74:	lda     #$00
 ;
 ; multi_vram_buffer_horz(empty_row_hold_sky, 4, get_ppu_addr(cur_nt, 220, 56));
 ;
-	.dbg	line, "main.c", 4195
+	.dbg	line, "main.c", 4196
 	jsr     decsp3
 	lda     #<(_empty_row_hold_sky)
 	ldy     #$01
@@ -4257,22 +4257,22 @@ L1B74:	lda     #$00
 ;
 ; for (l = 0; l < 4; ++l)
 ;
-	.dbg	line, "main.c", 4197
+	.dbg	line, "main.c", 4198
 	lda     #$00
-	sta     L1ADF
-L1B75:	lda     L1ADF
+	sta     L1AE1
+L1B77:	lda     L1AE1
 	cmp     #$04
-	bcc     L1B7E
+	bcc     L1B80
 ;
 ; }
 ;
-	.dbg	line, "main.c", 4210
+	.dbg	line, "main.c", 4211
 	rts
 ;
 ; m = held_cluster_def[held_cluster_rot][l];
 ;
-	.dbg	line, "main.c", 4200
-L1B7E:	ldx     #$00
+	.dbg	line, "main.c", 4201
+L1B80:	ldx     #$00
 	lda     _held_cluster_rot
 	jsr     aslax2
 	clc
@@ -4281,27 +4281,27 @@ L1B7E:	ldx     #$00
 	txa
 	adc     #>(_held_cluster_def)
 	sta     ptr1+1
-	ldy     L1ADF
+	ldy     L1AE1
 	lda     (ptr1),y
-	sta     L1AE0
+	sta     L1AE2
 ;
 ; local_ix = morton_compact_one_by_one(m >> 0); //index_to_x_lookup[j];
 ;
-	.dbg	line, "main.c", 4203
+	.dbg	line, "main.c", 4204
 	jsr     _morton_compact_one_by_one
 	sta     _local_ix
 ;
 ; local_iy = morton_compact_one_by_one(m >> 1); //index_to_y_lookup[j];
 ;
-	.dbg	line, "main.c", 4204
-	lda     L1AE0
+	.dbg	line, "main.c", 4205
+	lda     L1AE2
 	lsr     a
 	jsr     _morton_compact_one_by_one
 	sta     _local_iy
 ;
 ; one_vram_buffer(local_t, get_ppu_addr(cur_nt,
 ;
-	.dbg	line, "main.c", 4206
+	.dbg	line, "main.c", 4207
 	lda     _local_t
 	jsr     pusha
 	jsr     decsp2
@@ -4311,7 +4311,7 @@ L1B7E:	ldx     #$00
 ;
 ; 220 + (local_ix << 3),
 ;
-	.dbg	line, "main.c", 4207
+	.dbg	line, "main.c", 4208
 	lda     _local_ix
 	asl     a
 	asl     a
@@ -4323,21 +4323,21 @@ L1B7E:	ldx     #$00
 ;
 ; 32 - ((held_cluster_id == SQUARE_CLUSTER || (held_cluster_id != 2 && held_cluster_rot == 2)) ? 8 : 0) + (local_iy << 3))); //8 + (local_iy << 3)
 ;
-	.dbg	line, "main.c", 4208
+	.dbg	line, "main.c", 4209
 	lda     #$20
 	jsr     pusha0
 	lda     _held_cluster_id
 	cmp     #$03
-	beq     L1B7C
+	beq     L1B7E
 	cmp     #$02
-	beq     L1B76
+	beq     L1B78
 	lda     _held_cluster_rot
 	cmp     #$02
-	beq     L1B7C
-L1B76:	lda     #$00
-	jmp     L1B65
-L1B7C:	lda     #$08
-L1B65:	jsr     tossuba0
+	beq     L1B7E
+L1B78:	lda     #$00
+	jmp     L1B67
+L1B7E:	lda     #$08
+L1B67:	jsr     tossuba0
 	sta     ptr1
 	stx     ptr1+1
 	ldx     #$00
@@ -4354,9 +4354,9 @@ L1B65:	jsr     tossuba0
 ;
 ; for (l = 0; l < 4; ++l)
 ;
-	.dbg	line, "main.c", 4197
-	inc     L1ADF
-	jmp     L1B75
+	.dbg	line, "main.c", 4198
+	inc     L1AE1
+	jmp     L1B77
 	.dbg	line
 
 .endproc
@@ -4373,15 +4373,15 @@ L1B65:	jsr     tossuba0
 
 .segment	"BSS"
 
-L1254:
-	.res	1,$00
-L1255:
-	.res	1,$00
 L1256:
 	.res	1,$00
 L1257:
 	.res	1,$00
 L1258:
+	.res	1,$00
+L1259:
+	.res	1,$00
+L125A:
 	.res	1,$00
 
 .segment	"CODE"
@@ -4389,307 +4389,307 @@ L1258:
 ;
 ; if (cur_cluster.id == I_CLUSTER)
 ;
-	.dbg	line, "main.c", 2353
+	.dbg	line, "main.c", 2354
 	lda     _cur_cluster+21
 	cmp     #$02
-	bne     L1BA5
+	bne     L1BA7
 ;
 ; if ((cur_rot & 1) == 1) //Is Vertical
 ;
-	.dbg	line, "main.c", 2355
+	.dbg	line, "main.c", 2356
 	lda     _cur_rot
 	and     #$01
 	cmp     #$01
-	bne     L1BA3
+	bne     L1BA5
 ;
 ; local_ix = 0; //Length
 ;
-	.dbg	line, "main.c", 2357
+	.dbg	line, "main.c", 2358
 	lda     #$00
 	sta     _local_ix
 ;
 ; local_iy = 3; //Length
 ;
-	.dbg	line, "main.c", 2358
+	.dbg	line, "main.c", 2359
 	lda     #$03
 	sta     _local_iy
 ;
 ; if (cur_rot == 1)
 ;
-	.dbg	line, "main.c", 2359
+	.dbg	line, "main.c", 2360
 	lda     _cur_rot
 	cmp     #$01
-	bne     L1BA2
+	bne     L1BA4
 ;
 ; x = 2; //Offset
 ;
-	.dbg	line, "main.c", 2361
+	.dbg	line, "main.c", 2362
 	lda     #$02
-	sta     L1254
+	sta     L1256
 ;
 ; y = 0; //Offset
 ;
-	.dbg	line, "main.c", 2362
+	.dbg	line, "main.c", 2363
 	lda     #$00
 ;
 ; else //cur_rot == 3
 ;
-	.dbg	line, "main.c", 2364
-	jmp     L1B98
+	.dbg	line, "main.c", 2365
+	jmp     L1B9A
 ;
 ; x = 1; //Offset
 ;
-	.dbg	line, "main.c", 2366
-L1BA2:	lda     #$01
-	sta     L1254
+	.dbg	line, "main.c", 2367
+L1BA4:	lda     #$01
+	sta     L1256
 ;
 ; y = 0; //Offset
 ;
-	.dbg	line, "main.c", 2367
+	.dbg	line, "main.c", 2368
 	lda     #$00
 ;
 ; else // Is Horizonal
 ;
-	.dbg	line, "main.c", 2370
-	jmp     L1B98
+	.dbg	line, "main.c", 2371
+	jmp     L1B9A
 ;
 ; local_ix = 3;
 ;
-	.dbg	line, "main.c", 2372
-L1BA3:	lda     #$03
+	.dbg	line, "main.c", 2373
+L1BA5:	lda     #$03
 	sta     _local_ix
 ;
 ; local_iy = 0;
 ;
-	.dbg	line, "main.c", 2373
+	.dbg	line, "main.c", 2374
 	lda     #$00
 	sta     _local_iy
 ;
 ; if (cur_rot == 0)
 ;
-	.dbg	line, "main.c", 2374
+	.dbg	line, "main.c", 2375
 	lda     _cur_rot
 ;
 ; else //cur_rot == 2
 ;
-	.dbg	line, "main.c", 2379
-	beq     L1BBF
+	.dbg	line, "main.c", 2380
+	beq     L1BC1
 ;
 ; x = 0;
 ;
-	.dbg	line, "main.c", 2381
+	.dbg	line, "main.c", 2382
 	lda     #$00
-	sta     L1254
+	sta     L1256
 ;
 ; y = 2;
 ;
-	.dbg	line, "main.c", 2382
+	.dbg	line, "main.c", 2383
 	lda     #$02
 ;
 ; else if (cur_cluster.id == SQUARE_CLUSTER) //Is Square Piece
 ;
-	.dbg	line, "main.c", 2386
-	jmp     L1B98
-L1BA5:	lda     _cur_cluster+21
+	.dbg	line, "main.c", 2387
+	jmp     L1B9A
+L1BA7:	lda     _cur_cluster+21
 	cmp     #$03
-	bne     L1BA6
+	bne     L1BA8
 ;
 ; local_ix = 1;
 ;
-	.dbg	line, "main.c", 2388
+	.dbg	line, "main.c", 2389
 	lda     #$01
 	sta     _local_ix
 ;
 ; local_iy = 1;
 ;
-	.dbg	line, "main.c", 2389
+	.dbg	line, "main.c", 2390
 	sta     _local_iy
 ;
 ; x = 1;
 ;
-	.dbg	line, "main.c", 2390
-	sta     L1254
+	.dbg	line, "main.c", 2391
+	sta     L1256
 ;
 ; else
 ;
-	.dbg	line, "main.c", 2393
-	jmp     L1B98
+	.dbg	line, "main.c", 2394
+	jmp     L1B9A
 ;
 ; if ((cur_rot & 1) == 1) //Is Vertical
 ;
-	.dbg	line, "main.c", 2395
-L1BA6:	lda     _cur_rot
+	.dbg	line, "main.c", 2396
+L1BA8:	lda     _cur_rot
 	and     #$01
 	cmp     #$01
-	bne     L1BA8
+	bne     L1BAA
 ;
 ; local_ix = 1;
 ;
-	.dbg	line, "main.c", 2397
+	.dbg	line, "main.c", 2398
 	sta     _local_ix
 ;
 ; local_iy = 2;
 ;
-	.dbg	line, "main.c", 2398
+	.dbg	line, "main.c", 2399
 	lda     #$02
 	sta     _local_iy
 ;
 ; if (cur_rot == 1)
 ;
-	.dbg	line, "main.c", 2399
+	.dbg	line, "main.c", 2400
 	lda     _cur_rot
 	cmp     #$01
-	bne     L1BA7
+	bne     L1BA9
 ;
 ; x = 1; //Problem
 ;
-	.dbg	line, "main.c", 2401
-	sta     L1254
+	.dbg	line, "main.c", 2402
+	sta     L1256
 ;
 ; y = 0;
 ;
-	.dbg	line, "main.c", 2402
+	.dbg	line, "main.c", 2403
 	lda     #$00
 ;
 ; else //cur_rot == 3
 ;
-	.dbg	line, "main.c", 2404
-	jmp     L1B98
+	.dbg	line, "main.c", 2405
+	jmp     L1B9A
 ;
 ; x = 0;
 ;
-	.dbg	line, "main.c", 2406
-L1BA7:	lda     #$00
-	sta     L1254
+	.dbg	line, "main.c", 2407
+L1BA9:	lda     #$00
+	sta     L1256
 ;
 ; else //Is Horizontal
 ;
-	.dbg	line, "main.c", 2410
-	jmp     L1B98
+	.dbg	line, "main.c", 2411
+	jmp     L1B9A
 ;
 ; local_ix = 2;
 ;
-	.dbg	line, "main.c", 2412
-L1BA8:	lda     #$02
+	.dbg	line, "main.c", 2413
+L1BAA:	lda     #$02
 	sta     _local_ix
 ;
 ; local_iy = 1;
 ;
-	.dbg	line, "main.c", 2413
+	.dbg	line, "main.c", 2414
 	lda     #$01
 	sta     _local_iy
 ;
 ; if (cur_rot == 0)
 ;
-	.dbg	line, "main.c", 2414
+	.dbg	line, "main.c", 2415
 	lda     _cur_rot
-	bne     L1BA9
+	bne     L1BAB
 ;
 ; x = 0;
 ;
-	.dbg	line, "main.c", 2416
-	sta     L1254
+	.dbg	line, "main.c", 2417
+	sta     L1256
 ;
 ; else //cur_rot == 2
 ;
-	.dbg	line, "main.c", 2419
-	jmp     L1B98
+	.dbg	line, "main.c", 2420
+	jmp     L1B9A
 ;
 ; x = 0;
 ;
-	.dbg	line, "main.c", 2421
-L1BA9:	lda     #$00
-L1BBF:	sta     L1254
+	.dbg	line, "main.c", 2422
+L1BAB:	lda     #$00
+L1BC1:	sta     L1256
 ;
 ; y = 1;
 ;
-	.dbg	line, "main.c", 2422
+	.dbg	line, "main.c", 2423
 	lda     #$01
-L1B98:	sta     L1255
+L1B9A:	sta     L1257
 ;
 ; i = (cur_block.x + local_ix + x);
 ;
-	.dbg	line, "main.c", 2427
+	.dbg	line, "main.c", 2428
 	lda     _cur_block
 	clc
 	adc     _local_ix
-	bcc     L1B99
+	bcc     L1B9B
 	clc
-L1B99:	adc     L1254
-	sta     L1257
+L1B9B:	adc     L1256
+	sta     L1259
 ;
 ; j = (cur_block.y + local_iy + y);
 ;
-	.dbg	line, "main.c", 2428
+	.dbg	line, "main.c", 2429
 	lda     _cur_block+1
 	clc
 	adc     _local_iy
-	bcc     L1B9A
+	bcc     L1B9C
 	clc
-L1B9A:	adc     L1255
-	sta     L1258
+L1B9C:	adc     L1257
+	sta     L125A
 ;
 ; for (delta_y = 0; delta_y < (BOARD_END_Y_PX_BOARD - ((cur_block.y + local_iy + y) - 1)); ++delta_y)
 ;
-	.dbg	line, "main.c", 2429
+	.dbg	line, "main.c", 2430
 	lda     #$00
-	sta     L1256
-L1BAA:	lda     L1256
+	sta     L1258
+L1BAC:	lda     L1258
 	jsr     pusha0
 	lda     #$17
 	jsr     pusha0
 	lda     _cur_block+1
 	clc
 	adc     _local_iy
-	bcc     L1B9B
+	bcc     L1B9D
 	ldx     #$01
 	clc
-L1B9B:	adc     L1255
-	bcc     L1B84
+L1B9D:	adc     L1257
+	bcc     L1B86
 	inx
-L1B84:	sec
+L1B86:	sec
 	sbc     #$01
-	bcs     L12BD
+	bcs     L12BF
 	dex
-L12BD:	jsr     tossubax
+L12BF:	jsr     tossubax
 	jsr     tosicmp
-	jcs     L12B4
+	jcs     L12B6
 ;
 ; ((cur_block.y + local_iy + y + delta_y) > BOARD_END_Y_PX_BOARD)
 ;
-	.dbg	line, "main.c", 2432
+	.dbg	line, "main.c", 2433
 	ldx     #$00
 	lda     _cur_block+1
 	clc
 	adc     _local_iy
-	bcc     L1B9C
+	bcc     L1B9E
 	inx
 	clc
-L1B9C:	adc     L1255
-	bcc     L1B9D
+L1B9E:	adc     L1257
+	bcc     L1B9F
 	inx
 	clc
-L1B9D:	adc     L1256
-	bcc     L1B87
+L1B9F:	adc     L1258
+	bcc     L1B89
 	inx
-L1B87:	cmp     #$18
+L1B89:	cmp     #$18
 	txa
 	sbc     #$00
 	ldx     #$00
 ;
 ; || (i > BOARD_END_X_PX_BOARD) || (game_board[TILE_TO_BOARD_INDEX(i - local_ix, (j + delta_y))]) || (game_board[TILE_TO_BOARD_INDEX(i, (j + delta_y))]) || (((cur_rot & 1) == 0) && (cur_cluster.id != I_CLUSTER) && (cur_cluster.id != SQUARE_CLUSTER) && game_board[TILE_TO_BOARD_INDEX((i - local_ix + 1), (j + delta_y))]) //Middle Piece for non I and Square
 ;
-	.dbg	line, "main.c", 2434
-	jcs     L1BB8
-	lda     L1257
+	.dbg	line, "main.c", 2435
+	jcs     L1BBA
+	lda     L1259
 	cmp     #$0A
-	jcs     L1BB8
-	lda     L1258
+	jcs     L1BBA
+	lda     L125A
 	clc
-	adc     L1256
-	bcc     L1B88
+	adc     L1258
+	bcc     L1B8A
 	inx
-L1B88:	sta     ptr1
+L1B8A:	sta     ptr1
 	txa
 	clc
 	adc     #>(_board_lookup_y)
@@ -4698,14 +4698,14 @@ L1B88:	sta     ptr1
 	ldx     #$00
 	lda     (ptr1),y
 	sta     ptr1
-	lda     L1257
+	lda     L1259
 	sec
 	sbc     _local_ix
 	clc
 	adc     ptr1
-	bcc     L1BC0
+	bcc     L1BC2
 	inx
-L1BC0:	sta     ptr1
+L1BC2:	sta     ptr1
 	txa
 	clc
 	adc     #>(_game_board)
@@ -4713,44 +4713,10 @@ L1BC0:	sta     ptr1
 	ldy     #<(_game_board)
 	ldx     #$00
 	lda     (ptr1),y
-	jne     L1BB8
-	lda     L1258
+	jne     L1BBA
+	lda     L125A
 	clc
-	adc     L1256
-	bcc     L1B89
-	inx
-L1B89:	sta     ptr1
-	txa
-	clc
-	adc     #>(_board_lookup_y)
-	sta     ptr1+1
-	ldy     #<(_board_lookup_y)
-	ldx     #$00
-	lda     (ptr1),y
-	clc
-	adc     L1257
-	bcc     L1B8A
-	inx
-L1B8A:	sta     ptr1
-	txa
-	clc
-	adc     #>(_game_board)
-	sta     ptr1+1
-	ldy     #<(_game_board)
-	ldx     #$00
-	lda     (ptr1),y
-	jne     L1BB8
-	lda     _cur_rot
-	and     #$01
-	bne     L1BAD
-	lda     _cur_cluster+21
-	cmp     #$02
-	beq     L1BAD
-	cmp     #$03
-	beq     L1BAD
-	lda     L1258
-	clc
-	adc     L1256
+	adc     L1258
 	bcc     L1B8B
 	inx
 L1B8B:	sta     ptr1
@@ -4759,76 +4725,32 @@ L1B8B:	sta     ptr1
 	adc     #>(_board_lookup_y)
 	sta     ptr1+1
 	ldy     #<(_board_lookup_y)
-	lda     (ptr1),y
-	sta     ptr1
-	lda     L1257
-	sec
-	sbc     _local_ix
-	ldx     #$00
-	clc
-	adc     #$01
-	bcc     L1B9E
-	inx
-	clc
-L1B9E:	adc     ptr1
-	bcc     L1B92
-	inx
-L1B92:	sta     ptr1
-	txa
-	clc
-	adc     #>(_game_board)
-	sta     ptr1+1
-	ldy     #<(_game_board)
 	ldx     #$00
 	lda     (ptr1),y
-	jne     L1BB8
-;
-; || (((cur_rot & 1) == 0) && (cur_cluster.id == I_CLUSTER) && (game_board[TILE_TO_BOARD_INDEX((i - local_ix + 1), (j + delta_y))] || game_board[TILE_TO_BOARD_INDEX((i - local_ix + 2), (j + delta_y))]))                               //Middle Pieces for I
-;
-	.dbg	line, "main.c", 2435
-L1BAD:	lda     _cur_rot
-	and     #$01
-	jne     L1BB7
-	lda     _cur_cluster+21
-	cmp     #$02
-	bne     L1BB7
-	lda     L1258
 	clc
-	adc     L1256
+	adc     L1259
 	bcc     L1B8C
 	inx
 L1B8C:	sta     ptr1
 	txa
 	clc
-	adc     #>(_board_lookup_y)
-	sta     ptr1+1
-	ldy     #<(_board_lookup_y)
-	lda     (ptr1),y
-	sta     ptr1
-	lda     L1257
-	sec
-	sbc     _local_ix
-	ldx     #$00
-	clc
-	adc     #$01
-	bcc     L1B9F
-	inx
-	clc
-L1B9F:	adc     ptr1
-	bcc     L1B93
-	inx
-L1B93:	sta     ptr1
-	txa
-	clc
 	adc     #>(_game_board)
 	sta     ptr1+1
 	ldy     #<(_game_board)
 	ldx     #$00
 	lda     (ptr1),y
-	bne     L1BB8
-	lda     L1258
+	jne     L1BBA
+	lda     _cur_rot
+	and     #$01
+	bne     L1BAF
+	lda     _cur_cluster+21
+	cmp     #$02
+	beq     L1BAF
+	cmp     #$03
+	beq     L1BAF
+	lda     L125A
 	clc
-	adc     L1256
+	adc     L1258
 	bcc     L1B8D
 	inx
 L1B8D:	sta     ptr1
@@ -4839,12 +4761,12 @@ L1B8D:	sta     ptr1
 	ldy     #<(_board_lookup_y)
 	lda     (ptr1),y
 	sta     ptr1
-	lda     L1257
+	lda     L1259
 	sec
 	sbc     _local_ix
 	ldx     #$00
 	clc
-	adc     #$02
+	adc     #$01
 	bcc     L1BA0
 	inx
 	clc
@@ -4859,106 +4781,184 @@ L1B94:	sta     ptr1
 	ldy     #<(_game_board)
 	ldx     #$00
 	lda     (ptr1),y
+	jne     L1BBA
+;
+; || (((cur_rot & 1) == 0) && (cur_cluster.id == I_CLUSTER) && (game_board[TILE_TO_BOARD_INDEX((i - local_ix + 1), (j + delta_y))] || game_board[TILE_TO_BOARD_INDEX((i - local_ix + 2), (j + delta_y))]))                               //Middle Pieces for I
+;
+	.dbg	line, "main.c", 2436
+L1BAF:	lda     _cur_rot
+	and     #$01
+	jne     L1BB9
+	lda     _cur_cluster+21
+	cmp     #$02
+	bne     L1BB9
+	lda     L125A
+	clc
+	adc     L1258
+	bcc     L1B8E
+	inx
+L1B8E:	sta     ptr1
+	txa
+	clc
+	adc     #>(_board_lookup_y)
+	sta     ptr1+1
+	ldy     #<(_board_lookup_y)
+	lda     (ptr1),y
+	sta     ptr1
+	lda     L1259
+	sec
+	sbc     _local_ix
+	ldx     #$00
+	clc
+	adc     #$01
+	bcc     L1BA1
+	inx
+	clc
+L1BA1:	adc     ptr1
+	bcc     L1B95
+	inx
+L1B95:	sta     ptr1
+	txa
+	clc
+	adc     #>(_game_board)
+	sta     ptr1+1
+	ldy     #<(_game_board)
+	ldx     #$00
+	lda     (ptr1),y
+	bne     L1BBA
+	lda     L125A
+	clc
+	adc     L1258
+	bcc     L1B8F
+	inx
+L1B8F:	sta     ptr1
+	txa
+	clc
+	adc     #>(_board_lookup_y)
+	sta     ptr1+1
+	ldy     #<(_board_lookup_y)
+	lda     (ptr1),y
+	sta     ptr1
+	lda     L1259
+	sec
+	sbc     _local_ix
+	ldx     #$00
+	clc
+	adc     #$02
+	bcc     L1BA2
+	inx
+	clc
+L1BA2:	adc     ptr1
+	bcc     L1B96
+	inx
+L1B96:	sta     ptr1
+	txa
+	clc
+	adc     #>(_game_board)
+	sta     ptr1+1
+	ldy     #<(_game_board)
+	ldx     #$00
+	lda     (ptr1),y
 ;
 ; )
 ;
-	.dbg	line, "main.c", 2437
-	bne     L1BB8
+	.dbg	line, "main.c", 2438
+	bne     L1BBA
 ;
 ; for (delta_y = 0; delta_y < (BOARD_END_Y_PX_BOARD - ((cur_block.y + local_iy + y) - 1)); ++delta_y)
 ;
-	.dbg	line, "main.c", 2429
-L1BB7:	inc     L1256
-	jmp     L1BAA
+	.dbg	line, "main.c", 2430
+L1BB9:	inc     L1258
+	jmp     L1BAC
 ;
 ; for (; delta_y < BOARD_END_Y_PX_BOARD; ++delta_y) //delta_y = 0
 ;
-	.dbg	line, "main.c", 2446
-L12B4:	ldx     #$00
-L1BB8:	lda     L1256
+	.dbg	line, "main.c", 2447
+L12B6:	ldx     #$00
+L1BBA:	lda     L1258
 	cmp     #$17
-	jcs     L1BBD
+	jcs     L1BBF
 ;
 ; for (i = 0; i < 4; ++i)
 ;
-	.dbg	line, "main.c", 2448
+	.dbg	line, "main.c", 2449
 	lda     #$00
-	sta     L1257
+	sta     L1259
 	tax
-L1BB9:	lda     L1257
+L1BBB:	lda     L1259
 	cmp     #$04
-	bcs     L1BBC
+	bcs     L1BBE
 ;
 ; j = cur_cluster.layout[i];
 ;
-	.dbg	line, "main.c", 2451
-	ldy     L1257
+	.dbg	line, "main.c", 2452
+	ldy     L1259
 	lda     _cur_cluster,y
-	sta     L1258
+	sta     L125A
 ;
 ; local_ix = morton_compact_one_by_one(j >> 0);
 ;
-	.dbg	line, "main.c", 2454
+	.dbg	line, "main.c", 2455
 	jsr     _morton_compact_one_by_one
 	sta     _local_ix
 ;
 ; local_iy = morton_compact_one_by_one(j >> 1);
 ;
-	.dbg	line, "main.c", 2455
-	lda     L1258
+	.dbg	line, "main.c", 2456
+	lda     L125A
 	lsr     a
 	jsr     _morton_compact_one_by_one
 	sta     _local_iy
 ;
 ; x = cur_block.x + local_ix;
 ;
-	.dbg	line, "main.c", 2457
+	.dbg	line, "main.c", 2458
 	lda     _cur_block
 	clc
 	adc     _local_ix
-	sta     L1254
+	sta     L1256
 ;
 ; y = cur_block.y + local_iy + delta_y;
 ;
-	.dbg	line, "main.c", 2458
+	.dbg	line, "main.c", 2459
 	lda     _cur_block+1
 	clc
 	adc     _local_iy
-	bcc     L1BA1
+	bcc     L1BA3
 	clc
-L1BA1:	adc     L1256
-	sta     L1255
+L1BA3:	adc     L1258
+	sta     L1257
 ;
 ; if (y > BOARD_END_Y_PX_BOARD || x > BOARD_END_X_PX_BOARD || game_board[TILE_TO_BOARD_INDEX(x, y)])
 ;
-	.dbg	line, "main.c", 2460
+	.dbg	line, "main.c", 2461
 	cmp     #$18
-	bcs     L1BBA
-	lda     L1254
+	bcs     L1BBC
+	lda     L1256
 	cmp     #$0A
-	bcs     L1BBA
-	ldy     L1255
+	bcs     L1BBC
+	ldy     L1257
 	ldx     #$00
 	lda     _board_lookup_y,y
 	clc
-	adc     L1254
-	bcc     L1B91
+	adc     L1256
+	bcc     L1B93
 	inx
-L1B91:	sta     ptr1
+L1B93:	sta     ptr1
 	txa
 	clc
 	adc     #>(_game_board)
 	sta     ptr1+1
 	ldy     #<(_game_board)
 	lda     (ptr1),y
-	bne     L1BBA
+	bne     L1BBC
 	tax
-	jmp     L1BBB
+	jmp     L1BBD
 ;
 ; return delta_y - 1;
 ;
-	.dbg	line, "main.c", 2463
-L1BBA:	lda     L1256
+	.dbg	line, "main.c", 2464
+L1BBC:	lda     L1258
 	sec
 	sbc     #$01
 	ldx     #$00
@@ -4966,24 +4966,24 @@ L1BBA:	lda     L1256
 ;
 ; for (i = 0; i < 4; ++i)
 ;
-	.dbg	line, "main.c", 2448
-L1BBB:	inc     L1257
-	jmp     L1BB9
+	.dbg	line, "main.c", 2449
+L1BBD:	inc     L1259
+	jmp     L1BBB
 ;
 ; for (; delta_y < BOARD_END_Y_PX_BOARD; ++delta_y) //delta_y = 0
 ;
-	.dbg	line, "main.c", 2446
-L1BBC:	inc     L1256
-	jmp     L1BB8
+	.dbg	line, "main.c", 2447
+L1BBE:	inc     L1258
+	jmp     L1BBA
 ;
 ; return 0;
 ;
-	.dbg	line, "main.c", 2467
-L1BBD:	lda     #$00
+	.dbg	line, "main.c", 2468
+L1BBF:	lda     #$00
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2470
+	.dbg	line, "main.c", 2471
 	rts
 	.dbg	line
 
@@ -5023,7 +5023,7 @@ L0F09:
 ;
 	.dbg	line, "main.c", 1562
 	cmp     #$31
-	bcc     L1BC2
+	bcc     L1BC4
 ;
 ; local_ix = 0x69;
 ;
@@ -5033,10 +5033,10 @@ L0F09:
 ; else if (t > 32)
 ;
 	.dbg	line, "main.c", 1566
-	jmp     L1BC1
-L1BC2:	lda     L0F09
+	jmp     L1BC3
+L1BC4:	lda     L0F09
 	cmp     #$21
-	bcc     L1BC3
+	bcc     L1BC5
 ;
 ; local_ix = 0x68;
 ;
@@ -5046,10 +5046,10 @@ L1BC2:	lda     L0F09
 ; else if (t > 16)
 ;
 	.dbg	line, "main.c", 1570
-	jmp     L1BC1
-L1BC3:	lda     L0F09
+	jmp     L1BC3
+L1BC5:	lda     L0F09
 	cmp     #$11
-	bcc     L1BC4
+	bcc     L1BC6
 ;
 ; local_ix = 0x67;
 ;
@@ -5059,13 +5059,13 @@ L1BC3:	lda     L0F09
 ; else
 ;
 	.dbg	line, "main.c", 1574
-	jmp     L1BC1
+	jmp     L1BC3
 ;
 ; local_ix = 0x66;
 ;
 	.dbg	line, "main.c", 1576
-L1BC4:	lda     #$66
-L1BC1:	sta     _local_ix
+L1BC6:	lda     #$66
+L1BC3:	sta     _local_ix
 ;
 ; oam_spr(10 << 3, 23 << 3, local_ix, 0);
 ;
@@ -5158,7 +5158,7 @@ L0F31:
 	.dbg	line, "main.c", 1618
 	ldy     #$00
 	lda     (sp),y
-	jeq     L1BD5
+	jeq     L1BD7
 ;
 ; local_start_x = (cur_block.x << 3) + BOARD_START_X_PX;
 ;
@@ -5206,16 +5206,16 @@ L0F31:
 	.dbg	line, "main.c", 1631
 	lda     _cur_block+1
 	cmp     #$FF
-	jeq     L1BD5
+	jeq     L1BD7
 ;
 ; for (i = 0; i < 4; ++i)
 ;
 	.dbg	line, "main.c", 1633
 	lda     #$00
 	sta     L0F2F
-L1BD3:	lda     L0F2F
+L1BD5:	lda     L0F2F
 	cmp     #$04
-	jcs     L1BD5
+	jcs     L1BD7
 ;
 ; j = cur_cluster.layout[i];
 ;
@@ -5246,9 +5246,9 @@ L1BD3:	lda     L0F2F
 	jsr     aslax3
 	clc
 	adc     _local_start_y
-	bcc     L1BC9
+	bcc     L1BCB
 	inx
-L1BC9:	sec
+L1BCB:	sec
 	sbc     _OOB_TOP
 	sta     tmp1
 	txa
@@ -5288,7 +5288,7 @@ L1BC9:	sec
 	.dbg	line, "main.c", 1651
 L0F58:	lda     _local_start_y
 	cmp     L0F31
-	beq     L1BD4
+	beq     L1BD6
 ;
 ; oam_spr(local_start_x + (local_ix << 3), ghost_y + (local_iy << 3), GHOST_BLOCK_SPRITE, 0);
 ;
@@ -5319,15 +5319,15 @@ L0F58:	lda     _local_start_y
 ; for (i = 0; i < 4; ++i)
 ;
 	.dbg	line, "main.c", 1633
-L1BD4:	inc     L0F2F
-	jmp     L1BD3
+L1BD6:	inc     L0F2F
+	jmp     L1BD5
 ;
 ; if (attack_style != ATTACK_NEVER)
 ;
 	.dbg	line, "main.c", 1663
-L1BD5:	lda     _attack_style
+L1BD7:	lda     _attack_style
 	cmp     #$02
-	jeq     L1BDB
+	jeq     L1BDD
 ;
 ; shake_offset = 0;
 ;
@@ -5340,7 +5340,7 @@ L1BD5:	lda     _attack_style
 	.dbg	line, "main.c", 1666
 	lda     _attack_style
 	cmp     #$01
-	bne     L1BD7
+	bne     L1BD9
 ;
 ; if (attack_queue_ticks_remaining < 120)
 ;
@@ -5360,13 +5360,13 @@ L0F74:	bcs     L0F72
 ; else if (attack_queue_ticks_remaining < 300)
 ;
 	.dbg	line, "main.c", 1672
-	jmp     L1BE0
+	jmp     L1BE2
 L0F72:	lda     _attack_queue_ticks_remaining+1
 	cmp     #$01
 	bne     L0F7A
 	lda     _attack_queue_ticks_remaining
 	cmp     #$2C
-L0F7A:	bcs     L1BD6
+L0F7A:	bcs     L1BD8
 ;
 ; speed = tick_count >> 3;
 ;
@@ -5376,26 +5376,26 @@ L0F7A:	bcs     L1BD6
 ; else
 ;
 	.dbg	line, "main.c", 1676
-	jmp     L1BE3
+	jmp     L1BE5
 ;
 ; speed = tick_count >> 5;
 ;
 	.dbg	line, "main.c", 1678
-L1BD6:	lda     _tick_count
+L1BD8:	lda     _tick_count
 	lsr     a
 ;
 ; else
 ;
 	.dbg	line, "main.c", 1681
-	jmp     L1BE6
+	jmp     L1BE8
 ;
 ; speed = tick_count >> 4;
 ;
 	.dbg	line, "main.c", 1683
-L1BD7:	lda     _tick_count
-L1BE6:	lsr     a
-L1BE3:	lsr     a
-L1BE0:	lsr     a
+L1BD9:	lda     _tick_count
+L1BE8:	lsr     a
+L1BE5:	lsr     a
+L1BE2:	lsr     a
 	lsr     a
 	sta     L0F2E
 ;
@@ -5404,9 +5404,9 @@ L1BE0:	lsr     a
 	.dbg	line, "main.c", 1687
 	lda     #$00
 	sta     _local_ix
-L1BD8:	lda     _local_ix
+L1BDA:	lda     _local_ix
 	cmp     #$0A
-	jcs     L1BDB
+	jcs     L1BDD
 ;
 ; local_row_status = attack_row_status[local_ix];
 ;
@@ -5419,7 +5419,7 @@ L1BD8:	lda     _local_ix
 ;
 	.dbg	line, "main.c", 1690
 	lda     _local_row_status
-	jeq     L1BDA
+	jeq     L1BDC
 ;
 ; for (local_iy = 0; local_iy < local_row_status /*&& local_iy < ATTACK_QUEUE_SIZE*/; ++local_iy)
 ;
@@ -5427,9 +5427,9 @@ L1BD8:	lda     _local_ix
 	lda     #$00
 	sta     _local_iy
 	tax
-L1BD9:	lda     _local_iy
+L1BDB:	lda     _local_iy
 	cmp     _local_row_status
-	jcs     L1BDA
+	jcs     L1BDC
 ;
 ; shake_offset = tentacle_offsets[((local_iy + speed) & 3)]; // &3 = %4 = number of entries in array.
 ;
@@ -5493,7 +5493,7 @@ L0FA1:	cpx     #$00
 ; else
 ;
 	.dbg	line, "main.c", 1713
-	jmp     L1BE4
+	jmp     L1BE6
 ;
 ; BOARD_START_X_PX + (local_ix << 3) + shake_offset,
 ;
@@ -5525,7 +5525,7 @@ L0F9F:	jsr     decsp3
 ;
 	.dbg	line, "main.c", 1718
 	lda     #$F8
-L1BE4:	dey
+L1BE6:	dey
 	sta     (sp),y
 ;
 ; 1);
@@ -5539,19 +5539,19 @@ L1BE4:	dey
 	.dbg	line, "main.c", 1692
 	ldx     #$00
 	inc     _local_iy
-	jmp     L1BD9
+	jmp     L1BDB
 ;
 ; for (local_ix = 0; local_ix < BOARD_WIDTH; ++local_ix)
 ;
 	.dbg	line, "main.c", 1687
-L1BDA:	inc     _local_ix
-	jmp     L1BD8
+L1BDC:	inc     _local_ix
+	jmp     L1BDA
 ;
 ; if (hit_reaction_remaining > 0)
 ;
 	.dbg	line, "main.c", 1735
-L1BDB:	lda     _hit_reaction_remaining
-	beq     L1BDC
+L1BDD:	lda     _hit_reaction_remaining
+	beq     L1BDE
 ;
 ; oam_spr((3 << 3) /*+ r*/, (24 << 3), 0x65, 1);
 ;
@@ -5600,12 +5600,12 @@ L1BDB:	lda     _hit_reaction_remaining
 ; else
 ;
 	.dbg	line, "main.c", 1760
-	jmp     L1BE5
+	jmp     L1BE7
 ;
 ; if (attack_style == ATTACK_NEVER)
 ;
 	.dbg	line, "main.c", 1762
-L1BDC:	lda     _attack_style
+L1BDE:	lda     _attack_style
 	cmp     #$02
 	bne     L0FCD
 ;
@@ -5640,7 +5640,7 @@ L1BDC:	lda     _attack_style
 ; else
 ;
 	.dbg	line, "main.c", 1768
-	jmp     L1BE5
+	jmp     L1BE7
 ;
 ; local_t = tick_count_large % BLINK_LEN;
 ;
@@ -5664,7 +5664,7 @@ L0FCD:	lda     _tick_count_large
 ; else if (local_t > (BLINK_LEN - 10))
 ;
 	.dbg	line, "main.c", 1779
-	bcs     L1BFA
+	bcs     L1BFC
 	lda     _local_t
 	cmp     #$23
 	lda     _local_t+1
@@ -5702,7 +5702,7 @@ L0FCD:	lda     _tick_count_large
 ; else if (local_t > BLINK_LEN - 15)
 ;
 	.dbg	line, "main.c", 1784
-	jmp     L1BE5
+	jmp     L1BE7
 L0FEB:	lda     _local_t
 	cmp     #$1E
 	lda     _local_t+1
@@ -5712,7 +5712,7 @@ L0FEB:	lda     _local_t
 ; oam_spr(3 << 3, 25 << 3, 0x62, 1);
 ;
 	.dbg	line, "main.c", 1786
-L1BFA:	jsr     decsp3
+L1BFC:	jsr     decsp3
 	lda     #$18
 	ldy     #$02
 	sta     (sp),y
@@ -5736,7 +5736,7 @@ L1BFA:	jsr     decsp3
 	dey
 	sta     (sp),y
 	lda     #$72
-L1BE5:	dey
+L1BE7:	dey
 	sta     (sp),y
 	lda     #$01
 	jsr     _oam_spr
@@ -5796,7 +5796,7 @@ L100A:
 ;
 	.dbg	line, "main.c", 1833
 	lda     _start_delay_remaining
-	bne     L1C02
+	bne     L1C04
 ;
 ; --fall_frame_counter;
 ;
@@ -5806,25 +5806,25 @@ L100A:
 ; else
 ;
 	.dbg	line, "main.c", 1837
-	jmp     L1C03
+	jmp     L1C05
 ;
 ; --start_delay_remaining;
 ;
 	.dbg	line, "main.c", 1839
-L1C02:	dec     _start_delay_remaining
+L1C04:	dec     _start_delay_remaining
 ;
 ; if (pad_all_new & PAD_SELECT)
 ;
 	.dbg	line, "main.c", 1845
-L1C03:	lda     _pad_all_new
+L1C05:	lda     _pad_all_new
 	and     #$20
-	beq     L1C04
+	beq     L1C06
 ;
 ; if (can_hold_cluster)
 ;
 	.dbg	line, "main.c", 1884
 	lda     _can_hold_cluster
-	beq     L1C04
+	beq     L1C06
 ;
 ; hold_cluster();
 ;
@@ -5834,9 +5834,9 @@ L1C03:	lda     _pad_all_new
 ; if (pad_all_new & PAD_A)
 ;
 	.dbg	line, "main.c", 1891
-L1C04:	lda     _pad_all_new
+L1C06:	lda     _pad_all_new
 	and     #$80
-	beq     L1C06
+	beq     L1C08
 ;
 ; rotate_cur_cluster(1);
 ;
@@ -5855,15 +5855,15 @@ L1C04:	lda     _pad_all_new
 	.dbg	line, "main.c", 1895
 	lda     _cur_level
 	cmp     #$1E
-	bcs     L1C07
+	bcs     L1C09
 	jmp     L1042
 ;
 ; else if (pad_all_new & PAD_B)
 ;
 	.dbg	line, "main.c", 1897
-L1C06:	lda     _pad_all_new
+L1C08:	lda     _pad_all_new
 	and     #$40
-	beq     L1C08
+	beq     L1C0A
 ;
 ; rotate_cur_cluster(-1);
 ;
@@ -5882,9 +5882,9 @@ L1C06:	lda     _pad_all_new
 	.dbg	line, "main.c", 1901
 	lda     _cur_level
 	cmp     #$1E
-	bcs     L1C07
+	bcs     L1C09
 	jmp     L1042
-L1C07:	lda     #$1E
+L1C09:	lda     #$1E
 L1042:	sta     ptr1
 	lda     #$00
 	clc
@@ -5897,8 +5897,8 @@ L1042:	sta     ptr1
 ; if (horz_button_delay > 0)
 ;
 	.dbg	line, "main.c", 1904
-L1C08:	lda     _horz_button_delay
-	beq     L1C09
+L1C0A:	lda     _horz_button_delay
+	beq     L1C0B
 ;
 ; --horz_button_delay;
 ;
@@ -5908,7 +5908,7 @@ L1C08:	lda     _horz_button_delay
 ; old_x = cur_block.x;
 ;
 	.dbg	line, "main.c", 1909
-L1C09:	lda     _cur_block
+L1C0B:	lda     _cur_block
 	sta     _old_x
 ;
 ; if (((pad_all & PAD_RIGHT) && horz_button_delay == 0) || (pad_all_new & PAD_RIGHT))
@@ -5916,17 +5916,17 @@ L1C09:	lda     _cur_block
 	.dbg	line, "main.c", 1910
 	lda     _pad_all
 	and     #$01
-	beq     L1C0D
+	beq     L1C0F
 	lda     _horz_button_delay
-	beq     L1C10
-L1C0D:	lda     _pad_all_new
+	beq     L1C12
+L1C0F:	lda     _pad_all_new
 	and     #$01
-	beq     L1C13
+	beq     L1C15
 ;
 ; horz_button_delay = button_delay;
 ;
 	.dbg	line, "main.c", 1912
-L1C10:	lda     _button_delay
+L1C12:	lda     _button_delay
 	sta     _horz_button_delay
 ;
 ; if ((pad_all_new & PAD_RIGHT))
@@ -5934,7 +5934,7 @@ L1C10:	lda     _button_delay
 	.dbg	line, "main.c", 1913
 	lda     _pad_all_new
 	and     #$01
-	beq     L1C11
+	beq     L1C13
 ;
 ; horz_button_delay <<= 1;
 ;
@@ -5946,7 +5946,7 @@ L1C10:	lda     _button_delay
 ; old_x = cur_block.x;
 ;
 	.dbg	line, "main.c", 1920
-L1C11:	lda     _cur_block
+L1C13:	lda     _cur_block
 	sta     _old_x
 ;
 ; cur_block.x += 1;
@@ -5971,25 +5971,25 @@ L1C11:	lda     _cur_block
 	.dbg	line, "main.c", 1924
 	lda     _cur_level
 	cmp     #$1E
-	bcs     L1C1C
+	bcs     L1C1E
 	jmp     L1091
 ;
 ; else if (((pad_all & PAD_LEFT) && horz_button_delay == 0) || pad_all_new & PAD_LEFT)
 ;
 	.dbg	line, "main.c", 1927
-L1C13:	lda     _pad_all
+L1C15:	lda     _pad_all
 	and     #$02
-	beq     L1C17
+	beq     L1C19
 	lda     _horz_button_delay
-	beq     L1C1A
-L1C17:	lda     _pad_all_new
+	beq     L1C1C
+L1C19:	lda     _pad_all_new
 	and     #$02
-	beq     L1C1D
+	beq     L1C1F
 ;
 ; horz_button_delay = button_delay;
 ;
 	.dbg	line, "main.c", 1929
-L1C1A:	lda     _button_delay
+L1C1C:	lda     _button_delay
 	sta     _horz_button_delay
 ;
 ; if ((pad_all_new & PAD_LEFT))
@@ -5997,7 +5997,7 @@ L1C1A:	lda     _button_delay
 	.dbg	line, "main.c", 1930
 	lda     _pad_all_new
 	and     #$02
-	beq     L1C1B
+	beq     L1C1D
 ;
 ; horz_button_delay <<= 1;
 ;
@@ -6009,7 +6009,7 @@ L1C1A:	lda     _button_delay
 ; old_x = cur_block.x;
 ;
 	.dbg	line, "main.c", 1936
-L1C1B:	lda     _cur_block
+L1C1D:	lda     _cur_block
 	sta     _old_x
 ;
 ; cur_block.x -= 1; 
@@ -6034,9 +6034,9 @@ L1C1B:	lda     _cur_block
 	.dbg	line, "main.c", 1940
 	lda     _cur_level
 	cmp     #$1E
-	bcs     L1C1C
+	bcs     L1C1E
 	jmp     L1091
-L1C1C:	lda     #$1E
+L1C1E:	lda     #$1E
 L1091:	sta     ptr1
 	lda     #$00
 	clc
@@ -6049,12 +6049,12 @@ L1091:	sta     ptr1
 ; if (cur_block.x != old_x && is_cluster_colliding())
 ;
 	.dbg	line, "main.c", 1946
-L1C1D:	lda     _old_x
+L1C1F:	lda     _old_x
 	cmp     _cur_block
-	beq     L1C1F
+	beq     L1C21
 	jsr     _is_cluster_colliding
 	tax
-	beq     L1C1F
+	beq     L1C21
 ;
 ; cur_block.x = old_x;
 ;
@@ -6071,7 +6071,7 @@ L1C1D:	lda     _old_x
 ; temp_fall_frame_counter = fall_frame_counter;
 ;
 	.dbg	line, "main.c", 1976
-L1C1F:	lda     _fall_frame_counter
+L1C21:	lda     _fall_frame_counter
 	sta     _temp_fall_frame_counter
 ;
 ; hard_drop_performed = 0;
@@ -6084,35 +6084,35 @@ L1C1F:	lda     _fall_frame_counter
 ;
 	.dbg	line, "main.c", 1979
 	lda     _hard_drops_on
-	beq     L1C2B
+	beq     L1C2D
 	lda     _pad_all
 	and     #$08
-	beq     L1C2B
+	beq     L1C2D
 	lda     _pad_all
 	and     #$03
-	bne     L1C2B
+	bne     L1C2D
 ;
 ; if ((pad_all & PAD_UP && hard_drop_tap_required == 0) || pad_all_new & PAD_UP)
 ;
 	.dbg	line, "main.c", 1981
 	lda     _pad_all
 	and     #$08
-	beq     L1C26
+	beq     L1C28
 	lda     _hard_drop_tap_required
-	beq     L1C29
-L1C26:	lda     _pad_all_new
+	beq     L1C2B
+L1C28:	lda     _pad_all_new
 	and     #$08
-	beq     L1C2E
+	beq     L1C30
 ;
 ; --hard_drop_hold_remaining;
 ;
 	.dbg	line, "main.c", 1983
-L1C29:	dec     _hard_drop_hold_remaining
+L1C2B:	dec     _hard_drop_hold_remaining
 ;
 ; if (hard_drop_hold_remaining == 0)
 ;
 	.dbg	line, "main.c", 1985
-	bne     L1C2E
+	bne     L1C30
 ;
 ; hard_drop_performed = 1;
 ;
@@ -6139,7 +6139,7 @@ L1C29:	dec     _hard_drop_hold_remaining
 ; ++cur_block.y;
 ;
 	.dbg	line, "main.c", 1995
-L1C2A:	inc     _cur_block+1
+L1C2C:	inc     _cur_block+1
 ;
 ; cur_score += 2;
 ;
@@ -6161,7 +6161,7 @@ L1C2A:	inc     _cur_block+1
 	.dbg	line, "main.c", 1993
 L10B9:	jsr     _is_cluster_colliding
 	tax
-	beq     L1C2A
+	beq     L1C2C
 ;
 ; old_lock_delay_remaining = lock_delay_remaining;
 ;
@@ -6189,14 +6189,14 @@ L10B9:	jsr     _is_cluster_colliding
 ; else
 ;
 	.dbg	line, "main.c", 2011
-	jmp     L1C2E
+	jmp     L1C30
 ;
 ; if ((pad_all & (PAD_LEFT | PAD_RIGHT)) == 0)
 ;
 	.dbg	line, "main.c", 2013
-L1C2B:	lda     _pad_all
+L1C2D:	lda     _pad_all
 	and     #$03
-	bne     L1C2C
+	bne     L1C2E
 ;
 ; hard_drop_tap_required = 0;
 ;
@@ -6206,43 +6206,43 @@ L1C2B:	lda     _pad_all
 ; if (hard_drops_on == 1) // tap
 ;
 	.dbg	line, "main.c", 2017
-L1C2C:	lda     _hard_drops_on
+L1C2E:	lda     _hard_drops_on
 	cmp     #$01
 ;
 ; else if (hard_drops_on == 2) // hold
 ;
 	.dbg	line, "main.c", 2021
-	beq     L1C01
+	beq     L1C03
 	cmp     #$02
-	bne     L1C2E
+	bne     L1C30
 ;
 ; hard_drop_hold_remaining = HARD_DROP_HOLD_TIME;
 ;
 	.dbg	line, "main.c", 2023
-L1C01:	sta     _hard_drop_hold_remaining
+L1C03:	sta     _hard_drop_hold_remaining
 ;
 ; if (hard_drop_performed == 0)
 ;
 	.dbg	line, "main.c", 2027
-L1C2E:	lda     L1008
-	jne     L1C3A
+L1C30:	lda     L1008
+	jne     L1C3C
 ;
 ; if (pad_all_new & PAD_DOWN || delay_lock_remaining != -1)
 ;
 	.dbg	line, "main.c", 2033
 	lda     _pad_all_new
 	and     #$04
-	bne     L1C2F
+	bne     L1C31
 	lda     _delay_lock_remaining
 	cmp     #$FF
-	beq     L1C32
+	beq     L1C34
 ;
 ; if (pad_all_new & PAD_DOWN)
 ;
 	.dbg	line, "main.c", 2035
-L1C2F:	lda     _pad_all_new
+L1C31:	lda     _pad_all_new
 	and     #$04
-	beq     L1C31
+	beq     L1C33
 ;
 ; delay_lock_skip = 1;
 ;
@@ -6254,7 +6254,7 @@ L1C2F:	lda     _pad_all_new
 ;
 	.dbg	line, "main.c", 2040
 	lda     #$00
-L1C31:	sta     _require_new_down_button
+L1C33:	sta     _require_new_down_button
 ;
 ; fall_frame_counter = 0;
 ;
@@ -6264,21 +6264,21 @@ L1C31:	sta     _require_new_down_button
 ; else if ((pad_all & PAD_DOWN) && require_new_down_button == 0)
 ;
 	.dbg	line, "main.c", 2045
-	jmp     L1C39
-L1C32:	lda     _pad_all
+	jmp     L1C3B
+L1C34:	lda     _pad_all
 	and     #$04
-	beq     L1C39
+	beq     L1C3B
 	lda     _require_new_down_button
-	bne     L1C39
+	bne     L1C3B
 ;
 ; fall_frame_counter = MIN(fall_frame_counter, 1);
 ;
 	.dbg	line, "main.c", 2048
 	lda     _fall_frame_counter
-	bne     L1C36
-	jmp     L1C37
-L1C36:	lda     #$01
-L1C37:	sta     _fall_frame_counter
+	bne     L1C38
+	jmp     L1C39
+L1C38:	lda     #$01
+L1C39:	sta     _fall_frame_counter
 ;
 ; cur_score += 1;
 ;
@@ -6294,21 +6294,26 @@ L1C37:	sta     _fall_frame_counter
 	lda     #$00
 	sta     _is_last_rotate
 ;
-; old_lock_delay_remaining = lock_delay_remaining;
+; old_is_last_rotate = 0;
 ;
 	.dbg	line, "main.c", 2051
+	sta     L1009
+;
+; old_lock_delay_remaining = lock_delay_remaining;
+;
+	.dbg	line, "main.c", 2052
 	lda     _lock_delay_remaining
 	sta     L100A
 ;
 ; lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 ;
-	.dbg	line, "main.c", 2052
+	.dbg	line, "main.c", 2053
 	lda     _cur_level
 	cmp     #$1E
-	bcs     L1C38
-	jmp     L1107
-L1C38:	lda     #$1E
-L1107:	sta     ptr1
+	bcs     L1C3A
+	jmp     L1109
+L1C3A:	lda     #$1E
+L1109:	sta     ptr1
 	lda     #$00
 	clc
 	adc     #>(_fall_rates_per_level)
@@ -6319,75 +6324,75 @@ L1107:	sta     ptr1
 ;
 ; if (fall_frame_counter == 0)
 ;
-	.dbg	line, "main.c", 2056
-L1C39:	lda     _fall_frame_counter
-	bne     L1C3A
+	.dbg	line, "main.c", 2057
+L1C3B:	lda     _fall_frame_counter
+	bne     L1C3C
 ;
 ; start_delay_remaining = 0;
 ;
-	.dbg	line, "main.c", 2061
+	.dbg	line, "main.c", 2062
 	sta     _start_delay_remaining
 ;
 ; cur_block.y += 1;
 ;
-	.dbg	line, "main.c", 2063
+	.dbg	line, "main.c", 2064
 	inc     _cur_block+1
 ;
 ; old_is_last_rotate = is_last_rotate;
 ;
-	.dbg	line, "main.c", 2064
+	.dbg	line, "main.c", 2065
 	lda     _is_last_rotate
 	sta     L1009
 ;
 ; is_last_rotate = 0;
 ;
-	.dbg	line, "main.c", 2065
+	.dbg	line, "main.c", 2066
 	lda     #$00
 	sta     _is_last_rotate
 ;
 ; fall_frame_counter = fall_rate;
 ;
-	.dbg	line, "main.c", 2066
+	.dbg	line, "main.c", 2067
 	lda     _fall_rate
 	sta     _fall_frame_counter
 ;
 ; if (fall_rate > DELAY_LOCK_LEN)
 ;
-	.dbg	line, "main.c", 2072
-L1C3A:	lda     _fall_rate
+	.dbg	line, "main.c", 2073
+L1C3C:	lda     _fall_rate
 	cmp     #$10
 	lda     #$00
-	bcc     L1C3C
+	bcc     L1C3E
 ;
 ; delay_lock_skip = 1;
 ;
-	.dbg	line, "main.c", 2074
+	.dbg	line, "main.c", 2075
 	lda     #$01
 	sta     _delay_lock_skip
 ;
 ; hit = 0;
 ;
-	.dbg	line, "main.c", 2079
+	.dbg	line, "main.c", 2080
 	lda     #$00
-L1C3C:	sta     _hit
+L1C3E:	sta     _hit
 ;
 ; if (is_cluster_colliding())
 ;
-	.dbg	line, "main.c", 2085
+	.dbg	line, "main.c", 2086
 	jsr     _is_cluster_colliding
 	tax
-	beq     L111D
+	beq     L111F
 ;
 ; if (delay_lock_remaining == -1)
 ;
-	.dbg	line, "main.c", 2087
+	.dbg	line, "main.c", 2088
 	lda     _delay_lock_remaining
 	cmp     #$FF
-	bne     L111F
+	bne     L1121
 ;
 ; delay_lock_remaining = DELAY_LOCK_LEN - fall_rate;
 ;
-	.dbg	line, "main.c", 2089
+	.dbg	line, "main.c", 2090
 	lda     #$0F
 	sec
 	sbc     _fall_rate
@@ -6396,57 +6401,57 @@ L1C3C:	sta     _hit
 ;
 ; --delay_lock_remaining;
 ;
-	.dbg	line, "main.c", 2095
-L111F:	dec     _delay_lock_remaining
+	.dbg	line, "main.c", 2096
+L1121:	dec     _delay_lock_remaining
 ;
 ; cur_block.y -= 1;
 ;
-	.dbg	line, "main.c", 2101
+	.dbg	line, "main.c", 2102
 	dec     _cur_block+1
 ;
 ; is_last_rotate = old_is_last_rotate; //revert last move
 ;
-	.dbg	line, "main.c", 2102
+	.dbg	line, "main.c", 2103
 	lda     L1009
 	sta     _is_last_rotate
 ;
 ; if ((delay_lock_remaining == 0 || delay_lock_skip) && lock_delay_remaining == 0)
 ;
-	.dbg	line, "main.c", 2103
+	.dbg	line, "main.c", 2104
 	lda     _delay_lock_remaining
-	beq     L112D
+	beq     L112F
 	lda     _delay_lock_skip
-	beq     L1146
-L112D:	lda     _lock_delay_remaining
-	bne     L1146
+	beq     L1148
+L112F:	lda     _lock_delay_remaining
+	bne     L1148
 ;
 ; hit = 1;
 ;
-	.dbg	line, "main.c", 2105
+	.dbg	line, "main.c", 2106
 	lda     #$01
 	sta     _hit
 ;
 ; delay_lock_remaining = -1;
 ;
-	.dbg	line, "main.c", 2106
+	.dbg	line, "main.c", 2107
 	lda     #$FF
 	sta     _delay_lock_remaining
 ;
 ; old_lock_delay_remaining = lock_delay_remaining;
 ;
-	.dbg	line, "main.c", 2107
+	.dbg	line, "main.c", 2108
 	lda     _lock_delay_remaining
 	sta     L100A
 ;
 ; lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 ;
-	.dbg	line, "main.c", 2108
+	.dbg	line, "main.c", 2109
 	lda     _cur_level
 	cmp     #$1E
-	bcs     L1C41
-	jmp     L1142
-L1C41:	lda     #$1E
-L1142:	sta     ptr1
+	bcs     L1C43
+	jmp     L1144
+L1C43:	lda     #$1E
+L1144:	sta     ptr1
 	lda     #$00
 	clc
 	adc     #>(_fall_rates_per_level)
@@ -6457,52 +6462,52 @@ L1142:	sta     ptr1
 ;
 ; else
 ;
-	.dbg	line, "main.c", 2111
-	jmp     L1146
+	.dbg	line, "main.c", 2112
+	jmp     L1148
 ;
 ; delay_lock_remaining = -1;
 ;
-	.dbg	line, "main.c", 2113
-L111D:	lda     #$FF
+	.dbg	line, "main.c", 2114
+L111F:	lda     #$FF
 	sta     _delay_lock_remaining
 ;
 ; if (hit)
 ;
-	.dbg	line, "main.c", 2116
-L1146:	lda     _hit
-	beq     L1149
+	.dbg	line, "main.c", 2117
+L1148:	lda     _hit
+	beq     L114B
 ;
 ; is_tspin = check_tspin();
 ;
-	.dbg	line, "main.c", 2118
+	.dbg	line, "main.c", 2119
 	jsr     _check_tspin
 	sta     _is_tspin
 ;
 ; put_cur_cluster();
 ;
-	.dbg	line, "main.c", 2119
+	.dbg	line, "main.c", 2120
 	jsr     _put_cur_cluster
 ;
 ; delay_spawn_remaining = DELAY_SPAWN_LEN;
 ;
-	.dbg	line, "main.c", 2122
+	.dbg	line, "main.c", 2123
 	lda     #$05
 	sta     _delay_spawn_remaining
 ;
 ; display_score();
 ;
-	.dbg	line, "main.c", 2123
+	.dbg	line, "main.c", 2124
 	jsr     _display_score
 ;
 ; display_combo();
 ;
-	.dbg	line, "main.c", 2124
+	.dbg	line, "main.c", 2125
 	jmp     _display_combo
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2128
-L1149:	rts
+	.dbg	line, "main.c", 2129
+L114B:	rts
 	.dbg	line
 
 .endproc
@@ -6522,18 +6527,18 @@ L1149:	rts
 ;
 ; if (in_y <= BOARD_OOB_END)
 ;
-	.dbg	line, "main.c", 2174
+	.dbg	line, "main.c", 2175
 	lda     _in_y
 	cmp     #$04
 ;
 ; return;
 ;
-	.dbg	line, "main.c", 2177
-	bcc     L1188
+	.dbg	line, "main.c", 2178
+	bcc     L118A
 ;
 ; address = get_ppu_addr(cur_nt, (in_x << 3) + BOARD_START_X_PX, (in_y << 3) + BOARD_START_Y_PX);
 ;
-	.dbg	line, "main.c", 2180
+	.dbg	line, "main.c", 2181
 	jsr     decsp2
 	lda     _cur_nt
 	ldy     #$01
@@ -6558,7 +6563,7 @@ L1149:	rts
 ;
 ; one_vram_buffer(in_id, address);
 ;
-	.dbg	line, "main.c", 2181
+	.dbg	line, "main.c", 2182
 	lda     _in_id
 	jsr     pusha
 	lda     _address
@@ -6567,16 +6572,16 @@ L1149:	rts
 ;
 ; game_board[TILE_TO_BOARD_INDEX(in_x, in_y)] = in_id;
 ;
-	.dbg	line, "main.c", 2184
+	.dbg	line, "main.c", 2185
 	ldy     _in_y
 	ldx     #$00
 	lda     _board_lookup_y,y
 	clc
 	adc     _in_x
-	bcc     L1C4F
+	bcc     L1C51
 	inx
 	clc
-L1C4F:	adc     #<(_game_board)
+L1C51:	adc     #<(_game_board)
 	sta     ptr1
 	txa
 	adc     #>(_game_board)
@@ -6587,8 +6592,8 @@ L1C4F:	adc     #<(_game_board)
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2185
-L1188:	rts
+	.dbg	line, "main.c", 2186
+L118A:	rts
 	.dbg	line
 
 .endproc
@@ -6612,24 +6617,24 @@ L1188:	rts
 ;
 ; {
 ;
-	.dbg	line, "main.c", 2188
+	.dbg	line, "main.c", 2189
 	jsr     pusha
 ;
 ; if (y <= BOARD_OOB_END)
 ;
-	.dbg	line, "main.c", 2189
+	.dbg	line, "main.c", 2190
 	ldy     #$02
 	lda     (sp),y
 	cmp     #$04
 ;
 ; return;
 ;
-	.dbg	line, "main.c", 2192
-	bcc     L11A0
+	.dbg	line, "main.c", 2193
+	bcc     L11A2
 ;
 ; address = get_ppu_addr(nt, (x << 3) + BOARD_START_X_PX, (y << 3) + BOARD_START_Y_PX);
 ;
-	.dbg	line, "main.c", 2195
+	.dbg	line, "main.c", 2196
 	jsr     decsp2
 	lda     (sp),y
 	dey
@@ -6656,7 +6661,7 @@ L1188:	rts
 ;
 ; one_vram_buffer(id, address);
 ;
-	.dbg	line, "main.c", 2196
+	.dbg	line, "main.c", 2197
 	ldy     #$01
 	lda     (sp),y
 	jsr     pusha
@@ -6666,7 +6671,7 @@ L1188:	rts
 ;
 ; game_board[TILE_TO_BOARD_INDEX(x, y)] = id;
 ;
-	.dbg	line, "main.c", 2198
+	.dbg	line, "main.c", 2199
 	ldy     #$02
 	lda     (sp),y
 	tay
@@ -6677,10 +6682,10 @@ L1188:	rts
 	lda     (sp),y
 	clc
 	adc     ptr1
-	bcc     L1C51
+	bcc     L1C53
 	inx
 	clc
-L1C51:	adc     #<(_game_board)
+L1C53:	adc     #<(_game_board)
 	sta     ptr1
 	txa
 	adc     #>(_game_board)
@@ -6692,8 +6697,8 @@ L1C51:	adc     #<(_game_board)
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2199
-L11A0:	jmp     incsp4
+	.dbg	line, "main.c", 2200
+L11A2:	jmp     incsp4
 	.dbg	line
 
 .endproc
@@ -6710,9 +6715,9 @@ L11A0:	jmp     incsp4
 
 .segment	"BSS"
 
-L11B9:
+L11BB:
 	.res	1,$00
-L11BA:
+L11BC:
 	.res	1,$00
 
 .segment	"CODE"
@@ -6720,49 +6725,49 @@ L11BA:
 ;
 ; max_y = 0;
 ;
-	.dbg	line, "main.c", 2217
+	.dbg	line, "main.c", 2218
 	lda     #$00
 	sta     _max_y
 ;
 ; min_y = 0xff; // max
 ;
-	.dbg	line, "main.c", 2218
+	.dbg	line, "main.c", 2219
 	lda     #$FF
 	sta     _min_y
 ;
 ; for (i = 0; i < 4; ++i)
 ;
-	.dbg	line, "main.c", 2220
+	.dbg	line, "main.c", 2221
 	lda     #$00
-	sta     L11B9
-L1C54:	lda     L11B9
+	sta     L11BB
+L1C56:	lda     L11BB
 	cmp     #$04
-	bcs     L11C0
+	bcs     L11C2
 ;
 ; j = cur_cluster.layout[i];
 ;
-	.dbg	line, "main.c", 2223
-	ldy     L11B9
+	.dbg	line, "main.c", 2224
+	ldy     L11BB
 	lda     _cur_cluster,y
-	sta     L11BA
+	sta     L11BC
 ;
 ; local_ix = morton_compact_one_by_one(j >> 0); //index_to_x_lookup[j];
 ;
-	.dbg	line, "main.c", 2226
+	.dbg	line, "main.c", 2227
 	jsr     _morton_compact_one_by_one
 	sta     _local_ix
 ;
 ; local_iy = morton_compact_one_by_one(j >> 1); //index_to_y_lookup[j];
 ;
-	.dbg	line, "main.c", 2227
-	lda     L11BA
+	.dbg	line, "main.c", 2228
+	lda     L11BC
 	lsr     a
 	jsr     _morton_compact_one_by_one
 	sta     _local_iy
 ;
 ; in_x = cur_block.x + local_ix;
 ;
-	.dbg	line, "main.c", 2231
+	.dbg	line, "main.c", 2232
 	lda     _cur_block
 	clc
 	adc     _local_ix
@@ -6770,7 +6775,7 @@ L1C54:	lda     L11B9
 ;
 ; in_y = cur_block.y + local_iy;
 ;
-	.dbg	line, "main.c", 2232
+	.dbg	line, "main.c", 2233
 	lda     _cur_block+1
 	clc
 	adc     _local_iy
@@ -6778,53 +6783,53 @@ L1C54:	lda     L11B9
 ;
 ; in_id = cur_cluster.sprite;
 ;
-	.dbg	line, "main.c", 2233
+	.dbg	line, "main.c", 2234
 	lda     _cur_cluster+20
 	sta     _in_id
 ;
 ; if (in_y < min_y)
 ;
-	.dbg	line, "main.c", 2237
+	.dbg	line, "main.c", 2238
 	lda     _in_y
 	cmp     _min_y
-	bcs     L1C55
+	bcs     L1C57
 ;
 ; min_y = in_y;
 ;
-	.dbg	line, "main.c", 2239
+	.dbg	line, "main.c", 2240
 	sta     _min_y
 ;
 ; if (in_y > max_y)
 ;
-	.dbg	line, "main.c", 2241
-L1C55:	lda     _in_y
+	.dbg	line, "main.c", 2242
+L1C57:	lda     _in_y
 	sec
 	sbc     _max_y
-	bcc     L11DB
-	beq     L11DB
+	bcc     L11DD
+	beq     L11DD
 ;
 ; max_y = in_y;
 ;
-	.dbg	line, "main.c", 2243
+	.dbg	line, "main.c", 2244
 	lda     _in_y
 	sta     _max_y
 ;
 ; set_block();
 ;
-	.dbg	line, "main.c", 2246
-L11DB:	jsr     _set_block
+	.dbg	line, "main.c", 2247
+L11DD:	jsr     _set_block
 ;
 ; for (i = 0; i < 4; ++i)
 ;
-	.dbg	line, "main.c", 2220
-	inc     L11B9
-	jmp     L1C54
+	.dbg	line, "main.c", 2221
+	inc     L11BB
+	jmp     L1C56
 ;
 ; SFX_PLAY_WRAPPER(SOUND_LAND);
 ;
-	.dbg	line, "main.c", 2251
-L11C0:	lda     _sfx_on
-	beq     L1C56
+	.dbg	line, "main.c", 2252
+L11C2:	lda     _sfx_on
+	beq     L1C58
 	lda     #$01
 	jsr     pusha
 	lda     #$00
@@ -6832,28 +6837,15 @@ L11C0:	lda     _sfx_on
 ;
 ; cur_block.y = 255;
 ;
-	.dbg	line, "main.c", 2264
-L1C56:	lda     #$FF
+	.dbg	line, "main.c", 2265
+L1C58:	lda     #$FF
 	sta     _cur_block+1
 ;
 ; oam_set(0);
 ;
-	.dbg	line, "main.c", 2268
+	.dbg	line, "main.c", 2269
 	lda     #$00
 	jsr     _oam_set
-;
-; oam_spr(0, 0, 0, 0);
-;
-	.dbg	line, "main.c", 2270
-	jsr     decsp3
-	lda     #$00
-	ldy     #$02
-	sta     (sp),y
-	dey
-	sta     (sp),y
-	dey
-	sta     (sp),y
-	jsr     _oam_spr
 ;
 ; oam_spr(0, 0, 0, 0);
 ;
@@ -6894,22 +6886,35 @@ L1C56:	lda     #$FF
 	sta     (sp),y
 	jsr     _oam_spr
 ;
+; oam_spr(0, 0, 0, 0);
+;
+	.dbg	line, "main.c", 2274
+	jsr     decsp3
+	lda     #$00
+	ldy     #$02
+	sta     (sp),y
+	dey
+	sta     (sp),y
+	dey
+	sta     (sp),y
+	jsr     _oam_spr
+;
 ; if (attack_style == ATTACK_ON_LAND)
 ;
-	.dbg	line, "main.c", 2276
+	.dbg	line, "main.c", 2277
 	lda     _attack_style
-	bne     L11FE
+	bne     L1200
 ;
 ; attack_queued = 1;
 ;
-	.dbg	line, "main.c", 2278
+	.dbg	line, "main.c", 2279
 	lda     #$01
 	sta     _attack_queued
 ;
 ; clear_rows_in_data(max_y, 0);
 ;
-	.dbg	line, "main.c", 2287
-L11FE:	lda     _max_y
+	.dbg	line, "main.c", 2288
+L1200:	lda     _max_y
 	jsr     pusha
 	lda     #$00
 	jmp     _clear_rows_in_data
@@ -6934,20 +6939,20 @@ L11FE:	lda     _max_y
 ;
 ; {
 ;
-	.dbg	line, "main.c", 2293
+	.dbg	line, "main.c", 2294
 	jsr     pusha
 ;
 ; return (y > BOARD_END_Y_PX_BOARD || x > BOARD_END_X_PX_BOARD || game_board[TILE_TO_BOARD_INDEX(x, y)]);
 ;
-	.dbg	line, "main.c", 2294
+	.dbg	line, "main.c", 2295
 	ldy     #$00
 	lda     (sp),y
 	cmp     #$18
-	bcs     L1C58
+	bcs     L1C5A
 	iny
 	lda     (sp),y
 	cmp     #$0A
-	bcs     L1C58
+	bcs     L1C5A
 	dey
 	lda     (sp),y
 	tay
@@ -6958,24 +6963,24 @@ L11FE:	lda     _max_y
 	lda     (sp),y
 	clc
 	adc     ptr1
-	bcc     L1C57
+	bcc     L1C59
 	inx
-L1C57:	sta     ptr1
+L1C59:	sta     ptr1
 	txa
 	clc
 	adc     #>(_game_board)
 	sta     ptr1+1
 	ldy     #<(_game_board)
 	lda     (ptr1),y
-	bne     L1C58
+	bne     L1C5A
 	tax
 	jmp     incsp2
-L1C58:	lda     #$01
+L1C5A:	lda     #$01
 	ldx     #$00
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2295
+	.dbg	line, "main.c", 2296
 	jmp     incsp2
 	.dbg	line
 
@@ -6996,34 +7001,34 @@ L1C58:	lda     #$01
 ;
 ; for (local_ix = 0; local_ix <= BOARD_END_X_PX_BOARD; ++local_ix)
 ;
-	.dbg	line, "main.c", 2300
+	.dbg	line, "main.c", 2301
 	lda     #$00
 	sta     _local_ix
 	tax
-L1C5B:	lda     _local_ix
+L1C5D:	lda     _local_ix
 	cmp     #$0A
-	bcs     L1C5F
+	bcs     L1C61
 ;
 ; for (local_iy = 0; local_iy <= BOARD_END_Y_PX_BOARD; ++local_iy)
 ;
-	.dbg	line, "main.c", 2302
+	.dbg	line, "main.c", 2303
 	lda     #$00
 	sta     _local_iy
 	tax
-L1C5C:	lda     _local_iy
+L1C5E:	lda     _local_iy
 	cmp     #$18
-	bcs     L1C5E
+	bcs     L1C60
 ;
 ; if (game_board[TILE_TO_BOARD_INDEX(local_ix, local_iy)] != 0)
 ;
-	.dbg	line, "main.c", 2304
+	.dbg	line, "main.c", 2305
 	ldy     _local_iy
 	lda     _board_lookup_y,y
 	clc
 	adc     _local_ix
-	bcc     L1C5A
+	bcc     L1C5C
 	inx
-L1C5A:	sta     ptr1
+L1C5C:	sta     ptr1
 	txa
 	clc
 	adc     #>(_game_board)
@@ -7031,34 +7036,34 @@ L1C5A:	sta     ptr1
 	ldy     #<(_game_board)
 	ldx     #$00
 	lda     (ptr1),y
-	beq     L1C5D
+	beq     L1C5F
 ;
 ; return 0;
 ;
-	.dbg	line, "main.c", 2306
+	.dbg	line, "main.c", 2307
 	txa
 	rts
 ;
 ; for (local_iy = 0; local_iy <= BOARD_END_Y_PX_BOARD; ++local_iy)
 ;
-	.dbg	line, "main.c", 2302
-L1C5D:	inc     _local_iy
-	jmp     L1C5C
+	.dbg	line, "main.c", 2303
+L1C5F:	inc     _local_iy
+	jmp     L1C5E
 ;
 ; for (local_ix = 0; local_ix <= BOARD_END_X_PX_BOARD; ++local_ix)
 ;
-	.dbg	line, "main.c", 2300
-L1C5E:	inc     _local_ix
-	jmp     L1C5B
+	.dbg	line, "main.c", 2301
+L1C60:	inc     _local_ix
+	jmp     L1C5D
 ;
 ; return 1;
 ;
-	.dbg	line, "main.c", 2310
-L1C5F:	lda     #$01
+	.dbg	line, "main.c", 2311
+L1C61:	lda     #$01
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2311
+	.dbg	line, "main.c", 2312
 	rts
 	.dbg	line
 
@@ -7076,13 +7081,13 @@ L1C5F:	lda     #$01
 
 .segment	"BSS"
 
-L122D:
-	.res	1,$00
-L122E:
-	.res	1,$00
 L122F:
 	.res	1,$00
 L1230:
+	.res	1,$00
+L1231:
+	.res	1,$00
+L1232:
 	.res	1,$00
 
 .segment	"CODE"
@@ -7090,98 +7095,98 @@ L1230:
 ;
 ; for (i = 0; i < 4; ++i)
 ;
-	.dbg	line, "main.c", 2320
+	.dbg	line, "main.c", 2321
 	lda     #$00
-	sta     L122F
+	sta     L1231
 	tax
-L1C63:	lda     L122F
+L1C65:	lda     L1231
 	cmp     #$04
-	bcs     L1C66
+	bcs     L1C68
 ;
 ; j = cur_cluster.layout[i];
 ;
-	.dbg	line, "main.c", 2323
-	ldy     L122F
+	.dbg	line, "main.c", 2324
+	ldy     L1231
 	lda     _cur_cluster,y
-	sta     L1230
+	sta     L1232
 ;
 ; local_ix = morton_compact_one_by_one(j >> 0); //index_to_x_lookup[j];
 ;
-	.dbg	line, "main.c", 2326
+	.dbg	line, "main.c", 2327
 	jsr     _morton_compact_one_by_one
 	sta     _local_ix
 ;
 ; local_iy = morton_compact_one_by_one(j >> 1); //index_to_y_lookup[j];
 ;
-	.dbg	line, "main.c", 2327
-	lda     L1230
+	.dbg	line, "main.c", 2328
+	lda     L1232
 	lsr     a
 	jsr     _morton_compact_one_by_one
 	sta     _local_iy
 ;
 ; x = cur_block.x + local_ix;
 ;
-	.dbg	line, "main.c", 2329
+	.dbg	line, "main.c", 2330
 	lda     _cur_block
 	clc
 	adc     _local_ix
-	sta     L122D
+	sta     L122F
 ;
 ; y = cur_block.y + local_iy;
 ;
-	.dbg	line, "main.c", 2330
+	.dbg	line, "main.c", 2331
 	lda     _cur_block+1
 	clc
 	adc     _local_iy
-	sta     L122E
+	sta     L1230
 ;
 ; if (y > BOARD_END_Y_PX_BOARD || x > BOARD_END_X_PX_BOARD || game_board[TILE_TO_BOARD_INDEX(x, y)])
 ;
-	.dbg	line, "main.c", 2332
+	.dbg	line, "main.c", 2333
 	cmp     #$18
-	bcs     L1C64
-	lda     L122D
+	bcs     L1C66
+	lda     L122F
 	cmp     #$0A
-	bcs     L1C64
-	ldy     L122E
+	bcs     L1C66
+	ldy     L1230
 	ldx     #$00
 	lda     _board_lookup_y,y
 	clc
-	adc     L122D
-	bcc     L1C62
+	adc     L122F
+	bcc     L1C64
 	inx
-L1C62:	sta     ptr1
+L1C64:	sta     ptr1
 	txa
 	clc
 	adc     #>(_game_board)
 	sta     ptr1+1
 	ldy     #<(_game_board)
 	lda     (ptr1),y
-	bne     L1C64
+	bne     L1C66
 	tax
-	jmp     L1C65
+	jmp     L1C67
 ;
 ; return 1;
 ;
-	.dbg	line, "main.c", 2335
-L1C64:	ldx     #$00
+	.dbg	line, "main.c", 2336
+L1C66:	ldx     #$00
 	lda     #$01
 	rts
 ;
 ; for (i = 0; i < 4; ++i)
 ;
-	.dbg	line, "main.c", 2320
-L1C65:	inc     L122F
-	jmp     L1C63
+	.dbg	line, "main.c", 2321
+L1C67:	inc     L1231
+	jmp     L1C65
 ;
 ; return 0;
 ;
-	.dbg	line, "main.c", 2339
-L1C66:	txa
+	.dbg	line, "main.c", 2340
+L1C68:	txa
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2340
+	.dbg	line, "main.c", 2341
 	rts
 	.dbg	line
 
@@ -7203,12 +7208,12 @@ L1C66:	txa
 ;
 ; {
 ;
-	.dbg	line, "main.c", 2678
+	.dbg	line, "main.c", 2679
 	jsr     pusha
 ;
 ; x &= 0x55;
 ;
-	.dbg	line, "main.c", 2679
+	.dbg	line, "main.c", 2680
 	ldy     #$00
 	lda     (sp),y
 	and     #$55
@@ -7216,7 +7221,7 @@ L1C66:	txa
 ;
 ; x = ((x ^ (x >> 1)) & 0x33);
 ;
-	.dbg	line, "main.c", 2680
+	.dbg	line, "main.c", 2681
 	lsr     a
 	eor     (sp),y
 	and     #$33
@@ -7224,7 +7229,7 @@ L1C66:	txa
 ;
 ; x = ((x ^ (x >> 2)) & 0x0f);
 ;
-	.dbg	line, "main.c", 2681
+	.dbg	line, "main.c", 2682
 	lsr     a
 	lsr     a
 	eor     (sp),y
@@ -7233,13 +7238,13 @@ L1C66:	txa
 ;
 ; return x;
 ;
-	.dbg	line, "main.c", 2682
+	.dbg	line, "main.c", 2683
 	ldx     #$00
 	lda     (sp),y
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2683
+	.dbg	line, "main.c", 2684
 	jmp     incsp1
 	.dbg	line
 
@@ -7257,9 +7262,9 @@ L1C66:	txa
 
 .segment	"BSS"
 
-L132B:
+L132D:
 	.res	1,$00
-L132C:
+L132E:
 	.res	1,$00
 
 .segment	"CODE"
@@ -7267,106 +7272,106 @@ L132C:
 ;
 ; id = 0;
 ;
-	.dbg	line, "main.c", 2478
+	.dbg	line, "main.c", 2479
 	lda     #$00
 	sta     _id
 ;
 ; delay_lock_remaining = -1;
 ;
-	.dbg	line, "main.c", 2480
+	.dbg	line, "main.c", 2481
 	lda     #$FF
 	sta     _delay_lock_remaining
 ;
 ; require_new_down_button = 1;
 ;
-	.dbg	line, "main.c", 2482
+	.dbg	line, "main.c", 2483
 	lda     #$01
 	sta     _require_new_down_button
 ;
 ; fall_frame_counter = fall_rate;
 ;
-	.dbg	line, "main.c", 2483
+	.dbg	line, "main.c", 2484
 	lda     _fall_rate
 	sta     _fall_frame_counter
 ;
 ; can_hold_cluster = 1;
 ;
-	.dbg	line, "main.c", 2486
+	.dbg	line, "main.c", 2487
 	lda     #$01
 	sta     _can_hold_cluster
 ;
 ; cur_rot = 0;
 ;
-	.dbg	line, "main.c", 2489
+	.dbg	line, "main.c", 2490
 	lda     #$00
 	sta     _cur_rot
 ;
 ; is_last_rotate = 0;
 ;
-	.dbg	line, "main.c", 2490
+	.dbg	line, "main.c", 2491
 	sta     _is_last_rotate
 ;
 ; memcpy(cur_cluster.def, next_cluster.def, 4 * 4);
 ;
-	.dbg	line, "main.c", 2493
+	.dbg	line, "main.c", 2494
 	ldy     #$0F
-L133F:	lda     _next_cluster+4,y
+L1341:	lda     _next_cluster+4,y
 	sta     _cur_cluster+4,y
 	dey
-	bpl     L133F
+	bpl     L1341
 ;
 ; memcpy(cur_cluster.layout, cur_cluster.def[0], 4);
 ;
-	.dbg	line, "main.c", 2494
+	.dbg	line, "main.c", 2495
 	ldy     #$03
-L1345:	lda     _cur_cluster+4,y
+L1347:	lda     _cur_cluster+4,y
 	sta     _cur_cluster,y
 	dey
-	bpl     L1345
+	bpl     L1347
 ;
 ; cur_cluster.sprite = next_cluster.sprite;
 ;
-	.dbg	line, "main.c", 2495
+	.dbg	line, "main.c", 2496
 	lda     _next_cluster+20
 	sta     _cur_cluster+20
 ;
 ; cur_cluster.id = next_cluster.id;
 ;
-	.dbg	line, "main.c", 2496
+	.dbg	line, "main.c", 2497
 	lda     _next_cluster+21
 	sta     _cur_cluster+21
 ;
 ; cur_block.x = 3; //(BOARD_END_Y_PX_BOARD >> 1);
 ;
-	.dbg	line, "main.c", 2499
+	.dbg	line, "main.c", 2500
 	lda     #$03
 	sta     _cur_block
 ;
 ; cur_block.y = cluster_offsets[cur_cluster.id];
 ;
-	.dbg	line, "main.c", 2500
+	.dbg	line, "main.c", 2501
 	ldy     _cur_cluster+21
 	lda     _cluster_offsets,y
 	sta     _cur_block+1
 ;
 ; id = bag[bag_index];
 ;
-	.dbg	line, "main.c", 2513
+	.dbg	line, "main.c", 2514
 	ldy     _bag_index
 	lda     _bag,y
 	sta     _id
 ;
 ; if (bag_index == (NUM_CLUSTERS - 1))
 ;
-	.dbg	line, "main.c", 2514
+	.dbg	line, "main.c", 2515
 	ldx     #$00
 	lda     _bag_index
 	cmp     #$06
-	bne     L1C6A
+	bne     L1C6C
 ;
 ; randomize_bag(bag, NUM_CLUSTERS);
 ;
-	.dbg	line, "main.c", 2516
+	.dbg	line, "main.c", 2517
 	lda     #<(_bag)
 	ldx     #>(_bag)
 	jsr     pushax
@@ -7375,43 +7380,43 @@ L1345:	lda     _cur_cluster+4,y
 ;
 ; bag_index = (bag_index + 1 == NUM_CLUSTERS ? 0 : bag_index + 1);
 ;
-	.dbg	line, "main.c", 2523
+	.dbg	line, "main.c", 2524
 	ldx     #$00
-L1C6A:	lda     _bag_index
+L1C6C:	lda     _bag_index
 	clc
 	adc     #$01
-	bcc     L135D
+	bcc     L135F
 	inx
-L135D:	cpx     #$00
-	bne     L135F
+L135F:	cpx     #$00
+	bne     L1361
 	cmp     #$07
-	bne     L135F
+	bne     L1361
 	txa
-	jmp     L1C6B
-L135F:	lda     _bag_index
+	jmp     L1C6D
+L1361:	lda     _bag_index
 	clc
 	adc     #$01
-L1C6B:	sta     _bag_index
+L1C6D:	sta     _bag_index
 ;
 ; next_cluster.id = id;
 ;
-	.dbg	line, "main.c", 2525
+	.dbg	line, "main.c", 2526
 	lda     _id
 	sta     _next_cluster+21
 ;
 ; memcpy(next_cluster.def, cluster_defs_classic[id], (4 * 4));
 ;
-	.dbg	line, "main.c", 2526
+	.dbg	line, "main.c", 2527
 	lda     #<(_next_cluster+4)
 	ldx     #>(_next_cluster+4)
 	jsr     pushax
 	ldx     #$00
 	lda     _id
 	asl     a
-	bcc     L1C69
+	bcc     L1C6B
 	inx
 	clc
-L1C69:	adc     #<(_cluster_defs_classic)
+L1C6B:	adc     #<(_cluster_defs_classic)
 	sta     ptr1
 	txa
 	adc     #>(_cluster_defs_classic)
@@ -7428,41 +7433,41 @@ L1C69:	adc     #<(_cluster_defs_classic)
 ;
 ; memcpy(next_cluster.layout, next_cluster.def[0], 4);
 ;
-	.dbg	line, "main.c", 2527
+	.dbg	line, "main.c", 2528
 	ldy     #$03
-L1371:	lda     _next_cluster+4,y
+L1373:	lda     _next_cluster+4,y
 	sta     _next_cluster,y
 	dey
-	bpl     L1371
+	bpl     L1373
 ;
 ; next_cluster.sprite = cluster_sprites[id];
 ;
-	.dbg	line, "main.c", 2528
+	.dbg	line, "main.c", 2529
 	ldy     _id
 	lda     _cluster_sprites,y
 	sta     _next_cluster+20
 ;
 ; local_iy = 0;
 ;
-	.dbg	line, "main.c", 2532
+	.dbg	line, "main.c", 2533
 	lda     #$00
 	sta     _local_iy
 ;
 ; local_ix = 0;
 ;
-	.dbg	line, "main.c", 2533
+	.dbg	line, "main.c", 2534
 	sta     _local_ix
 ;
 ; local_t = next_cluster.sprite;
 ;
-	.dbg	line, "main.c", 2534
+	.dbg	line, "main.c", 2535
 	sta     _local_t+1
 	lda     _next_cluster+20
 	sta     _local_t
 ;
 ; multi_vram_buffer_horz(empty_row, 4, get_ppu_addr(cur_nt, 120, 16));
 ;
-	.dbg	line, "main.c", 2537
+	.dbg	line, "main.c", 2538
 	jsr     decsp3
 	lda     #<(_empty_row)
 	ldy     #$01
@@ -7486,7 +7491,7 @@ L1371:	lda     _next_cluster+4,y
 ;
 ; multi_vram_buffer_horz(empty_row, 4, get_ppu_addr(cur_nt, 120, 24));
 ;
-	.dbg	line, "main.c", 2538
+	.dbg	line, "main.c", 2539
 	jsr     decsp3
 	lda     #<(_empty_row)
 	ldy     #$01
@@ -7510,37 +7515,37 @@ L1371:	lda     _next_cluster+4,y
 ;
 ; for (i = 0; i < 4; ++i)
 ;
-	.dbg	line, "main.c", 2540
+	.dbg	line, "main.c", 2541
 	lda     #$00
-	sta     L132B
-L1C6C:	lda     L132B
+	sta     L132D
+L1C6E:	lda     L132D
 	cmp     #$04
-	bcs     L1C6E
+	bcs     L1C70
 ;
 ; j = next_cluster.layout[i];
 ;
-	.dbg	line, "main.c", 2543
-	ldy     L132B
+	.dbg	line, "main.c", 2544
+	ldy     L132D
 	lda     _next_cluster,y
-	sta     L132C
+	sta     L132E
 ;
 ; local_ix = morton_compact_one_by_one(j >> 0); //index_to_x_lookup[j];
 ;
-	.dbg	line, "main.c", 2546
+	.dbg	line, "main.c", 2547
 	jsr     _morton_compact_one_by_one
 	sta     _local_ix
 ;
 ; local_iy = morton_compact_one_by_one(j >> 1); //index_to_y_lookup[j];
 ;
-	.dbg	line, "main.c", 2547
-	lda     L132C
+	.dbg	line, "main.c", 2548
+	lda     L132E
 	lsr     a
 	jsr     _morton_compact_one_by_one
 	sta     _local_iy
 ;
 ; one_vram_buffer(local_t, get_ppu_addr(cur_nt, 120 + (local_ix << 3), (next_cluster.id != 3 ? 16 : 8) + (local_iy << 3))); //8 + (local_iy << 3)
 ;
-	.dbg	line, "main.c", 2549
+	.dbg	line, "main.c", 2550
 	lda     _local_t
 	jsr     pusha
 	jsr     decsp2
@@ -7557,11 +7562,11 @@ L1C6C:	lda     L132B
 	sta     (sp),y
 	lda     _next_cluster+21
 	cmp     #$03
-	beq     L1C6D
+	beq     L1C6F
 	lda     #$10
-	jmp     L13A7
-L1C6D:	lda     #$08
-L13A7:	sta     ptr1
+	jmp     L13A9
+L1C6F:	lda     #$08
+L13A9:	sta     ptr1
 	lda     _local_iy
 	asl     a
 	asl     a
@@ -7573,29 +7578,29 @@ L13A7:	sta     ptr1
 ;
 ; for (i = 0; i < 4; ++i)
 ;
-	.dbg	line, "main.c", 2540
-	inc     L132B
-	jmp     L1C6C
+	.dbg	line, "main.c", 2541
+	inc     L132D
+	jmp     L1C6E
 ;
 ; if (state != STATE_OVER && is_cluster_colliding())
 ;
-	.dbg	line, "main.c", 2557
-L1C6E:	lda     _state
+	.dbg	line, "main.c", 2558
+L1C70:	lda     _state
 	cmp     #$06
-	beq     L1C6F
+	beq     L1C71
 	jsr     _is_cluster_colliding
 	tax
-	bne     L13AB
-L1C6F:	rts
+	bne     L13AD
+L1C71:	rts
 ;
 ; put_cur_cluster();
 ;
-	.dbg	line, "main.c", 2561
-L13AB:	jsr     _put_cur_cluster
+	.dbg	line, "main.c", 2562
+L13AD:	jsr     _put_cur_cluster
 ;
 ; go_to_state(STATE_OVER);
 ;
-	.dbg	line, "main.c", 2562
+	.dbg	line, "main.c", 2563
 	lda     #$06
 	jmp     _go_to_state
 	.dbg	line
@@ -7615,11 +7620,11 @@ L13AB:	jsr     _put_cur_cluster
 
 .segment	"BSS"
 
-L13CA:
-	.res	1,$00
-L13CB:
-	.res	1,$00
 L13CC:
+	.res	1,$00
+L13CD:
+	.res	1,$00
+L13CE:
 	.res	1,$00
 
 .segment	"CODE"
@@ -7627,24 +7632,24 @@ L13CC:
 ;
 ; {
 ;
-	.dbg	line, "main.c", 2591
+	.dbg	line, "main.c", 2592
 	jsr     pusha
 ;
 ; old_rot = cur_rot;
 ;
-	.dbg	line, "main.c", 2594
+	.dbg	line, "main.c", 2595
 	lda     _cur_rot
-	sta     L13CA
+	sta     L13CC
 ;
 ; old_is_last_rotate = is_last_rotate;
 ;
-	.dbg	line, "main.c", 2595
+	.dbg	line, "main.c", 2596
 	lda     _is_last_rotate
-	sta     L13CB
+	sta     L13CD
 ;
 ; cur_rot = (cur_rot + dir) & 3; // % 4
 ;
-	.dbg	line, "main.c", 2596
+	.dbg	line, "main.c", 2597
 	ldy     #$00
 	lda     (sp),y
 	clc
@@ -7654,7 +7659,7 @@ L13CC:
 ;
 ; memcpy(cur_cluster.layout, cur_cluster.def[cur_rot], 4);
 ;
-	.dbg	line, "main.c", 2598
+	.dbg	line, "main.c", 2599
 	lda     #<(_cur_cluster)
 	ldx     #>(_cur_cluster)
 	jsr     pushax
@@ -7675,213 +7680,183 @@ L13CC:
 ;
 ; if (is_cluster_colliding())
 ;
-	.dbg	line, "main.c", 2600
+	.dbg	line, "main.c", 2601
 	jsr     _is_cluster_colliding
 	tax
-	jeq     L1C83
+	jeq     L1C85
 ;
 ; if (cur_cluster.id != I_CLUSTER)
 ;
-	.dbg	line, "main.c", 2602
+	.dbg	line, "main.c", 2603
 	lda     _cur_cluster+21
 	cmp     #$02
-	jeq     L1C7B
+	jeq     L1C7D
 ;
 ; if (((old_rot == 0) & (cur_rot == 1)) || ((old_rot == 2) & (cur_rot == 1)))
 ;
-	.dbg	line, "main.c", 2604
-	lda     L13CA
+	.dbg	line, "main.c", 2605
+	lda     L13CC
 	jsr     booleq
 	jsr     pusha0
 	lda     _cur_rot
 	cmp     #$01
-	jsr     booleq
-	jsr     tosanda0
-	cmp     #$00
-	bne     L1C74
-	lda     L13CA
-	cmp     #$02
-	jsr     booleq
-	jsr     pusha0
-	lda     _cur_rot
-	cmp     #$01
-	jsr     booleq
-	jsr     tosanda0
-	cmp     #$00
-	beq     L1C75
-;
-; result = rotate_srs(0);
-;
-	.dbg	line, "main.c", 2606
-L1C74:	lda     #$00
-;
-; else if (((old_rot == 1) & (cur_rot == 0)) || ((old_rot == 1) & (cur_rot == 2)))
-;
-	.dbg	line, "main.c", 2608
-	jmp     L1C85
-L1C75:	lda     L13CA
-	cmp     #$01
-	jsr     booleq
-	jsr     pusha0
-	lda     _cur_rot
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
 	bne     L1C76
-	lda     L13CA
-	cmp     #$01
+	lda     L13CC
+	cmp     #$02
 	jsr     booleq
 	jsr     pusha0
 	lda     _cur_rot
-	cmp     #$02
+	cmp     #$01
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
 	beq     L1C77
 ;
-; result = rotate_srs(1);
+; result = rotate_srs(0);
 ;
-	.dbg	line, "main.c", 2610
-L1C76:	lda     #$01
+	.dbg	line, "main.c", 2607
+L1C76:	lda     #$00
 ;
-; else if (((old_rot == 2) & (cur_rot == 3)) || ((old_rot == 0) & (cur_rot == 3)))
+; else if (((old_rot == 1) & (cur_rot == 0)) || ((old_rot == 1) & (cur_rot == 2)))
 ;
-	.dbg	line, "main.c", 2612
-	jmp     L1C85
-L1C77:	lda     L13CA
-	cmp     #$02
+	.dbg	line, "main.c", 2609
+	jmp     L1C87
+L1C77:	lda     L13CC
+	cmp     #$01
 	jsr     booleq
 	jsr     pusha0
 	lda     _cur_rot
-	cmp     #$03
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
 	bne     L1C78
-	lda     L13CA
+	lda     L13CC
+	cmp     #$01
 	jsr     booleq
 	jsr     pusha0
 	lda     _cur_rot
-	cmp     #$03
+	cmp     #$02
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
 	beq     L1C79
 ;
-; result = rotate_srs(2);
+; result = rotate_srs(1);
 ;
-	.dbg	line, "main.c", 2614
-L1C78:	lda     #$02
+	.dbg	line, "main.c", 2611
+L1C78:	lda     #$01
 ;
-; else if (((old_rot == 3) & (cur_rot == 2)) || ((old_rot == 3) & (cur_rot == 0)))
+; else if (((old_rot == 2) & (cur_rot == 3)) || ((old_rot == 0) & (cur_rot == 3)))
 ;
-	.dbg	line, "main.c", 2616
-	jmp     L1C85
-L1C79:	lda     L13CA
-	cmp     #$03
+	.dbg	line, "main.c", 2613
+	jmp     L1C87
+L1C79:	lda     L13CC
+	cmp     #$02
 	jsr     booleq
 	jsr     pusha0
 	lda     _cur_rot
-	cmp     #$02
+	cmp     #$03
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
 	bne     L1C7A
-	lda     L13CA
+	lda     L13CC
+	jsr     booleq
+	jsr     pusha0
+	lda     _cur_rot
+	cmp     #$03
+	jsr     booleq
+	jsr     tosanda0
+	cmp     #$00
+	beq     L1C7B
+;
+; result = rotate_srs(2);
+;
+	.dbg	line, "main.c", 2615
+L1C7A:	lda     #$02
+;
+; else if (((old_rot == 3) & (cur_rot == 2)) || ((old_rot == 3) & (cur_rot == 0)))
+;
+	.dbg	line, "main.c", 2617
+	jmp     L1C87
+L1C7B:	lda     L13CC
 	cmp     #$03
 	jsr     booleq
 	jsr     pusha0
 	lda     _cur_rot
-	jsr     booleq
-	jsr     tosanda0
-	cmp     #$00
-	jeq     L1444
-;
-; result = rotate_srs(3);
-;
-	.dbg	line, "main.c", 2618
-L1C7A:	lda     #$03
-	jsr     _rotate_srs
-;
-; else
-;
-	.dbg	line, "main.c", 2621
-	jmp     L1C72
-;
-; if (((old_rot == 0) & (cur_rot == 1)) || ((old_rot == 3) & (cur_rot == 2)))
-;
-	.dbg	line, "main.c", 2623
-L1C7B:	lda     L13CA
-	jsr     booleq
-	jsr     pusha0
-	lda     _cur_rot
-	cmp     #$01
+	cmp     #$02
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
 	bne     L1C7C
-	lda     L13CA
+	lda     L13CC
 	cmp     #$03
 	jsr     booleq
 	jsr     pusha0
 	lda     _cur_rot
-	cmp     #$02
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
-	beq     L1C7D
+	jeq     L1446
 ;
-; result = rotate_srs(4);
+; result = rotate_srs(3);
 ;
-	.dbg	line, "main.c", 2625
-L1C7C:	lda     #$04
+	.dbg	line, "main.c", 2619
+L1C7C:	lda     #$03
 	jsr     _rotate_srs
 ;
-; else if (((old_rot == 1) & (cur_rot == 0)) || ((old_rot == 2) & (cur_rot == 3)))
+; else
 ;
-	.dbg	line, "main.c", 2627
-	jmp     L1C72
-L1C7D:	lda     L13CA
-	cmp     #$01
+	.dbg	line, "main.c", 2622
+	jmp     L1C74
+;
+; if (((old_rot == 0) & (cur_rot == 1)) || ((old_rot == 3) & (cur_rot == 2)))
+;
+	.dbg	line, "main.c", 2624
+L1C7D:	lda     L13CC
 	jsr     booleq
 	jsr     pusha0
 	lda     _cur_rot
+	cmp     #$01
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
 	bne     L1C7E
-	lda     L13CA
-	cmp     #$02
+	lda     L13CC
+	cmp     #$03
 	jsr     booleq
 	jsr     pusha0
 	lda     _cur_rot
-	cmp     #$03
+	cmp     #$02
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
 	beq     L1C7F
 ;
-; result = rotate_srs(5);
+; result = rotate_srs(4);
 ;
-	.dbg	line, "main.c", 2629
-L1C7E:	lda     #$05
+	.dbg	line, "main.c", 2626
+L1C7E:	lda     #$04
 	jsr     _rotate_srs
 ;
-; else if (((old_rot == 1) & (cur_rot == 2)) || ((old_rot == 0) & (cur_rot == 3)))
+; else if (((old_rot == 1) & (cur_rot == 0)) || ((old_rot == 2) & (cur_rot == 3)))
 ;
-	.dbg	line, "main.c", 2631
-	jmp     L1C72
-L1C7F:	lda     L13CA
+	.dbg	line, "main.c", 2628
+	jmp     L1C74
+L1C7F:	lda     L13CC
 	cmp     #$01
 	jsr     booleq
 	jsr     pusha0
 	lda     _cur_rot
-	cmp     #$02
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
 	bne     L1C80
-	lda     L13CA
+	lda     L13CC
+	cmp     #$02
 	jsr     booleq
 	jsr     pusha0
 	lda     _cur_rot
@@ -7891,17 +7866,47 @@ L1C7F:	lda     L13CA
 	cmp     #$00
 	beq     L1C81
 ;
+; result = rotate_srs(5);
+;
+	.dbg	line, "main.c", 2630
+L1C80:	lda     #$05
+	jsr     _rotate_srs
+;
+; else if (((old_rot == 1) & (cur_rot == 2)) || ((old_rot == 0) & (cur_rot == 3)))
+;
+	.dbg	line, "main.c", 2632
+	jmp     L1C74
+L1C81:	lda     L13CC
+	cmp     #$01
+	jsr     booleq
+	jsr     pusha0
+	lda     _cur_rot
+	cmp     #$02
+	jsr     booleq
+	jsr     tosanda0
+	cmp     #$00
+	bne     L1C82
+	lda     L13CC
+	jsr     booleq
+	jsr     pusha0
+	lda     _cur_rot
+	cmp     #$03
+	jsr     booleq
+	jsr     tosanda0
+	cmp     #$00
+	beq     L1C83
+;
 ; result = rotate_srs(6);
 ;
-	.dbg	line, "main.c", 2633
-L1C80:	lda     #$06
+	.dbg	line, "main.c", 2634
+L1C82:	lda     #$06
 	jsr     _rotate_srs
 ;
 ; else if (((old_rot == 2) & (cur_rot == 1)) || ((old_rot == 3) & (cur_rot == 0)))
 ;
-	.dbg	line, "main.c", 2635
-	jmp     L1C72
-L1C81:	lda     L13CA
+	.dbg	line, "main.c", 2636
+	jmp     L1C74
+L1C83:	lda     L13CC
 	cmp     #$02
 	jsr     booleq
 	jsr     pusha0
@@ -7910,8 +7915,8 @@ L1C81:	lda     L13CA
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
-	bne     L1C82
-	lda     L13CA
+	bne     L1C84
+	lda     L13CC
 	cmp     #$03
 	jsr     booleq
 	jsr     pusha0
@@ -7919,46 +7924,46 @@ L1C81:	lda     L13CA
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
-	beq     L1444
+	beq     L1446
 ;
 ; result = rotate_srs(7);
 ;
-	.dbg	line, "main.c", 2637
-L1C82:	lda     #$07
-L1C85:	jsr     _rotate_srs
+	.dbg	line, "main.c", 2638
+L1C84:	lda     #$07
+L1C87:	jsr     _rotate_srs
 ;
 ; else
 ;
-	.dbg	line, "main.c", 2641
-	jmp     L1C72
+	.dbg	line, "main.c", 2642
+	jmp     L1C74
 ;
 ; result = 1;
 ;
-	.dbg	line, "main.c", 2643
-L1C83:	lda     #$01
-L1C72:	sta     L13CC
+	.dbg	line, "main.c", 2644
+L1C85:	lda     #$01
+L1C74:	sta     L13CE
 ;
 ; if (result == 0)
 ;
-	.dbg	line, "main.c", 2646
-L1444:	lda     L13CC
-	bne     L1C84
+	.dbg	line, "main.c", 2647
+L1446:	lda     L13CE
+	bne     L1C86
 ;
 ; cur_rot = old_rot;
 ;
-	.dbg	line, "main.c", 2648
-	lda     L13CA
+	.dbg	line, "main.c", 2649
+	lda     L13CC
 	sta     _cur_rot
 ;
 ; is_last_rotate = old_is_last_rotate;
 ;
-	.dbg	line, "main.c", 2649
-	lda     L13CB
+	.dbg	line, "main.c", 2650
+	lda     L13CD
 	sta     _is_last_rotate
 ;
 ; memcpy(cur_cluster.layout, cur_cluster.def[cur_rot], 4);
 ;
-	.dbg	line, "main.c", 2650
+	.dbg	line, "main.c", 2651
 	lda     #<(_cur_cluster)
 	ldx     #>(_cur_cluster)
 	jsr     pushax
@@ -7979,37 +7984,37 @@ L1444:	lda     L13CC
 ;
 ; SFX_PLAY_WRAPPER(SOUND_BLOCKED);
 ;
-	.dbg	line, "main.c", 2651
+	.dbg	line, "main.c", 2652
 	lda     _sfx_on
-	beq     L145B
+	beq     L145D
 	lda     #$06
 	jsr     pusha
 	lda     #$00
 ;
 ; else
 ;
-	.dbg	line, "main.c", 2653
-	jmp     L1C73
+	.dbg	line, "main.c", 2654
+	jmp     L1C75
 ;
 ; is_last_rotate = 1;
 ;
-	.dbg	line, "main.c", 2655
-L1C84:	lda     #$01
+	.dbg	line, "main.c", 2656
+L1C86:	lda     #$01
 	sta     _is_last_rotate
 ;
 ; SFX_PLAY_WRAPPER(SOUND_ROTATE);
 ;
-	.dbg	line, "main.c", 2656
+	.dbg	line, "main.c", 2657
 	lda     _sfx_on
-	beq     L145B
+	beq     L145D
 	lda     #$00
 	jsr     pusha
-L1C73:	jsr     _sfx_play
+L1C75:	jsr     _sfx_play
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2658
-L145B:	jmp     incsp1
+	.dbg	line, "main.c", 2659
+L145D:	jmp     incsp1
 	.dbg	line
 
 .endproc
@@ -8027,9 +8032,9 @@ L145B:	jmp     incsp1
 
 .segment	"BSS"
 
-L1462:
+L1464:
 	.res	1,$00
-L1463:
+L1465:
 	.res	1,$00
 
 .segment	"CODE"
@@ -8037,22 +8042,22 @@ L1463:
 ;
 ; {
 ;
-	.dbg	line, "main.c", 2661
+	.dbg	line, "main.c", 2662
 	jsr     pusha
 ;
 ; for (test = 0; test < 5; ++test)
 ;
-	.dbg	line, "main.c", 2664
+	.dbg	line, "main.c", 2665
 	lda     #$00
-	sta     L1462
+	sta     L1464
 	tax
-L1C87:	lda     L1462
+L1C89:	lda     L1464
 	cmp     #$05
-	bcs     L1C88
+	bcs     L1C8A
 ;
 ; morton = srs_rotate_lookup[case_id][test];
 ;
-	.dbg	line, "main.c", 2666
+	.dbg	line, "main.c", 2667
 	lda     (sp,x)
 	jsr     mulax5
 	clc
@@ -8063,16 +8068,16 @@ L1C87:	lda     L1462
 	tax
 	tya
 	clc
-	adc     L1462
-	bcc     L1C86
+	adc     L1464
+	bcc     L1C88
 	inx
-L1C86:	ldy     #$00
+L1C88:	ldy     #$00
 	jsr     ldaidx
-	sta     L1463
+	sta     L1465
 ;
 ; cur_block.x += (morton_compact_one_by_one(morton >> 0) - 3);
 ;
-	.dbg	line, "main.c", 2667
+	.dbg	line, "main.c", 2668
 	jsr     _morton_compact_one_by_one
 	sec
 	sbc     #$03
@@ -8082,8 +8087,8 @@ L1C86:	ldy     #$00
 ;
 ; cur_block.y += (morton_compact_one_by_one(morton >> 1) - 3);
 ;
-	.dbg	line, "main.c", 2668
-	lda     L1463
+	.dbg	line, "main.c", 2669
+	lda     L1465
 	cmp     #$80
 	ror     a
 	jsr     _morton_compact_one_by_one
@@ -8095,32 +8100,32 @@ L1C86:	ldy     #$00
 ;
 ; if (!is_cluster_colliding())
 ;
-	.dbg	line, "main.c", 2669
+	.dbg	line, "main.c", 2670
 	jsr     _is_cluster_colliding
 	tax
-	bne     L1466
+	bne     L1468
 ;
 ; return 1;
 ;
-	.dbg	line, "main.c", 2671
+	.dbg	line, "main.c", 2672
 	lda     #$01
 	jmp     incsp1
 ;
 ; for (test = 0; test < 5; ++test)
 ;
-	.dbg	line, "main.c", 2664
-L1466:	ldx     #$00
-	inc     L1462
-	jmp     L1C87
+	.dbg	line, "main.c", 2665
+L1468:	ldx     #$00
+	inc     L1464
+	jmp     L1C89
 ;
 ; return 0;
 ;
-	.dbg	line, "main.c", 2674
-L1C88:	txa
+	.dbg	line, "main.c", 2675
+L1C8A:	txa
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2675
+	.dbg	line, "main.c", 2676
 	jmp     incsp1
 	.dbg	line
 
@@ -8138,13 +8143,13 @@ L1C88:	txa
 
 .segment	"BSS"
 
-L1153:
-	.res	1,$00
-L1154:
-	.res	1,$00
 L1155:
 	.res	1,$00
 L1156:
+	.res	1,$00
+L1157:
+	.res	1,$00
+L1158:
 	.res	1,$00
 
 .segment	"CODE"
@@ -8152,13 +8157,13 @@ L1156:
 ;
 ; result = 0;
 ;
-	.dbg	line, "main.c", 2136
+	.dbg	line, "main.c", 2137
 	lda     #$00
-	sta     L1156
+	sta     L1158
 ;
 ; if (cur_cluster.id == T_CLUSTER & is_last_rotate == 1) //Is T cluster
 ;
-	.dbg	line, "main.c", 2137
+	.dbg	line, "main.c", 2138
 	lda     _cur_cluster+21
 	cmp     #$04
 	jsr     booleq
@@ -8168,130 +8173,130 @@ L1156:
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
-	jeq     L1C8D
+	jeq     L1C8F
 ;
 ; j = cur_cluster.layout[2];
 ;
-	.dbg	line, "main.c", 2140
+	.dbg	line, "main.c", 2141
 	lda     _cur_cluster+2
-	sta     L1155
+	sta     L1157
 ;
 ; local_ix = morton_compact_one_by_one(j >> 0);
 ;
-	.dbg	line, "main.c", 2143
+	.dbg	line, "main.c", 2144
 	jsr     _morton_compact_one_by_one
 	sta     _local_ix
 ;
 ; local_iy = morton_compact_one_by_one(j >> 1);
 ;
-	.dbg	line, "main.c", 2144
-	lda     L1155
+	.dbg	line, "main.c", 2145
+	lda     L1157
 	lsr     a
 	jsr     _morton_compact_one_by_one
 	sta     _local_iy
 ;
 ; x = cur_block.x + local_ix;
 ;
-	.dbg	line, "main.c", 2146
+	.dbg	line, "main.c", 2147
 	lda     _cur_block
 	clc
 	adc     _local_ix
-	sta     L1153
+	sta     L1155
 ;
 ; y = cur_block.y + local_iy;
 ;
-	.dbg	line, "main.c", 2147
+	.dbg	line, "main.c", 2148
 	lda     _cur_block+1
 	clc
 	adc     _local_iy
-	sta     L1154
+	sta     L1156
 ;
 ; result += is_block_occupied(x + 1, y - 1);
 ;
-	.dbg	line, "main.c", 2149
-	lda     L1153
+	.dbg	line, "main.c", 2150
+	lda     L1155
 	clc
 	adc     #$01
 	jsr     pusha
-	lda     L1154
+	lda     L1156
 	sec
 	sbc     #$01
 	jsr     _is_block_occupied
 	clc
-	adc     L1156
-	sta     L1156
+	adc     L1158
+	sta     L1158
 ;
 ; result += is_block_occupied(x - 1, y + 1);
 ;
-	.dbg	line, "main.c", 2150
-	lda     L1153
+	.dbg	line, "main.c", 2151
+	lda     L1155
 	sec
 	sbc     #$01
 	jsr     pusha
-	lda     L1154
+	lda     L1156
 	clc
 	adc     #$01
 	jsr     _is_block_occupied
 	clc
-	adc     L1156
-	sta     L1156
+	adc     L1158
+	sta     L1158
 ;
 ; result += is_block_occupied(x + 1, y + 1);
 ;
-	.dbg	line, "main.c", 2151
-	lda     L1153
+	.dbg	line, "main.c", 2152
+	lda     L1155
 	clc
 	adc     #$01
 	jsr     pusha
-	lda     L1154
+	lda     L1156
 	clc
 	adc     #$01
 	jsr     _is_block_occupied
 	clc
-	adc     L1156
-	sta     L1156
+	adc     L1158
+	sta     L1158
 ;
 ; result += is_block_occupied(x - 1, y - 1);
 ;
-	.dbg	line, "main.c", 2152
-	lda     L1153
+	.dbg	line, "main.c", 2153
+	lda     L1155
 	sec
 	sbc     #$01
 	jsr     pusha
-	lda     L1154
+	lda     L1156
 	sec
 	sbc     #$01
 	jsr     _is_block_occupied
 	clc
-	adc     L1156
-	sta     L1156
+	adc     L1158
+	sta     L1158
 ;
 ; if (result >= 3)
 ;
-	.dbg	line, "main.c", 2154
+	.dbg	line, "main.c", 2155
 	cmp     #$03
 	lda     #$00
-	bcc     L1C8B
+	bcc     L1C8D
 ;
 ; result = 1;
 ;
-	.dbg	line, "main.c", 2156
+	.dbg	line, "main.c", 2157
 	lda     #$01
 ;
 ; result = 0;
 ;
-	.dbg	line, "main.c", 2160
-L1C8B:	sta     L1156
+	.dbg	line, "main.c", 2161
+L1C8D:	sta     L1158
 ;
 ; return result;
 ;
-	.dbg	line, "main.c", 2164
+	.dbg	line, "main.c", 2165
 	ldx     #$00
-L1C8D:	lda     L1156
+L1C8F:	lda     L1158
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2165
+	.dbg	line, "main.c", 2166
 	rts
 	.dbg	line
 
@@ -8310,11 +8315,11 @@ L1C8D:	lda     L1156
 
 .segment	"BSS"
 
-L148F:
-	.res	1,$00
-L1490:
-	.res	1,$00
 L1491:
+	.res	1,$00
+L1492:
+	.res	1,$00
+L1493:
 	.res	1,$00
 
 .segment	"CODE"
@@ -8322,75 +8327,75 @@ L1491:
 ;
 ; {
 ;
-	.dbg	line, "main.c", 2686
+	.dbg	line, "main.c", 2687
 	jsr     pusha
 ;
 ; fade_delay = 5;
 ;
-	.dbg	line, "main.c", 2696
+	.dbg	line, "main.c", 2697
 	lda     #$05
-	sta     L1490
+	sta     L1492
 ;
 ; prev_state = state;
 ;
-	.dbg	line, "main.c", 2697
+	.dbg	line, "main.c", 2698
 	lda     _state
-	sta     L1491
+	sta     L1493
 ;
 ; switch (state)
 ;
-	.dbg	line, "main.c", 2699
+	.dbg	line, "main.c", 2700
 	lda     _state
 ;
 ; }
 ;
-	.dbg	line, "main.c", 2795
+	.dbg	line, "main.c", 2796
 	cmp     #$01
-	beq     L149A
+	beq     L149C
 	cmp     #$03
-	beq     L14A3
+	beq     L14A5
 	cmp     #$04
-	beq     L14C1
+	beq     L14C3
 	cmp     #$05
-	beq     L14BD
+	beq     L14BF
 	cmp     #$07
-	jne     L1498
+	jne     L149A
 ;
 ; MUSIC_PLAY_ATTRACT_WRAPPER(MUSIC_TITLE);
 ;
-	.dbg	line, "main.c", 2704
-L149A:	lda     _music_on
-	jeq     L1498
+	.dbg	line, "main.c", 2705
+L149C:	lda     _music_on
+	jeq     L149A
 	lda     #$00
 	jsr     _music_play
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 2705
-	jmp     L1498
+	.dbg	line, "main.c", 2706
+	jmp     L149A
 ;
 ; pal_bg(palette_bg);
 ;
-	.dbg	line, "main.c", 2714
-L14A3:	lda     #<(_palette_bg)
+	.dbg	line, "main.c", 2715
+L14A5:	lda     #<(_palette_bg)
 	ldx     #>(_palette_bg)
 	jsr     _pal_bg
 ;
 ; saved_starting_level = cur_level;
 ;
-	.dbg	line, "main.c", 2715
+	.dbg	line, "main.c", 2716
 	lda     _cur_level
 	sta     _saved_starting_level
 ;
 ; fall_rate = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 ;
-	.dbg	line, "main.c", 2716
+	.dbg	line, "main.c", 2717
 	lda     _cur_level
 	cmp     #$1E
-	bcs     L1C8E
-	jmp     L14B2
-L1C8E:	lda     #$1E
-L14B2:	sta     ptr1
+	bcs     L1C90
+	jmp     L14B4
+L1C90:	lda     #$1E
+L14B4:	sta     ptr1
 	lda     #$00
 	clc
 	adc     #>(_fall_rates_per_level)
@@ -8401,46 +8406,46 @@ L14B2:	sta     ptr1
 ;
 ; row_to_clear = -1;
 ;
-	.dbg	line, "main.c", 2717
+	.dbg	line, "main.c", 2718
 	lda     #$FF
 	sta     _row_to_clear
 ;
 ; start_delay_remaining = START_DELAY;
 ;
-	.dbg	line, "main.c", 2718
+	.dbg	line, "main.c", 2719
 	lda     #$78
 	sta     _start_delay_remaining
 ;
 ; display_level();
 ;
-	.dbg	line, "main.c", 2719
+	.dbg	line, "main.c", 2720
 	jsr     _display_level
 ;
 ; display_score();
 ;
-	.dbg	line, "main.c", 2720
+	.dbg	line, "main.c", 2721
 	jsr     _display_score
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 2721
-	jmp     L1498
+	.dbg	line, "main.c", 2722
+	jmp     L149A
 ;
 ; pal_bright(4);
 ;
-	.dbg	line, "main.c", 2727
-L14BD:	lda     #$04
+	.dbg	line, "main.c", 2728
+L14BF:	lda     #$04
 	jsr     _pal_bright
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 2728
-	jmp     L1498
+	.dbg	line, "main.c", 2729
+	jmp     L149A
 ;
 ; if (cur_score > high_scores[attack_style])
 ;
-	.dbg	line, "main.c", 2778
-L14C1:	lda     _cur_score+3
+	.dbg	line, "main.c", 2779
+L14C3:	lda     _cur_score+3
 	sta     sreg+1
 	lda     _cur_score+2
 	sta     sreg
@@ -8459,11 +8464,11 @@ L14C1:	lda     _cur_score+3
 	tya
 	jsr     ldeaxi
 	jsr     tosugteax
-	beq     L1498
+	beq     L149A
 ;
 ; high_scores[attack_style] = cur_score;
 ;
-	.dbg	line, "main.c", 2780
+	.dbg	line, "main.c", 2781
 	ldx     #$00
 	lda     _attack_style
 	jsr     aslax2
@@ -8486,132 +8491,132 @@ L14C1:	lda     _cur_score+3
 ;
 ; state = new_state;
 ;
-	.dbg	line, "main.c", 2797
-L1498:	ldy     #$00
+	.dbg	line, "main.c", 2798
+L149A:	ldy     #$00
 	lda     (sp),y
 	sta     _state
 ;
 ; ticks_in_state_large = 0;
 ;
-	.dbg	line, "main.c", 2799
+	.dbg	line, "main.c", 2800
 	tya
 	sta     _ticks_in_state_large
 	sta     _ticks_in_state_large+1
 ;
 ; switch (state)
 ;
-	.dbg	line, "main.c", 2801
+	.dbg	line, "main.c", 2802
 	lda     _state
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3213
-	beq     L14D1
+	.dbg	line, "main.c", 3214
+	beq     L14D3
 	cmp     #$01
-	beq     L14E0
+	beq     L14E2
 	cmp     #$02
-	beq     L14EF
+	beq     L14F1
 	cmp     #$03
-	jeq     L152E
+	jeq     L1530
 	cmp     #$04
-	jeq     L1C92
+	jeq     L1C94
 	cmp     #$05
-	jeq     L159A
+	jeq     L159C
 	cmp     #$06
-	jeq     L15AD
+	jeq     L15AF
 	cmp     #$07
-	jeq     L1548
+	jeq     L154A
 	jmp     incsp1
 ;
 ; pal_bg(palette_bg_options);
 ;
-	.dbg	line, "main.c", 2805
-L14D1:	lda     #<(_palette_bg_options)
+	.dbg	line, "main.c", 2806
+L14D3:	lda     #<(_palette_bg_options)
 	ldx     #>(_palette_bg_options)
 	jsr     _pal_bg
 ;
 ; ppu_off();
 ;
-	.dbg	line, "main.c", 2806
+	.dbg	line, "main.c", 2807
 	jsr     _ppu_off
 ;
 ; vram_adr(NTADR_A(0, 0));
 ;
-	.dbg	line, "main.c", 2807
+	.dbg	line, "main.c", 2808
 	ldx     #$20
 	lda     #$00
 	jsr     _vram_adr
 ;
 ; vram_unrle(boot_screen);
 ;
-	.dbg	line, "main.c", 2808
+	.dbg	line, "main.c", 2809
 	lda     #<(_boot_screen)
 	ldx     #>(_boot_screen)
 	jsr     _vram_unrle
 ;
 ; ppu_on_all();
 ;
-	.dbg	line, "main.c", 2809
+	.dbg	line, "main.c", 2810
 	jsr     _ppu_on_all
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 2811
+	.dbg	line, "main.c", 2812
 	jmp     incsp1
 ;
 ; pal_bg(palette_bg_options);
 ;
-	.dbg	line, "main.c", 2815
-L14E0:	lda     #<(_palette_bg_options)
+	.dbg	line, "main.c", 2816
+L14E2:	lda     #<(_palette_bg_options)
 	ldx     #>(_palette_bg_options)
 	jsr     _pal_bg
 ;
 ; ppu_off();
 ;
-	.dbg	line, "main.c", 2816
+	.dbg	line, "main.c", 2817
 	jsr     _ppu_off
 ;
 ; vram_adr(NTADR_A(0, 0));
 ;
-	.dbg	line, "main.c", 2817
+	.dbg	line, "main.c", 2818
 	ldx     #$20
 	lda     #$00
 	jsr     _vram_adr
 ;
 ; vram_unrle(ty_screen);
 ;
-	.dbg	line, "main.c", 2818
+	.dbg	line, "main.c", 2819
 	lda     #<(_ty_screen)
 	ldx     #>(_ty_screen)
 	jsr     _vram_unrle
 ;
 ; ppu_on_all();
 ;
-	.dbg	line, "main.c", 2819
+	.dbg	line, "main.c", 2820
 	jsr     _ppu_on_all
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 2821
+	.dbg	line, "main.c", 2822
 	jmp     incsp1
 ;
 ; pal_bg(palette_bg);
 ;
-	.dbg	line, "main.c", 2825
-L14EF:	lda     #<(_palette_bg)
+	.dbg	line, "main.c", 2826
+L14F1:	lda     #<(_palette_bg)
 	ldx     #>(_palette_bg)
 	jsr     _pal_bg
 ;
 ; pal_spr(palette_sp);
 ;
-	.dbg	line, "main.c", 2826
+	.dbg	line, "main.c", 2827
 	lda     #<(_palette_sp)
 	ldx     #>(_palette_sp)
 	jsr     _pal_spr
 ;
 ; scroll_y = 0x1df;
 ;
-	.dbg	line, "main.c", 2827
+	.dbg	line, "main.c", 2828
 	ldx     #$01
 	lda     #$DF
 	sta     _scroll_y
@@ -8619,67 +8624,67 @@ L14EF:	lda     #<(_palette_bg)
 ;
 ; time_of_day = 0;
 ;
-	.dbg	line, "main.c", 2828
+	.dbg	line, "main.c", 2829
 	lda     #$00
 	sta     _time_of_day
 ;
 ; cur_konami_index = 0;
 ;
-	.dbg	line, "main.c", 2829
+	.dbg	line, "main.c", 2830
 	sta     _cur_konami_index
 ;
 ; if (prev_state == STATE_OPTIONS || prev_state == STATE_BOOT || prev_state == STATE_TY || prev_state == STATE_SOUND_TEST || prev_state == STATE_HIGH_SCORE_TABLE)
 ;
-	.dbg	line, "main.c", 2834
-	lda     L1491
+	.dbg	line, "main.c", 2835
+	lda     L1493
 	cmp     #$03
-	beq     L1C90
-	lda     L1491
-	beq     L1C90
+	beq     L1C92
+	lda     L1493
+	beq     L1C92
 	cmp     #$01
-	beq     L1C90
+	beq     L1C92
 	cmp     #$07
-	beq     L1C90
+	beq     L1C92
 	cmp     #$08
-	bne     L1C91
+	bne     L1C93
 ;
 ; oam_clear();
 ;
-	.dbg	line, "main.c", 2836
-L1C90:	jsr     _oam_clear
+	.dbg	line, "main.c", 2837
+L1C92:	jsr     _oam_clear
 ;
 ; draw_menu_sprites();
 ;
-	.dbg	line, "main.c", 2837
+	.dbg	line, "main.c", 2838
 	jsr     _draw_menu_sprites
 ;
 ; ppu_off();
 ;
-	.dbg	line, "main.c", 2839
+	.dbg	line, "main.c", 2840
 	jsr     _ppu_off
 ;
 ; vram_adr(NTADR_A(0, 0));
 ;
-	.dbg	line, "main.c", 2840
+	.dbg	line, "main.c", 2841
 	ldx     #$20
 	lda     #$00
 	jsr     _vram_adr
 ;
 ; vram_unrle(title_screen);
 ;
-	.dbg	line, "main.c", 2841
+	.dbg	line, "main.c", 2842
 	lda     #<(_title_screen)
 	ldx     #>(_title_screen)
 	jsr     _vram_unrle
 ;
 ; ppu_on_all();
 ;
-	.dbg	line, "main.c", 2842
+	.dbg	line, "main.c", 2843
 	jsr     _ppu_on_all
 ;
 ; multi_vram_buffer_horz(clear_push_start, sizeof(clear_push_start) - 1, get_ppu_addr(0, 12 << 3, 12 << 3));
 ;
-	.dbg	line, "main.c", 2846
+	.dbg	line, "main.c", 2847
 	jsr     decsp3
 	lda     #<(_clear_push_start)
 	ldy     #$01
@@ -8702,34 +8707,34 @@ L1C90:	jsr     _oam_clear
 ;
 ; else
 ;
-	.dbg	line, "main.c", 2849
+	.dbg	line, "main.c", 2850
 	jmp     incsp1
 ;
 ; if (prev_state == STATE_OVER)
 ;
-	.dbg	line, "main.c", 2851
-L1C91:	lda     L1491
+	.dbg	line, "main.c", 2852
+L1C93:	lda     L1493
 	cmp     #$06
-	bne     L1513
+	bne     L1515
 ;
 ; fade_to_black();
 ;
-	.dbg	line, "main.c", 2853
+	.dbg	line, "main.c", 2854
 	jsr     _fade_to_black
 ;
 ; reset_gameplay_area();
 ;
-	.dbg	line, "main.c", 2856
-L1513:	jsr     _reset_gameplay_area
+	.dbg	line, "main.c", 2857
+L1515:	jsr     _reset_gameplay_area
 ;
 ; draw_menu_sprites();
 ;
-	.dbg	line, "main.c", 2858
+	.dbg	line, "main.c", 2859
 	jsr     _draw_menu_sprites
 ;
 ; scroll_y = 0x1df;
 ;
-	.dbg	line, "main.c", 2860
+	.dbg	line, "main.c", 2861
 	ldx     #$01
 	lda     #$DF
 	sta     _scroll_y
@@ -8737,7 +8742,7 @@ L1513:	jsr     _reset_gameplay_area
 ;
 ; scroll(0, 0x1df); // shift the bg down 1 pixel
 ;
-	.dbg	line, "main.c", 2861
+	.dbg	line, "main.c", 2862
 	jsr     push0
 	ldx     #$01
 	lda     #$DF
@@ -8745,16 +8750,16 @@ L1513:	jsr     _reset_gameplay_area
 ;
 ; MUSIC_PLAY_ATTRACT_WRAPPER(MUSIC_TITLE);
 ;
-	.dbg	line, "main.c", 2862
+	.dbg	line, "main.c", 2863
 	lda     _music_on
-	beq     L151D
+	beq     L151F
 	lda     #$00
 	jsr     _music_play
 ;
 ; multi_vram_buffer_horz(clear_push_start, sizeof(clear_push_start) - 1, get_ppu_addr(0, 12 << 3, 12 << 3));
 ;
-	.dbg	line, "main.c", 2867
-L151D:	jsr     decsp3
+	.dbg	line, "main.c", 2868
+L151F:	jsr     decsp3
 	lda     #<(_clear_push_start)
 	ldy     #$01
 	sta     (sp),y
@@ -8776,65 +8781,65 @@ L151D:	jsr     decsp3
 ;
 ; if (prev_state == STATE_OVER)
 ;
-	.dbg	line, "main.c", 2870
-	lda     L1491
+	.dbg	line, "main.c", 2871
+	lda     L1493
 	cmp     #$06
-	beq     L1C95
+	beq     L1C97
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3214
+	.dbg	line, "main.c", 3215
 	jmp     incsp1
 ;
 ; fade_from_black();
 ;
-	.dbg	line, "main.c", 2872
-L1C95:	jsr     _fade_from_black
+	.dbg	line, "main.c", 2873
+L1C97:	jsr     _fade_from_black
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 2876
+	.dbg	line, "main.c", 2877
 	jmp     incsp1
 ;
 ; oam_clear();
 ;
-	.dbg	line, "main.c", 2881
-L152E:	jsr     _oam_clear
+	.dbg	line, "main.c", 2882
+L1530:	jsr     _oam_clear
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 2886
+	.dbg	line, "main.c", 2887
 	jsr     _clear_vram_buffer
 ;
 ; ppu_off();
 ;
-	.dbg	line, "main.c", 2888
+	.dbg	line, "main.c", 2889
 	jsr     _ppu_off
 ;
 ; pal_bg(palette_bg_options);
 ;
-	.dbg	line, "main.c", 2909
+	.dbg	line, "main.c", 2910
 	lda     #<(_palette_bg_options)
 	ldx     #>(_palette_bg_options)
 	jsr     _pal_bg
 ;
 ; vram_adr(NTADR_A(0, 0));
 ;
-	.dbg	line, "main.c", 2913
+	.dbg	line, "main.c", 2914
 	ldx     #$20
 	lda     #$00
 	jsr     _vram_adr
 ;
 ; vram_unrle(options_screen);
 ;
-	.dbg	line, "main.c", 2919
+	.dbg	line, "main.c", 2920
 	lda     #<(_options_screen)
 	ldx     #>(_options_screen)
 	jsr     _vram_unrle
 ;
 ; cur_level %= 10;
 ;
-	.dbg	line, "main.c", 2928
+	.dbg	line, "main.c", 2929
 	lda     _cur_level
 	jsr     pusha0
 	lda     #$0A
@@ -8843,185 +8848,185 @@ L152E:	jsr     _oam_clear
 ;
 ; cur_option = 0;
 ;
-	.dbg	line, "main.c", 2929
+	.dbg	line, "main.c", 2930
 	lda     #$00
 	sta     _cur_option
 ;
 ; ppu_on_all();
 ;
-	.dbg	line, "main.c", 2931
+	.dbg	line, "main.c", 2932
 	jsr     _ppu_on_all
 ;
 ; display_options();
 ;
-	.dbg	line, "main.c", 2933
+	.dbg	line, "main.c", 2934
 	jsr     _display_options
 ;
 ; delay(1);
 ;
-	.dbg	line, "main.c", 2935
+	.dbg	line, "main.c", 2936
 	lda     #$01
 	jsr     _delay
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 2936
+	.dbg	line, "main.c", 2937
 	jsr     _clear_vram_buffer
 ;
 ; display_highscore();
 ;
-	.dbg	line, "main.c", 2937
+	.dbg	line, "main.c", 2938
 	jsr     _display_highscore
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 2940
+	.dbg	line, "main.c", 2941
 	jmp     incsp1
 ;
 ; oam_clear();
 ;
-	.dbg	line, "main.c", 2946
-L1548:	jsr     _oam_clear
+	.dbg	line, "main.c", 2947
+L154A:	jsr     _oam_clear
 ;
 ; ppu_off(); // screen off
 ;
-	.dbg	line, "main.c", 2947
+	.dbg	line, "main.c", 2948
 	jsr     _ppu_off
 ;
 ; pal_bg(palette_bg_options);
 ;
-	.dbg	line, "main.c", 2949
+	.dbg	line, "main.c", 2950
 	lda     #<(_palette_bg_options)
 	ldx     #>(_palette_bg_options)
 	jsr     _pal_bg
 ;
 ; vram_adr(NTADR_A(0, 0));
 ;
-	.dbg	line, "main.c", 2950
+	.dbg	line, "main.c", 2951
 	ldx     #$20
 	lda     #$00
 	jsr     _vram_adr
 ;
 ; vram_unrle(sound_screen);
 ;
-	.dbg	line, "main.c", 2951
+	.dbg	line, "main.c", 2952
 	lda     #<(_sound_screen)
 	ldx     #>(_sound_screen)
 	jsr     _vram_unrle
 ;
 ; ppu_on_all(); // turn on screen
 ;
-	.dbg	line, "main.c", 2953
+	.dbg	line, "main.c", 2954
 	jsr     _ppu_on_all
 ;
 ; test_song = test_sound = 0;
 ;
-	.dbg	line, "main.c", 2955
+	.dbg	line, "main.c", 2956
 	lda     #$00
 	sta     _test_sound
 	sta     _test_song
 ;
 ; test_song_active = 0xff;
 ;
-	.dbg	line, "main.c", 2956
+	.dbg	line, "main.c", 2957
 	lda     #$FF
 	sta     _test_song_active
 ;
 ; display_song();
 ;
-	.dbg	line, "main.c", 2958
+	.dbg	line, "main.c", 2959
 	jsr     _display_song
 ;
 ; display_sound();
 ;
-	.dbg	line, "main.c", 2959
+	.dbg	line, "main.c", 2960
 	jsr     _display_sound
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 2961
+	.dbg	line, "main.c", 2962
 	jmp     incsp1
 ;
 ; if (prev_state == STATE_OVER)
 ;
-	.dbg	line, "main.c", 2968
-L1C92:	lda     L1491
+	.dbg	line, "main.c", 2969
+L1C94:	lda     L1493
 	cmp     #$06
-	bne     L1C93
+	bne     L1C95
 ;
 ; reset_gameplay_area();
 ;
-	.dbg	line, "main.c", 2970
+	.dbg	line, "main.c", 2971
 	jsr     _reset_gameplay_area
 ;
 ; if (prev_state != STATE_PAUSE)
 ;
-	.dbg	line, "main.c", 2973
-L1C93:	lda     L1491
+	.dbg	line, "main.c", 2974
+L1C95:	lda     L1493
 	cmp     #$05
-	jeq     L1C94
+	jeq     L1C96
 ;
 ; oam_clear();
 ;
-	.dbg	line, "main.c", 2975
+	.dbg	line, "main.c", 2976
 	jsr     _oam_clear
 ;
 ; if (prev_state == STATE_OPTIONS)
 ;
-	.dbg	line, "main.c", 2989
-	lda     L1491
+	.dbg	line, "main.c", 2990
+	lda     L1493
 	cmp     #$03
-	bne     L156C
+	bne     L156E
 ;
 ; scroll_y = 0;
 ;
-	.dbg	line, "main.c", 2992
+	.dbg	line, "main.c", 2993
 	lda     #$00
 	sta     _scroll_y
 	sta     _scroll_y+1
 ;
 ; while (scroll_y < 240)
 ;
-	.dbg	line, "main.c", 2994
-	jmp     L156C
+	.dbg	line, "main.c", 2995
+	jmp     L156E
 ;
 ; scroll(0, scroll_y);
 ;
-	.dbg	line, "main.c", 2996
-L156A:	jsr     push0
+	.dbg	line, "main.c", 2997
+L156C:	jsr     push0
 	lda     _scroll_y
 	ldx     _scroll_y+1
 	jsr     _scroll
 ;
 ; delay(1);
 ;
-	.dbg	line, "main.c", 2997
+	.dbg	line, "main.c", 2998
 	lda     #$01
 	jsr     _delay
 ;
 ; scroll_y += 4;
 ;
-	.dbg	line, "main.c", 2998
+	.dbg	line, "main.c", 2999
 	lda     #$04
 	clc
 	adc     _scroll_y
 	sta     _scroll_y
-	bcc     L156C
+	bcc     L156E
 	inc     _scroll_y+1
 ;
 ; while (scroll_y < 240)
 ;
-	.dbg	line, "main.c", 2994
-L156C:	lda     _scroll_y+1
+	.dbg	line, "main.c", 2995
+L156E:	lda     _scroll_y+1
 	cmp     #$00
-	bne     L156E
+	bne     L1570
 	lda     _scroll_y
 	cmp     #$F0
-L156E:	bcc     L156A
+L1570:	bcc     L156C
 ;
 ; scroll_y = 239;
 ;
-	.dbg	line, "main.c", 3001
+	.dbg	line, "main.c", 3002
 	ldx     #$00
 	lda     #$EF
 	sta     _scroll_y
@@ -9029,7 +9034,7 @@ L156E:	bcc     L156A
 ;
 ; scroll(0, scroll_y);
 ;
-	.dbg	line, "main.c", 3002
+	.dbg	line, "main.c", 3003
 	jsr     push0
 	lda     _scroll_y
 	ldx     _scroll_y+1
@@ -9037,17 +9042,17 @@ L156E:	bcc     L156A
 ;
 ; spawn_new_cluster();
 ;
-	.dbg	line, "main.c", 3005
+	.dbg	line, "main.c", 3006
 	jsr     _spawn_new_cluster
 ;
 ; spawn_new_cluster();
 ;
-	.dbg	line, "main.c", 3007
+	.dbg	line, "main.c", 3008
 	jsr     _spawn_new_cluster
 ;
 ; memfill(attack_row_status, 0, BOARD_WIDTH);
 ;
-	.dbg	line, "main.c", 3009
+	.dbg	line, "main.c", 3010
 	jsr     decsp3
 	lda     #<(_attack_row_status)
 	ldy     #$01
@@ -9064,43 +9069,43 @@ L156E:	bcc     L156A
 ;
 ; srand(tick_count_large);
 ;
-	.dbg	line, "main.c", 3012
+	.dbg	line, "main.c", 3013
 	lda     _tick_count_large
 	ldx     _tick_count_large+1
 	jsr     _srand
 ;
 ; i = rand() % BOARD_WIDTH;
 ;
-	.dbg	line, "main.c", 3015
+	.dbg	line, "main.c", 3016
 	jsr     _rand
 	jsr     pushax
 	ldx     #$00
 	lda     #$0A
 	jsr     tosmoda0
-	sta     L148F
+	sta     L1491
 ;
 ; attack_row_status[i] = 1;
 ;
-	.dbg	line, "main.c", 3016
-	ldy     L148F
+	.dbg	line, "main.c", 3017
+	ldy     L1491
 	lda     #$01
 	sta     _attack_row_status,y
 ;
 ; require_new_down_button = 1;
 ;
-	.dbg	line, "main.c", 3018
+	.dbg	line, "main.c", 3019
 	sta     _require_new_down_button
 ;
 ; if (attack_style == ATTACK_ON_TIME)
 ;
-	.dbg	line, "main.c", 3019
+	.dbg	line, "main.c", 3020
 	lda     _attack_style
 	cmp     #$01
-	bne     L1C94
+	bne     L1C96
 ;
 ; attack_queue_ticks_remaining = attack_delay;
 ;
-	.dbg	line, "main.c", 3021
+	.dbg	line, "main.c", 3022
 	lda     _attack_delay+1
 	sta     _attack_queue_ticks_remaining+1
 	lda     _attack_delay
@@ -9108,123 +9113,123 @@ L156E:	bcc     L156A
 ;
 ; cur_gameplay_music = select_gameplay_music;
 ;
-	.dbg	line, "main.c", 3032
-L1C94:	lda     _select_gameplay_music
+	.dbg	line, "main.c", 3033
+L1C96:	lda     _select_gameplay_music
 	sta     _cur_gameplay_music
 ;
 ; MUSIC_PLAY_WRAPPER(select_gameplay_music);
 ;
-	.dbg	line, "main.c", 3033
+	.dbg	line, "main.c", 3034
 	lda     _music_on
-	bne     L1C96
+	bne     L1C98
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3214
+	.dbg	line, "main.c", 3215
 	jmp     incsp1
 ;
 ; MUSIC_PLAY_WRAPPER(select_gameplay_music);
 ;
-	.dbg	line, "main.c", 3033
-L1C96:	lda     _select_gameplay_music
+	.dbg	line, "main.c", 3034
+L1C98:	lda     _select_gameplay_music
 	jsr     _music_play
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 3036
+	.dbg	line, "main.c", 3037
 	jmp     incsp1
 ;
 ; pal_bright(2);
 ;
-	.dbg	line, "main.c", 3041
-L159A:	lda     #$02
+	.dbg	line, "main.c", 3042
+L159C:	lda     #$02
 	jsr     _pal_bright
 ;
 ; if (select_gameplay_music == MUSIC_MUSICA)
 ;
-	.dbg	line, "main.c", 3042
+	.dbg	line, "main.c", 3043
 	lda     _select_gameplay_music
 	cmp     #$04
-	bne     L159D
+	bne     L159F
 ;
 ; music_stop();
 ;
-	.dbg	line, "main.c", 3044
+	.dbg	line, "main.c", 3045
 	jsr     _music_stop
 ;
 ; SFX_MUSIC_PLAY_WRAPPER(SOUND_PAUSE);
 ;
-	.dbg	line, "main.c", 3045
+	.dbg	line, "main.c", 3046
 	lda     _music_on
-	bne     L1C97
+	bne     L1C99
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3214
+	.dbg	line, "main.c", 3215
 	jmp     incsp1
 ;
 ; SFX_MUSIC_PLAY_WRAPPER(SOUND_PAUSE);
 ;
-	.dbg	line, "main.c", 3045
-L1C97:	lda     #$09
+	.dbg	line, "main.c", 3046
+L1C99:	lda     #$09
 	jsr     pusha
 	lda     #$00
 	jsr     _sfx_play
 ;
 ; else
 ;
-	.dbg	line, "main.c", 3047
+	.dbg	line, "main.c", 3048
 	jmp     incsp1
 ;
 ; MUSIC_PLAY_WRAPPER(MUSIC_PAUSE);
 ;
-	.dbg	line, "main.c", 3049
-L159D:	lda     _music_on
-	bne     L1C98
+	.dbg	line, "main.c", 3050
+L159F:	lda     _music_on
+	bne     L1C9A
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3214
+	.dbg	line, "main.c", 3215
 	jmp     incsp1
 ;
 ; MUSIC_PLAY_WRAPPER(MUSIC_PAUSE);
 ;
-	.dbg	line, "main.c", 3049
-L1C98:	lda     #$03
+	.dbg	line, "main.c", 3050
+L1C9A:	lda     #$03
 	jsr     _music_play
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 3051
+	.dbg	line, "main.c", 3052
 	jmp     incsp1
 ;
 ; delay(1);
 ;
-	.dbg	line, "main.c", 3057
-L15AD:	lda     #$01
+	.dbg	line, "main.c", 3058
+L15AF:	lda     #$01
 	jsr     _delay
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 3058
+	.dbg	line, "main.c", 3059
 	jsr     _clear_vram_buffer
 ;
 ; draw_gameplay_sprites(1);
 ;
-	.dbg	line, "main.c", 3061
+	.dbg	line, "main.c", 3062
 	lda     #$01
 	jsr     _draw_gameplay_sprites
 ;
 ; music_stop();
 ;
-	.dbg	line, "main.c", 3063
+	.dbg	line, "main.c", 3064
 	jsr     _music_stop
 ;
 ; SFX_MUSIC_PLAY_WRAPPER(SOUND_GAMEOVER);
 ;
-	.dbg	line, "main.c", 3064
+	.dbg	line, "main.c", 3065
 	lda     _music_on
-	beq     L15B4
+	beq     L15B6
 	lda     #$04
 	jsr     pusha
 	lda     #$00
@@ -9232,21 +9237,21 @@ L15AD:	lda     #$01
 ;
 ; if (music_on)
 ;
-	.dbg	line, "main.c", 3068
-L15B4:	lda     _music_on
-	beq     L15BA
+	.dbg	line, "main.c", 3069
+L15B6:	lda     _music_on
+	beq     L15BC
 ;
 ; delay(120);
 ;
-	.dbg	line, "main.c", 3070
+	.dbg	line, "main.c", 3071
 	lda     #$78
 	jsr     _delay
 ;
 ; SFX_MUSIC_PLAY_WRAPPER(SOUND_GAMEOVER_SONG);
 ;
-	.dbg	line, "main.c", 3075
-L15BA:	lda     _music_on
-	beq     L15BE
+	.dbg	line, "main.c", 3076
+L15BC:	lda     _music_on
+	beq     L15C0
 	lda     #$0C
 	jsr     pusha
 	lda     #$00
@@ -9254,55 +9259,55 @@ L15BA:	lda     _music_on
 ;
 ; pal_bright(5);
 ;
-	.dbg	line, "main.c", 3081
-L15BE:	lda     #$05
+	.dbg	line, "main.c", 3082
+L15C0:	lda     #$05
 	jsr     _pal_bright
 ;
 ; delay(fade_delay);
 ;
-	.dbg	line, "main.c", 3082
-	lda     L1490
+	.dbg	line, "main.c", 3083
+	lda     L1492
 	jsr     _delay
 ;
 ; pal_bright(6);
 ;
-	.dbg	line, "main.c", 3083
+	.dbg	line, "main.c", 3084
 	lda     #$06
 	jsr     _pal_bright
 ;
 ; delay(fade_delay);
 ;
-	.dbg	line, "main.c", 3084
-	lda     L1490
+	.dbg	line, "main.c", 3085
+	lda     L1492
 	jsr     _delay
 ;
 ; pal_bright(7);
 ;
-	.dbg	line, "main.c", 3085
+	.dbg	line, "main.c", 3086
 	lda     #$07
 	jsr     _pal_bright
 ;
 ; delay(fade_delay);
 ;
-	.dbg	line, "main.c", 3086
-	lda     L1490
+	.dbg	line, "main.c", 3087
+	lda     L1492
 	jsr     _delay
 ;
 ; pal_bright(8);
 ;
-	.dbg	line, "main.c", 3087
+	.dbg	line, "main.c", 3088
 	lda     #$08
 	jsr     _pal_bright
 ;
 ; delay(fade_delay);
 ;
-	.dbg	line, "main.c", 3088
-	lda     L1490
+	.dbg	line, "main.c", 3089
+	lda     L1492
 	jsr     _delay
 ;
 ; address = get_ppu_addr(cur_nt, 96, 14 << 3);
 ;
-	.dbg	line, "main.c", 3090
+	.dbg	line, "main.c", 3091
 	jsr     decsp2
 	lda     _cur_nt
 	ldy     #$01
@@ -9317,13 +9322,13 @@ L15BE:	lda     #$05
 ;
 ; multi_vram_buffer_horz("GAME OVER!", 10, address);
 ;
-	.dbg	line, "main.c", 3091
+	.dbg	line, "main.c", 3092
 	jsr     decsp3
-	lda     #<(L15DA)
+	lda     #<(L15DC)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L15DA)
+	lda     #>(L15DC)
 	sta     (sp),y
 	lda     #$0A
 	ldy     #$00
@@ -9334,7 +9339,7 @@ L15BE:	lda     #$05
 ;
 ; address = get_ppu_addr(cur_nt, 96, 15 << 3);
 ;
-	.dbg	line, "main.c", 3093
+	.dbg	line, "main.c", 3094
 	jsr     decsp2
 	lda     _cur_nt
 	ldy     #$01
@@ -9349,13 +9354,13 @@ L15BE:	lda     #$05
 ;
 ; multi_vram_buffer_horz("A-RESTART ", 10, address);
 ;
-	.dbg	line, "main.c", 3094
+	.dbg	line, "main.c", 3095
 	jsr     decsp3
-	lda     #<(L15E4)
+	lda     #<(L15E6)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L15E4)
+	lda     #>(L15E6)
 	sta     (sp),y
 	lda     #$0A
 	ldy     #$00
@@ -9366,7 +9371,7 @@ L15BE:	lda     #$05
 ;
 ; address = get_ppu_addr(cur_nt, 96, 16 << 3);
 ;
-	.dbg	line, "main.c", 3095
+	.dbg	line, "main.c", 3096
 	jsr     decsp2
 	lda     _cur_nt
 	ldy     #$01
@@ -9381,13 +9386,13 @@ L15BE:	lda     #$05
 ;
 ; multi_vram_buffer_horz("B-QUIT    ", 10, address);
 ;
-	.dbg	line, "main.c", 3096
+	.dbg	line, "main.c", 3097
 	jsr     decsp3
-	lda     #<(L15EE)
+	lda     #<(L15F0)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L15EE)
+	lda     #>(L15F0)
 	sta     (sp),y
 	lda     #$0A
 	ldy     #$00
@@ -9398,55 +9403,55 @@ L15BE:	lda     #$05
 ;
 ; pal_bright(7);
 ;
-	.dbg	line, "main.c", 3098
+	.dbg	line, "main.c", 3099
 	lda     #$07
 	jsr     _pal_bright
 ;
 ; delay(fade_delay);
 ;
-	.dbg	line, "main.c", 3099
-	lda     L1490
+	.dbg	line, "main.c", 3100
+	lda     L1492
 	jsr     _delay
 ;
 ; pal_bright(6);
 ;
-	.dbg	line, "main.c", 3100
+	.dbg	line, "main.c", 3101
 	lda     #$06
 	jsr     _pal_bright
 ;
 ; delay(fade_delay);
 ;
-	.dbg	line, "main.c", 3101
-	lda     L1490
+	.dbg	line, "main.c", 3102
+	lda     L1492
 	jsr     _delay
 ;
 ; pal_bright(5);
 ;
-	.dbg	line, "main.c", 3102
+	.dbg	line, "main.c", 3103
 	lda     #$05
 	jsr     _pal_bright
 ;
 ; delay(fade_delay);
 ;
-	.dbg	line, "main.c", 3103
-	lda     L1490
+	.dbg	line, "main.c", 3104
+	lda     L1492
 	jsr     _delay
 ;
 ; pal_bright(4);
 ;
-	.dbg	line, "main.c", 3104
+	.dbg	line, "main.c", 3105
 	lda     #$04
 	jsr     _pal_bright
 ;
 ; delay(fade_delay);
 ;
-	.dbg	line, "main.c", 3105
-	lda     L1490
+	.dbg	line, "main.c", 3106
+	lda     L1492
 	jsr     _delay
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 3106
+	.dbg	line, "main.c", 3107
 	jmp     incsp1
 	.dbg	line
 
@@ -9464,7 +9469,7 @@ L15BE:	lda     #$05
 
 .segment	"BSS"
 
-L1604:
+L1606:
 	.res	1,$00
 
 .segment	"CODE"
@@ -9472,62 +9477,62 @@ L1604:
 ;
 ; ++lines_cleared_one;
 ;
-	.dbg	line, "main.c", 3219
+	.dbg	line, "main.c", 3220
 	inc     _lines_cleared_one
 ;
 ; if (lines_cleared_one == 10)
 ;
-	.dbg	line, "main.c", 3221
+	.dbg	line, "main.c", 3222
 	lda     _lines_cleared_one
 	cmp     #$0A
-	beq     L1CA1
+	beq     L1CA3
 ;
 ; display_lines_cleared();
 ;
-	.dbg	line, "main.c", 3277
+	.dbg	line, "main.c", 3278
 	jmp     _display_lines_cleared
 ;
 ; lines_total = (lines_cleared_hundred * 10) + lines_cleared_ten;
 ;
-	.dbg	line, "main.c", 3224
-L1CA1:	ldx     #$00
+	.dbg	line, "main.c", 3225
+L1CA3:	ldx     #$00
 	lda     _lines_cleared_hundred
 	jsr     mulax10
 	clc
 	adc     _lines_cleared_ten
-	sta     L1604
+	sta     L1606
 ;
 ; if (cur_level <= lines_total)
 ;
-	.dbg	line, "main.c", 3226
+	.dbg	line, "main.c", 3227
 	lda     _cur_level
 	sec
-	sbc     L1604
+	sbc     L1606
 	sta     tmp1
 	lda     tmp1
-	beq     L1C9B
-	bcs     L1C9F
+	beq     L1C9D
+	bcs     L1CA1
 ;
 ; ++cur_level;
 ;
-	.dbg	line, "main.c", 3228
-L1C9B:	inc     _cur_level
+	.dbg	line, "main.c", 3229
+L1C9D:	inc     _cur_level
 ;
 ; if (cur_level <= 29)
 ;
-	.dbg	line, "main.c", 3231
+	.dbg	line, "main.c", 3232
 	lda     _cur_level
 	cmp     #$1E
-	bcs     L1C9D
+	bcs     L1C9F
 ;
 ; fall_rate = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 ;
-	.dbg	line, "main.c", 3233
+	.dbg	line, "main.c", 3234
 	cmp     #$1E
-	bcs     L1C9C
-	jmp     L161A
-L1C9C:	lda     #$1E
-L161A:	sta     ptr1
+	bcs     L1C9E
+	jmp     L161C
+L1C9E:	lda     #$1E
+L161C:	sta     ptr1
 	lda     #$00
 	clc
 	adc     #>(_fall_rates_per_level)
@@ -9538,21 +9543,21 @@ L161A:	sta     ptr1
 ;
 ; else if (cur_level < 40) // raise the floor 10 levels.
 ;
-	.dbg	line, "main.c", 3235
-	jmp     L1C9F
-L1C9D:	lda     _cur_level
+	.dbg	line, "main.c", 3236
+	jmp     L1CA1
+L1C9F:	lda     _cur_level
 	cmp     #$28
-	bcs     L1C9F
+	bcs     L1CA1
 ;
 ; if (cur_level == 30)
 ;
-	.dbg	line, "main.c", 3237
+	.dbg	line, "main.c", 3238
 	cmp     #$1E
-	bne     L1C9E
+	bne     L1CA0
 ;
 ; one_vram_buffer(SKULL_SPRITE, get_ppu_addr(cur_nt, 4 << 3, 9 << 3)); // skull
 ;
-	.dbg	line, "main.c", 3239
+	.dbg	line, "main.c", 3240
 	lda     #$3B
 	jsr     pusha
 	jsr     decsp2
@@ -9568,32 +9573,32 @@ L1C9D:	lda     _cur_level
 ;
 ; kill_row_queued = 1;
 ;
-	.dbg	line, "main.c", 3241
-L1C9E:	lda     #$01
+	.dbg	line, "main.c", 3242
+L1CA0:	lda     #$01
 	sta     _kill_row_queued
 ;
 ; ++time_of_day;
 ;
-	.dbg	line, "main.c", 3245
-L1C9F:	inc     _time_of_day
+	.dbg	line, "main.c", 3246
+L1CA1:	inc     _time_of_day
 ;
 ; if (time_of_day >= NUM_TIMES_OF_DAY)
 ;
-	.dbg	line, "main.c", 3246
+	.dbg	line, "main.c", 3247
 	lda     _time_of_day
 	cmp     #$08
 	ldx     #$00
-	bcc     L1CA0
+	bcc     L1CA2
 ;
 ; time_of_day = 0;
 ;
-	.dbg	line, "main.c", 3248
+	.dbg	line, "main.c", 3249
 	stx     _time_of_day
 ;
 ; pal_bg(palette_bg_list[time_of_day]);
 ;
-	.dbg	line, "main.c", 3251
-L1CA0:	lda     _time_of_day
+	.dbg	line, "main.c", 3252
+L1CA2:	lda     _time_of_day
 	jsr     aslax4
 	clc
 	adc     #<(_palette_bg_list)
@@ -9606,16 +9611,16 @@ L1CA0:	lda     _time_of_day
 ;
 ; memcpy(temp_pal, palette_sp, sizeof(palette_sp));
 ;
-	.dbg	line, "main.c", 3254
+	.dbg	line, "main.c", 3255
 	ldy     #$0F
-L1638:	lda     _palette_sp,y
+L163A:	lda     _palette_sp,y
 	sta     _temp_pal,y
 	dey
-	bpl     L1638
+	bpl     L163A
 ;
 ; temp_pal[1] = palette_bg_list[time_of_day][1];
 ;
-	.dbg	line, "main.c", 3256
+	.dbg	line, "main.c", 3257
 	ldx     #$00
 	lda     _time_of_day
 	jsr     aslax4
@@ -9631,7 +9636,7 @@ L1638:	lda     _palette_sp,y
 ;
 ; temp_pal[2] = palette_bg_list[time_of_day][2];
 ;
-	.dbg	line, "main.c", 3257
+	.dbg	line, "main.c", 3258
 	ldx     #$00
 	lda     _time_of_day
 	jsr     aslax4
@@ -9647,7 +9652,7 @@ L1638:	lda     _palette_sp,y
 ;
 ; temp_pal[3] = palette_bg_list[time_of_day][3];
 ;
-	.dbg	line, "main.c", 3258
+	.dbg	line, "main.c", 3259
 	ldx     #$00
 	lda     _time_of_day
 	jsr     aslax4
@@ -9663,7 +9668,7 @@ L1638:	lda     _palette_sp,y
 ;
 ; temp_pal[6] = palette_bg_list[time_of_day][14];
 ;
-	.dbg	line, "main.c", 3260
+	.dbg	line, "main.c", 3261
 	ldx     #$00
 	lda     _time_of_day
 	jsr     aslax4
@@ -9679,7 +9684,7 @@ L1638:	lda     _palette_sp,y
 ;
 ; temp_pal[7] = palette_bg_list[time_of_day][15];
 ;
-	.dbg	line, "main.c", 3261
+	.dbg	line, "main.c", 3262
 	ldx     #$00
 	lda     _time_of_day
 	jsr     aslax4
@@ -9695,7 +9700,7 @@ L1638:	lda     _palette_sp,y
 ;
 ; temp_pal[10] = palette_bg_list[time_of_day][2];
 ;
-	.dbg	line, "main.c", 3263
+	.dbg	line, "main.c", 3264
 	ldx     #$00
 	lda     _time_of_day
 	jsr     aslax4
@@ -9711,49 +9716,49 @@ L1638:	lda     _palette_sp,y
 ;
 ; pal_spr(temp_pal);
 ;
-	.dbg	line, "main.c", 3265
+	.dbg	line, "main.c", 3266
 	lda     #<(_temp_pal)
 	ldx     #>(_temp_pal)
 	jsr     _pal_spr
 ;
 ; display_level();
 ;
-	.dbg	line, "main.c", 3267
+	.dbg	line, "main.c", 3268
 	jsr     _display_level
 ;
 ; lines_cleared_one = 0;
 ;
-	.dbg	line, "main.c", 3269
+	.dbg	line, "main.c", 3270
 	lda     #$00
 	sta     _lines_cleared_one
 ;
 ; ++lines_cleared_ten;
 ;
-	.dbg	line, "main.c", 3270
+	.dbg	line, "main.c", 3271
 	inc     _lines_cleared_ten
 ;
 ; if (lines_cleared_ten == 10)
 ;
-	.dbg	line, "main.c", 3271
+	.dbg	line, "main.c", 3272
 	lda     _lines_cleared_ten
 	cmp     #$0A
-	bne     L165D
+	bne     L165F
 ;
 ; lines_cleared_ten = 0;
 ;
-	.dbg	line, "main.c", 3273
+	.dbg	line, "main.c", 3274
 	lda     #$00
 	sta     _lines_cleared_ten
 ;
 ; ++lines_cleared_hundred;
 ;
-	.dbg	line, "main.c", 3274
+	.dbg	line, "main.c", 3275
 	inc     _lines_cleared_hundred
 ;
 ; display_lines_cleared();
 ;
-	.dbg	line, "main.c", 3277
-L165D:	jmp     _display_lines_cleared
+	.dbg	line, "main.c", 3278
+L165F:	jmp     _display_lines_cleared
 	.dbg	line
 
 .endproc
@@ -9773,7 +9778,7 @@ L165D:	jmp     _display_lines_cleared
 ;
 ; one_vram_buffer('0' + lines_cleared_hundred, get_ppu_addr(cur_nt, 4 << 3, 3 << 3));
 ;
-	.dbg	line, "main.c", 3282
+	.dbg	line, "main.c", 3283
 	lda     _lines_cleared_hundred
 	clc
 	adc     #$30
@@ -9791,7 +9796,7 @@ L165D:	jmp     _display_lines_cleared
 ;
 ; one_vram_buffer('0' + lines_cleared_ten, get_ppu_addr(cur_nt, 5 << 3, 3 << 3));
 ;
-	.dbg	line, "main.c", 3283
+	.dbg	line, "main.c", 3284
 	lda     _lines_cleared_ten
 	clc
 	adc     #$30
@@ -9809,7 +9814,7 @@ L165D:	jmp     _display_lines_cleared
 ;
 ; one_vram_buffer('0' + lines_cleared_one, get_ppu_addr(cur_nt, 6 << 3, 3 << 3));
 ;
-	.dbg	line, "main.c", 3284
+	.dbg	line, "main.c", 3285
 	lda     _lines_cleared_one
 	clc
 	adc     #$30
@@ -9840,11 +9845,11 @@ L165D:	jmp     _display_lines_cleared
 
 .segment	"BSS"
 
-L167C:
-	.res	4,$00
-L167D:
-	.res	1,$00
 L167E:
+	.res	4,$00
+L167F:
+	.res	1,$00
+L1680:
 	.res	1,$00
 
 .segment	"CODE"
@@ -9852,7 +9857,7 @@ L167E:
 ;
 ; if (cur_score != 0)
 ;
-	.dbg	line, "main.c", 3290
+	.dbg	line, "main.c", 3291
 	lda     _cur_score+3
 	sta     sreg+1
 	lda     _cur_score+2
@@ -9865,58 +9870,58 @@ L167E:
 	stx     sreg+1
 	txa
 	jsr     tosneeax
-	bne     L1CA2
+	bne     L1CA4
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3308
+	.dbg	line, "main.c", 3309
 	rts
 ;
 ; temp_score = cur_score; //cur_score;
 ;
-	.dbg	line, "main.c", 3296
-L1CA2:	lda     _cur_score+3
+	.dbg	line, "main.c", 3297
+L1CA4:	lda     _cur_score+3
 	sta     sreg+1
 	lda     _cur_score+2
 	sta     sreg
 	ldx     _cur_score+1
 	lda     _cur_score
-	sta     L167C
-	stx     L167C+1
+	sta     L167E
+	stx     L167E+1
 	ldy     sreg
-	sty     L167C+2
+	sty     L167E+2
 	ldy     sreg+1
-	sty     L167C+3
+	sty     L167E+3
 ;
 ; i = 0;
 ;
-	.dbg	line, "main.c", 3297
+	.dbg	line, "main.c", 3298
 	lda     #$00
-	sta     L167D
+	sta     L167F
 ;
 ; while (temp_score != 0)
 ;
-	.dbg	line, "main.c", 3298
-	jmp     L1685
+	.dbg	line, "main.c", 3299
+	jmp     L1687
 ;
 ; digit = temp_score % 10;
 ;
-	.dbg	line, "main.c", 3300
-L1683:	lda     L167C+3
+	.dbg	line, "main.c", 3301
+L1685:	lda     L167E+3
 	sta     sreg+1
-	lda     L167C+2
+	lda     L167E+2
 	sta     sreg
-	ldx     L167C+1
-	lda     L167C
+	ldx     L167E+1
+	lda     L167E
 	jsr     pusheax
 	ldx     #$00
 	lda     #$0A
 	jsr     tosumod0ax
-	sta     L167E
+	sta     L1680
 ;
 ; one_vram_buffer('0' + digit, get_ppu_addr(cur_nt, (6 << 3) - (i << 3), 6 << 3));
 ;
-	.dbg	line, "main.c", 3301
+	.dbg	line, "main.c", 3302
 	clc
 	adc     #$30
 	jsr     pusha
@@ -9926,7 +9931,7 @@ L1683:	lda     L167C+3
 	sta     (sp),y
 	lda     #$30
 	jsr     pusha0
-	lda     L167D
+	lda     L167F
 	jsr     aslax3
 	jsr     tossubax
 	ldy     #$00
@@ -9937,49 +9942,49 @@ L1683:	lda     L167C+3
 ;
 ; temp_score = temp_score / 10;
 ;
-	.dbg	line, "main.c", 3303
-	lda     L167C+3
+	.dbg	line, "main.c", 3304
+	lda     L167E+3
 	sta     sreg+1
-	lda     L167C+2
+	lda     L167E+2
 	sta     sreg
-	ldx     L167C+1
-	lda     L167C
+	ldx     L167E+1
+	lda     L167E
 	jsr     pusheax
 	ldx     #$00
 	lda     #$0A
 	jsr     tosudiv0ax
-	sta     L167C
-	stx     L167C+1
+	sta     L167E
+	stx     L167E+1
 	ldy     sreg
-	sty     L167C+2
+	sty     L167E+2
 	ldy     sreg+1
-	sty     L167C+3
+	sty     L167E+3
 ;
 ; ++i;
 ;
-	.dbg	line, "main.c", 3304
-	inc     L167D
+	.dbg	line, "main.c", 3305
+	inc     L167F
 ;
 ; while (temp_score != 0)
 ;
-	.dbg	line, "main.c", 3298
-L1685:	lda     L167C+3
+	.dbg	line, "main.c", 3299
+L1687:	lda     L167E+3
 	sta     sreg+1
-	lda     L167C+2
+	lda     L167E+2
 	sta     sreg
-	ldx     L167C+1
-	lda     L167C
+	ldx     L167E+1
+	lda     L167E
 	jsr     pusheax
 	ldx     #$00
 	stx     sreg
 	stx     sreg+1
 	txa
 	jsr     tosneeax
-	jne     L1683
+	jne     L1685
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3308
+	.dbg	line, "main.c", 3309
 	rts
 	.dbg	line
 
@@ -9997,11 +10002,11 @@ L1685:	lda     L167C+3
 
 .segment	"BSS"
 
-L1696:
-	.res	4,$00
-L1697:
-	.res	1,$00
 L1698:
+	.res	4,$00
+L1699:
+	.res	1,$00
+L169A:
 	.res	1,$00
 
 .segment	"CODE"
@@ -10009,23 +10014,23 @@ L1698:
 ;
 ; temp_combo = combo_count; //cur_score;
 ;
-	.dbg	line, "main.c", 3315
+	.dbg	line, "main.c", 3316
 	lda     _combo_count
 	ldx     #$00
-	sta     L1696
-	stx     L1696+1
-	stx     L1696+2
-	stx     L1696+3
+	sta     L1698
+	stx     L1698+1
+	stx     L1698+2
+	stx     L1698+3
 ;
 ; multi_vram_buffer_horz("   ", 3, get_ppu_addr(cur_nt, (26 << 3), (8 << 3)));
 ;
-	.dbg	line, "main.c", 3318
+	.dbg	line, "main.c", 3319
 	jsr     decsp3
-	lda     #<(L169C)
+	lda     #<(L169E)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L169C)
+	lda     #>(L169E)
 	sta     (sp),y
 	lda     #$03
 	ldy     #$00
@@ -10043,33 +10048,33 @@ L1698:
 ;
 ; i = 0;
 ;
-	.dbg	line, "main.c", 3320
+	.dbg	line, "main.c", 3321
 	lda     #$00
-	sta     L1697
+	sta     L1699
 ;
 ; while (temp_combo != 0)
 ;
-	.dbg	line, "main.c", 3321
-	jmp     L16A9
+	.dbg	line, "main.c", 3322
+	jmp     L16AB
 ;
 ; digit = temp_combo % 10;
 ;
-	.dbg	line, "main.c", 3323
-L16A7:	lda     L1696+3
+	.dbg	line, "main.c", 3324
+L16A9:	lda     L1698+3
 	sta     sreg+1
-	lda     L1696+2
+	lda     L1698+2
 	sta     sreg
-	ldx     L1696+1
-	lda     L1696
+	ldx     L1698+1
+	lda     L1698
 	jsr     pusheax
 	ldx     #$00
 	lda     #$0A
 	jsr     tosumod0ax
-	sta     L1698
+	sta     L169A
 ;
 ; one_vram_buffer('0' + digit, get_ppu_addr(cur_nt, (28 << 3) - (i << 3), (8 << 3)));
 ;
-	.dbg	line, "main.c", 3324
+	.dbg	line, "main.c", 3325
 	clc
 	adc     #$30
 	jsr     pusha
@@ -10079,7 +10084,7 @@ L16A7:	lda     L1696+3
 	sta     (sp),y
 	lda     #$E0
 	jsr     pusha0
-	lda     L1697
+	lda     L1699
 	jsr     aslax3
 	jsr     tossubax
 	ldy     #$00
@@ -10090,49 +10095,49 @@ L16A7:	lda     L1696+3
 ;
 ; temp_combo = temp_combo / 10;
 ;
-	.dbg	line, "main.c", 3326
-	lda     L1696+3
+	.dbg	line, "main.c", 3327
+	lda     L1698+3
 	sta     sreg+1
-	lda     L1696+2
+	lda     L1698+2
 	sta     sreg
-	ldx     L1696+1
-	lda     L1696
+	ldx     L1698+1
+	lda     L1698
 	jsr     pusheax
 	ldx     #$00
 	lda     #$0A
 	jsr     tosudiv0ax
-	sta     L1696
-	stx     L1696+1
+	sta     L1698
+	stx     L1698+1
 	ldy     sreg
-	sty     L1696+2
+	sty     L1698+2
 	ldy     sreg+1
-	sty     L1696+3
+	sty     L1698+3
 ;
 ; ++i;
 ;
-	.dbg	line, "main.c", 3327
-	inc     L1697
+	.dbg	line, "main.c", 3328
+	inc     L1699
 ;
 ; while (temp_combo != 0)
 ;
-	.dbg	line, "main.c", 3321
-L16A9:	lda     L1696+3
+	.dbg	line, "main.c", 3322
+L16AB:	lda     L1698+3
 	sta     sreg+1
-	lda     L1696+2
+	lda     L1698+2
 	sta     sreg
-	ldx     L1696+1
-	lda     L1696
+	ldx     L1698+1
+	lda     L1698
 	jsr     pusheax
 	ldx     #$00
 	stx     sreg
 	stx     sreg+1
 	txa
 	jsr     tosneeax
-	jne     L16A7
+	jne     L16A9
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3329
+	.dbg	line, "main.c", 3330
 	rts
 	.dbg	line
 
@@ -10150,11 +10155,11 @@ L16A9:	lda     L1696+3
 
 .segment	"BSS"
 
-L16BB:
-	.res	4,$00
-L16BC:
-	.res	1,$00
 L16BD:
+	.res	4,$00
+L16BE:
+	.res	1,$00
+L16BF:
 	.res	1,$00
 
 .segment	"CODE"
@@ -10162,7 +10167,7 @@ L16BD:
 ;
 ; temp_score = high_scores[attack_style];
 ;
-	.dbg	line, "main.c", 3337
+	.dbg	line, "main.c", 3338
 	ldx     #$00
 	lda     _attack_style
 	jsr     aslax2
@@ -10174,22 +10179,22 @@ L16BD:
 	tax
 	tya
 	jsr     ldeaxi
-	sta     L16BB
-	stx     L16BB+1
+	sta     L16BD
+	stx     L16BD+1
 	ldy     sreg
-	sty     L16BB+2
+	sty     L16BD+2
 	ldy     sreg+1
-	sty     L16BB+3
+	sty     L16BD+3
 ;
 ; multi_vram_buffer_horz("0000000", 7, get_ppu_addr(0, 17 << 3, 27 << 3));
 ;
-	.dbg	line, "main.c", 3340
+	.dbg	line, "main.c", 3341
 	jsr     decsp3
-	lda     #<(L16C2)
+	lda     #<(L16C4)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L16C2)
+	lda     #>(L16C4)
 	sta     (sp),y
 	lda     #$07
 	ldy     #$00
@@ -10207,33 +10212,33 @@ L16BD:
 ;
 ; i = 0;
 ;
-	.dbg	line, "main.c", 3342
+	.dbg	line, "main.c", 3343
 	lda     #$00
-	sta     L16BC
+	sta     L16BE
 ;
 ; while (temp_score != 0)
 ;
-	.dbg	line, "main.c", 3343
-	jmp     L16CD
+	.dbg	line, "main.c", 3344
+	jmp     L16CF
 ;
 ; digit = temp_score % 10;
 ;
-	.dbg	line, "main.c", 3345
-L16CB:	lda     L16BB+3
+	.dbg	line, "main.c", 3346
+L16CD:	lda     L16BD+3
 	sta     sreg+1
-	lda     L16BB+2
+	lda     L16BD+2
 	sta     sreg
-	ldx     L16BB+1
-	lda     L16BB
+	ldx     L16BD+1
+	lda     L16BD
 	jsr     pusheax
 	ldx     #$00
 	lda     #$0A
 	jsr     tosumod0ax
-	sta     L16BD
+	sta     L16BF
 ;
 ; one_vram_buffer('0' + digit, get_ppu_addr(0, (23 << 3) - (i << 3), 27 << 3));
 ;
-	.dbg	line, "main.c", 3346
+	.dbg	line, "main.c", 3347
 	clc
 	adc     #$30
 	jsr     pusha
@@ -10243,7 +10248,7 @@ L16CB:	lda     L16BB+3
 	sta     (sp),y
 	lda     #$B8
 	jsr     pusha0
-	lda     L16BC
+	lda     L16BE
 	jsr     aslax3
 	jsr     tossubax
 	ldy     #$00
@@ -10254,49 +10259,49 @@ L16CB:	lda     L16BB+3
 ;
 ; temp_score = temp_score / 10;
 ;
-	.dbg	line, "main.c", 3348
-	lda     L16BB+3
+	.dbg	line, "main.c", 3349
+	lda     L16BD+3
 	sta     sreg+1
-	lda     L16BB+2
+	lda     L16BD+2
 	sta     sreg
-	ldx     L16BB+1
-	lda     L16BB
+	ldx     L16BD+1
+	lda     L16BD
 	jsr     pusheax
 	ldx     #$00
 	lda     #$0A
 	jsr     tosudiv0ax
-	sta     L16BB
-	stx     L16BB+1
+	sta     L16BD
+	stx     L16BD+1
 	ldy     sreg
-	sty     L16BB+2
+	sty     L16BD+2
 	ldy     sreg+1
-	sty     L16BB+3
+	sty     L16BD+3
 ;
 ; ++i;
 ;
-	.dbg	line, "main.c", 3349
-	inc     L16BC
+	.dbg	line, "main.c", 3350
+	inc     L16BE
 ;
 ; while (temp_score != 0)
 ;
-	.dbg	line, "main.c", 3343
-L16CD:	lda     L16BB+3
+	.dbg	line, "main.c", 3344
+L16CF:	lda     L16BD+3
 	sta     sreg+1
-	lda     L16BB+2
+	lda     L16BD+2
 	sta     sreg
-	ldx     L16BB+1
-	lda     L16BB
+	ldx     L16BD+1
+	lda     L16BD
 	jsr     pusheax
 	ldx     #$00
 	stx     sreg
 	stx     sreg+1
 	txa
 	jsr     tosneeax
-	jne     L16CB
+	jne     L16CD
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3351
+	.dbg	line, "main.c", 3352
 	rts
 	.dbg	line
 
@@ -10314,11 +10319,11 @@ L16CD:	lda     L16BB+3
 
 .segment	"BSS"
 
-L16DE:
-	.res	1,$00
-L16DF:
-	.res	1,$00
 L16E0:
+	.res	1,$00
+L16E1:
+	.res	1,$00
+L16E2:
 	.res	1,$00
 
 .segment	"CODE"
@@ -10326,33 +10331,33 @@ L16E0:
 ;
 ; temp_level = cur_level;
 ;
-	.dbg	line, "main.c", 3361
+	.dbg	line, "main.c", 3362
 	lda     _cur_level
-	sta     L16DE
+	sta     L16E0
 ;
 ; i = 0;
 ;
-	.dbg	line, "main.c", 3362
+	.dbg	line, "main.c", 3363
 	lda     #$00
-	sta     L16DF
+	sta     L16E1
 ;
 ; if (cur_level < 10)
 ;
-	.dbg	line, "main.c", 3364
+	.dbg	line, "main.c", 3365
 	tax
 	lda     _cur_level
 	cmp     #$0A
-	bcs     L1CA4
+	bcs     L1CA6
 ;
 ; multi_vram_buffer_horz("00", 2, get_ppu_addr(cur_nt, 5 << 3, 9 << 3));
 ;
-	.dbg	line, "main.c", 3366
+	.dbg	line, "main.c", 3367
 	jsr     decsp3
-	lda     #<(L16E8)
+	lda     #<(L16EA)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L16E8)
+	lda     #>(L16EA)
 	sta     (sp),y
 	tya
 	ldy     #$00
@@ -10370,21 +10375,21 @@ L16E0:
 ;
 ; while (temp_level != 0)
 ;
-	.dbg	line, "main.c", 3369
-	jmp     L16F1
+	.dbg	line, "main.c", 3370
+	jmp     L16F3
 ;
 ; digit = temp_level % 10;
 ;
-	.dbg	line, "main.c", 3371
-L1CA3:	lda     L16DE
+	.dbg	line, "main.c", 3372
+L1CA5:	lda     L16E0
 	jsr     pushax
 	lda     #$0A
 	jsr     tosumodax
-	sta     L16E0
+	sta     L16E2
 ;
 ; one_vram_buffer('0' + digit, get_ppu_addr(cur_nt, (6 << 3) - (i << 3), 9 << 3));
 ;
-	.dbg	line, "main.c", 3372
+	.dbg	line, "main.c", 3373
 	clc
 	adc     #$30
 	jsr     pusha
@@ -10394,7 +10399,7 @@ L1CA3:	lda     L16DE
 	sta     (sp),y
 	lda     #$30
 	jsr     pusha0
-	lda     L16DF
+	lda     L16E1
 	jsr     aslax3
 	jsr     tossubax
 	ldy     #$00
@@ -10405,28 +10410,28 @@ L1CA3:	lda     L16DE
 ;
 ; temp_level = temp_level / 10;
 ;
-	.dbg	line, "main.c", 3374
-	lda     L16DE
+	.dbg	line, "main.c", 3375
+	lda     L16E0
 	jsr     pusha0
 	lda     #$0A
 	jsr     tosudiva0
-	sta     L16DE
+	sta     L16E0
 ;
 ; ++i;
 ;
-	.dbg	line, "main.c", 3375
-	inc     L16DF
+	.dbg	line, "main.c", 3376
+	inc     L16E1
 ;
 ; while (temp_level != 0)
 ;
-	.dbg	line, "main.c", 3369
-L16F1:	ldx     #$00
-L1CA4:	lda     L16DE
-	bne     L1CA3
+	.dbg	line, "main.c", 3370
+L16F3:	ldx     #$00
+L1CA6:	lda     L16E0
+	bne     L1CA5
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3377
+	.dbg	line, "main.c", 3378
 	rts
 	.dbg	line
 
@@ -10446,11 +10451,11 @@ L1CA4:	lda     L16DE
 
 .segment	"BSS"
 
-L1702:
-	.res	1,$00
-L1703:
-	.res	1,$00
 L1704:
+	.res	1,$00
+L1705:
+	.res	1,$00
+L1706:
 	.res	1,$00
 
 .segment	"CODE"
@@ -10458,24 +10463,24 @@ L1704:
 ;
 ; {
 ;
-	.dbg	line, "main.c", 3382
+	.dbg	line, "main.c", 3383
 	jsr     pusha
 ;
 ; i = 0;
 ;
-	.dbg	line, "main.c", 3388
+	.dbg	line, "main.c", 3389
 	lda     #$00
-	sta     L1703
+	sta     L1705
 ;
 ; prev_level = cur_level;
 ;
-	.dbg	line, "main.c", 3389
+	.dbg	line, "main.c", 3390
 	lda     _cur_level
-	sta     L1704
+	sta     L1706
 ;
 ; memfill(lines_cleared_y, 0xff, 4);
 ;
-	.dbg	line, "main.c", 3392
+	.dbg	line, "main.c", 3393
 	jsr     decsp3
 	lda     #<(_lines_cleared_y)
 	ldy     #$01
@@ -10492,55 +10497,55 @@ L1704:
 ;
 ; for (local_iy = start_y; local_iy > BOARD_OOB_END; --local_iy)
 ;
-	.dbg	line, "main.c", 3395
+	.dbg	line, "main.c", 3396
 	ldy     #$01
 	lda     (sp),y
 	sta     _local_iy
-L1CAE:	lda     _local_iy
+L1CB0:	lda     _local_iy
 	cmp     #$04
-	jcc     L1CB9
+	jcc     L1CBB
 ;
 ; line_complete = 1;
 ;
-	.dbg	line, "main.c", 3399
+	.dbg	line, "main.c", 3400
 	lda     #$01
-	sta     L1702
+	sta     L1704
 ;
 ; for (local_ix = 0; local_ix <= BOARD_END_X_PX_BOARD; ++local_ix)
 ;
-	.dbg	line, "main.c", 3400
+	.dbg	line, "main.c", 3401
 	lda     #$00
 	sta     _local_ix
-L1CAF:	lda     _local_ix
+L1CB1:	lda     _local_ix
 	cmp     #$0A
-	bcs     L1718
+	bcs     L171A
 ;
 ; if (game_board[TILE_TO_BOARD_INDEX(local_ix, local_iy)] == 0 || game_board[TILE_TO_BOARD_INDEX(local_ix, local_iy)] == 1)
 ;
-	.dbg	line, "main.c", 3403
+	.dbg	line, "main.c", 3404
 	ldy     _local_iy
 	ldx     #$00
 	lda     _board_lookup_y,y
 	clc
 	adc     _local_ix
-	bcc     L1CA5
+	bcc     L1CA7
 	inx
-L1CA5:	sta     ptr1
+L1CA7:	sta     ptr1
 	txa
 	clc
 	adc     #>(_game_board)
 	sta     ptr1+1
 	ldy     #<(_game_board)
 	lda     (ptr1),y
-	beq     L1CCA
+	beq     L1CCC
 	ldy     _local_iy
 	ldx     #$00
 	lda     _board_lookup_y,y
 	clc
 	adc     _local_ix
-	bcc     L1CA6
+	bcc     L1CA8
 	inx
-L1CA6:	sta     ptr1
+L1CA8:	sta     ptr1
 	txa
 	clc
 	adc     #>(_game_board)
@@ -10548,81 +10553,81 @@ L1CA6:	sta     ptr1
 	ldy     #<(_game_board)
 	lda     (ptr1),y
 	cmp     #$01
-	bne     L1CB3
+	bne     L1CB5
 ;
 ; line_complete = 0;
 ;
-	.dbg	line, "main.c", 3407
+	.dbg	line, "main.c", 3408
 	lda     #$00
-L1CCA:	sta     L1702
+L1CCC:	sta     L1704
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 3408
-	jmp     L1718
+	.dbg	line, "main.c", 3409
+	jmp     L171A
 ;
 ; for (local_ix = 0; local_ix <= BOARD_END_X_PX_BOARD; ++local_ix)
 ;
-	.dbg	line, "main.c", 3400
-L1CB3:	inc     _local_ix
-	jmp     L1CAF
+	.dbg	line, "main.c", 3401
+L1CB5:	inc     _local_ix
+	jmp     L1CB1
 ;
 ; if (line_complete)
 ;
-	.dbg	line, "main.c", 3415
-L1718:	lda     L1702
-	beq     L1CB8
+	.dbg	line, "main.c", 3416
+L171A:	lda     L1704
+	beq     L1CBA
 ;
 ; for (local_ix = 0; local_ix < BOARD_WIDTH; ++local_ix)
 ;
-	.dbg	line, "main.c", 3429
+	.dbg	line, "main.c", 3430
 	lda     #$00
 	sta     _local_ix
-L1CB4:	lda     _local_ix
+L1CB6:	lda     _local_ix
 	cmp     #$0A
-	bcs     L1735
+	bcs     L1737
 ;
 ; if (attack_row_status[local_ix] > ATTACK_QUEUE_SIZE && attack_row_status[local_ix] - (ATTACK_QUEUE_SIZE + 1) >= (BOARD_END_Y_PX_BOARD - local_iy))
 ;
-	.dbg	line, "main.c", 3431
+	.dbg	line, "main.c", 3432
 	ldy     _local_ix
 	lda     _attack_row_status,y
 	cmp     #$04
-	bcc     L1CB7
+	bcc     L1CB9
 	ldy     _local_ix
 	ldx     #$00
 	lda     _attack_row_status,y
 	sec
 	sbc     #$04
-	bcs     L1745
+	bcs     L1747
 	dex
-L1745:	jsr     pushax
+L1747:	jsr     pushax
 	lda     #$17
 	sec
 	sbc     _local_iy
 	jsr     tosicmp0
-	bcc     L1CB7
+	bcc     L1CB9
 ;
 ; hit_reaction_remaining = 60;
 ;
-	.dbg	line, "main.c", 3433
+	.dbg	line, "main.c", 3434
 	lda     #$3C
 	sta     _hit_reaction_remaining
 ;
 ; for (local_ix = 0; local_ix < BOARD_WIDTH; ++local_ix)
 ;
-	.dbg	line, "main.c", 3429
-L1CB7:	inc     _local_ix
-	jmp     L1CB4
+	.dbg	line, "main.c", 3430
+L1CB9:	inc     _local_ix
+	jmp     L1CB6
 ;
 ; inc_lines_cleared();
 ;
-	.dbg	line, "main.c", 3438
-L1735:	jsr     _inc_lines_cleared
+	.dbg	line, "main.c", 3439
+L1737:	jsr     _inc_lines_cleared
 ;
 ; memcpy(&game_board[TILE_TO_BOARD_INDEX(0, local_iy)], empty_row, 10);
 ;
-	.dbg	line, "main.c", 3441
+	.dbg	line, "main.c", 3442
 	ldy     _local_iy
 	lda     _board_lookup_y,y
 	clc
@@ -10642,53 +10647,53 @@ L1735:	jsr     _inc_lines_cleared
 ;
 ; lines_cleared_y[i] = local_iy;
 ;
-	.dbg	line, "main.c", 3445
-	ldy     L1703
+	.dbg	line, "main.c", 3446
+	ldy     L1705
 	lda     _local_iy
 	sta     _lines_cleared_y,y
 ;
 ; ++i;
 ;
-	.dbg	line, "main.c", 3448
-	inc     L1703
+	.dbg	line, "main.c", 3449
+	inc     L1705
 ;
 ; for (local_iy = start_y; local_iy > BOARD_OOB_END; --local_iy)
 ;
-	.dbg	line, "main.c", 3395
-L1CB8:	dec     _local_iy
-	jmp     L1CAE
+	.dbg	line, "main.c", 3396
+L1CBA:	dec     _local_iy
+	jmp     L1CB0
 ;
 ; if (i == 0)
 ;
-	.dbg	line, "main.c", 3454
-L1CB9:	lda     L1703
-	jne     L1CBD
+	.dbg	line, "main.c", 3455
+L1CBB:	lda     L1705
+	jne     L1CBF
 ;
 ; if (is_attack == 0)
 ;
-	.dbg	line, "main.c", 3458
+	.dbg	line, "main.c", 3459
 	tay
 	lda     (sp),y
-	bne     L1CBC
+	bne     L1CBE
 ;
 ; if (combo_count > 1)
 ;
-	.dbg	line, "main.c", 3460
+	.dbg	line, "main.c", 3461
 	lda     _combo_count
 	cmp     #$02
 	tya
-	bcc     L1CBB
+	bcc     L1CBD
 ;
 ; cur_score += 50 * (combo_count - 1) * (cur_level + 1);
 ;
-	.dbg	line, "main.c", 3462
+	.dbg	line, "main.c", 3463
 	tax
 	lda     _combo_count
 	sec
 	sbc     #$01
-	bcs     L1764
+	bcs     L1766
 	dex
-L1764:	jsr     pushax
+L1766:	jsr     pushax
 	lda     #$32
 	jsr     tosumula0
 	jsr     pushax
@@ -10696,9 +10701,9 @@ L1764:	jsr     pushax
 	lda     _cur_level
 	clc
 	adc     #$01
-	bcc     L1766
+	bcc     L1768
 	inx
-L1766:	jsr     tosumulax
+L1768:	jsr     tosumulax
 	ldy     #$00
 	sty     sreg
 	sty     sreg+1
@@ -10709,19 +10714,19 @@ L1766:	jsr     tosumulax
 ;
 ; combo_count = 0;
 ;
-	.dbg	line, "main.c", 3464
+	.dbg	line, "main.c", 3465
 	lda     #$00
-L1CBB:	sta     _combo_count
+L1CBD:	sta     _combo_count
 ;
 ; if (is_tspin != 0)
 ;
-	.dbg	line, "main.c", 3466
-L1CBC:	lda     _is_tspin
-	beq     L1769
+	.dbg	line, "main.c", 3467
+L1CBE:	lda     _is_tspin
+	beq     L176B
 ;
 ; cur_score += (100 * is_tspin * (cur_level + 1));
 ;
-	.dbg	line, "main.c", 3468
+	.dbg	line, "main.c", 3469
 	lda     _is_tspin
 	jsr     pusha0
 	lda     #$64
@@ -10731,9 +10736,9 @@ L1CBC:	lda     _is_tspin
 	lda     _cur_level
 	clc
 	adc     #$01
-	bcc     L176F
+	bcc     L1771
 	inx
-L176F:	jsr     tosumulax
+L1771:	jsr     tosumulax
 	ldy     #$00
 	sty     sreg
 	sty     sreg+1
@@ -10744,18 +10749,18 @@ L176F:	jsr     tosumulax
 ;
 ; display_score();
 ;
-	.dbg	line, "main.c", 3469
+	.dbg	line, "main.c", 3470
 	jsr     _display_score
 ;
 ; multi_vram_buffer_horz("TSPIN", 5, get_ppu_addr(cur_nt, (27 << 3), (9 << 3)));
 ;
-	.dbg	line, "main.c", 3471
+	.dbg	line, "main.c", 3472
 	jsr     decsp3
-	lda     #<(L1772)
+	lda     #<(L1774)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L1772)
+	lda     #>(L1774)
 	sta     (sp),y
 	lda     #$05
 	ldy     #$00
@@ -10773,18 +10778,18 @@ L176F:	jsr     tosumulax
 ;
 ; else
 ;
-	.dbg	line, "main.c", 3473
+	.dbg	line, "main.c", 3474
 	jmp     incsp2
 ;
 ; multi_vram_buffer_horz("     ", 5, get_ppu_addr(cur_nt, (27 << 3), (9 << 3)));
 ;
-	.dbg	line, "main.c", 3475
-L1769:	jsr     decsp3
-	lda     #<(L177D)
+	.dbg	line, "main.c", 3476
+L176B:	jsr     decsp3
+	lda     #<(L177F)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L177D)
+	lda     #>(L177F)
 	sta     (sp),y
 	lda     #$05
 	ldy     #$00
@@ -10802,63 +10807,28 @@ L1769:	jsr     decsp3
 ;
 ; else if (i > 0)
 ;
-	.dbg	line, "main.c", 3478
+	.dbg	line, "main.c", 3479
 	jmp     incsp2
-L1CBD:	lda     L1703
-	bne     L1CD8
+L1CBF:	lda     L1705
+	bne     L1CDA
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3603
+	.dbg	line, "main.c", 3604
 	jmp     incsp2
 ;
 ; if (prev_level != cur_level)
 ;
-	.dbg	line, "main.c", 3480
-L1CD8:	ldx     #$00
+	.dbg	line, "main.c", 3481
+L1CDA:	ldx     #$00
 	lda     _cur_level
-	cmp     L1704
-	beq     L1CBF
+	cmp     L1706
+	beq     L1CC1
 ;
 ; if (i == 4 || (i == 3 & is_tspin != 0))
 ;
-	.dbg	line, "main.c", 3482
-	lda     L1703
-	cmp     #$04
-	beq     L1CBE
-	cmp     #$03
-	jsr     booleq
-	jsr     pusha0
-	lda     _is_tspin
-	jsr     boolne
-	jsr     tosanda0
-	cmp     #$00
-	beq     L178B
-;
-; SFX_PLAY_WRAPPER(SOUND_LEVELUP_MULTI);
-;
-	.dbg	line, "main.c", 3487
-L1CBE:	lda     _sfx_on
-	beq     L1CC1
-	lda     #$08
-;
-; else
-;
-	.dbg	line, "main.c", 3489
-	jmp     L1CCB
-;
-; SFX_PLAY_WRAPPER(SOUND_LEVELUP);
-;
-	.dbg	line, "main.c", 3491
-L178B:	lda     _sfx_on
-	beq     L1CC1
-	lda     #$07
-;
-; else if (i == 4 || (i == 3 & is_tspin != 0))
-;
-	.dbg	line, "main.c", 3494
-	jmp     L1CCB
-L1CBF:	lda     L1703
+	.dbg	line, "main.c", 3483
+	lda     L1705
 	cmp     #$04
 	beq     L1CC0
 	cmp     #$03
@@ -10868,106 +10838,141 @@ L1CBF:	lda     L1703
 	jsr     boolne
 	jsr     tosanda0
 	cmp     #$00
-	beq     L179D
+	beq     L178D
+;
+; SFX_PLAY_WRAPPER(SOUND_LEVELUP_MULTI);
+;
+	.dbg	line, "main.c", 3488
+L1CC0:	lda     _sfx_on
+	beq     L1CC3
+	lda     #$08
+;
+; else
+;
+	.dbg	line, "main.c", 3490
+	jmp     L1CCD
+;
+; SFX_PLAY_WRAPPER(SOUND_LEVELUP);
+;
+	.dbg	line, "main.c", 3492
+L178D:	lda     _sfx_on
+	beq     L1CC3
+	lda     #$07
+;
+; else if (i == 4 || (i == 3 & is_tspin != 0))
+;
+	.dbg	line, "main.c", 3495
+	jmp     L1CCD
+L1CC1:	lda     L1705
+	cmp     #$04
+	beq     L1CC2
+	cmp     #$03
+	jsr     booleq
+	jsr     pusha0
+	lda     _is_tspin
+	jsr     boolne
+	jsr     tosanda0
+	cmp     #$00
+	beq     L179F
 ;
 ; SFX_PLAY_WRAPPER(SOUND_MULTIROW);
 ;
-	.dbg	line, "main.c", 3501
-L1CC0:	lda     _sfx_on
-	beq     L1CC1
+	.dbg	line, "main.c", 3502
+L1CC2:	lda     _sfx_on
+	beq     L1CC3
 	lda     #$03
 ;
 ; else
 ;
-	.dbg	line, "main.c", 3503
-	jmp     L1CCB
+	.dbg	line, "main.c", 3504
+	jmp     L1CCD
 ;
 ; SFX_PLAY_WRAPPER(SOUND_ROW);
 ;
-	.dbg	line, "main.c", 3506
-L179D:	lda     _sfx_on
-	beq     L1CC1
+	.dbg	line, "main.c", 3507
+L179F:	lda     _sfx_on
+	beq     L1CC3
 	lda     #$02
-L1CCB:	jsr     pusha
+L1CCD:	jsr     pusha
 	lda     #$00
 	jsr     _sfx_play
 ;
 ; switch (i)
 ;
-	.dbg	line, "main.c", 3510
+	.dbg	line, "main.c", 3511
 	ldx     #$00
-L1CC1:	lda     L1703
+L1CC3:	lda     L1705
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3536
+	.dbg	line, "main.c", 3537
 	cmp     #$01
-	beq     L1CC2
+	beq     L1CC4
 	cmp     #$02
-	beq     L17B6
+	beq     L17B8
 	cmp     #$03
-	beq     L17BA
+	beq     L17BC
 	cmp     #$04
-	beq     L17BE
-	jmp     L17BE
+	beq     L17C0
+	jmp     L17C0
 ;
 ; line_score_mod = 100;
 ;
-	.dbg	line, "main.c", 3514
-L1CC2:	lda     #$64
+	.dbg	line, "main.c", 3515
+L1CC4:	lda     #$64
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 3515
-	jmp     L1CC7
+	.dbg	line, "main.c", 3516
+	jmp     L1CC9
 ;
 ; line_score_mod = 300;
 ;
-	.dbg	line, "main.c", 3520
-L17B6:	ldx     #$01
+	.dbg	line, "main.c", 3521
+L17B8:	ldx     #$01
 	lda     #$2C
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 3521
-	jmp     L1CC7
+	.dbg	line, "main.c", 3522
+	jmp     L1CC9
 ;
 ; line_score_mod = 500;
 ;
-	.dbg	line, "main.c", 3526
-L17BA:	ldx     #$01
+	.dbg	line, "main.c", 3527
+L17BC:	ldx     #$01
 	lda     #$F4
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 3527
-	jmp     L1CC7
+	.dbg	line, "main.c", 3528
+	jmp     L1CC9
 ;
 ; line_score_mod = 800;
 ;
-	.dbg	line, "main.c", 3533
-L17BE:	ldx     #$03
+	.dbg	line, "main.c", 3534
+L17C0:	ldx     #$03
 	lda     #$20
-L1CC7:	sta     _line_score_mod
+L1CC9:	sta     _line_score_mod
 	stx     _line_score_mod+1
 ;
 ; if (last_lines == i & i == 4) //Back to Back Tetris x 1.5
 ;
-	.dbg	line, "main.c", 3537
-	lda     L1703
+	.dbg	line, "main.c", 3538
+	lda     L1705
 	cmp     _last_lines
 	jsr     booleq
 	jsr     pusha0
-	lda     L1703
+	lda     L1705
 	cmp     #$04
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
-	beq     L1CC3
+	beq     L1CC5
 ;
 ; line_score_mod = line_score_mod + (line_score_mod / 2);
 ;
-	.dbg	line, "main.c", 3539
+	.dbg	line, "main.c", 3540
 	lda     _line_score_mod
 	ldx     _line_score_mod+1
 	jsr     shrax1
@@ -10980,46 +10985,46 @@ L1CC7:	sta     _line_score_mod
 ;
 ; multi_vram_buffer_horz("BTB-T", 5, get_ppu_addr(cur_nt, (27 << 3), (9 << 3)));
 ;
-	.dbg	line, "main.c", 3540
+	.dbg	line, "main.c", 3541
 	jsr     decsp3
-	lda     #<(L17C8)
+	lda     #<(L17CA)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L17C8)
+	lda     #>(L17CA)
 ;
 ; else if (is_tspin != 0)
 ;
-	.dbg	line, "main.c", 3542
-	jmp     L1CD7
-L1CC3:	lda     _is_tspin
-	beq     L17D2
+	.dbg	line, "main.c", 3543
+	jmp     L1CD9
+L1CC5:	lda     _is_tspin
+	beq     L17D4
 ;
 ; multi_vram_buffer_horz("TSPIN", 5, get_ppu_addr(cur_nt, (27 << 3), (9 << 3)));
 ;
-	.dbg	line, "main.c", 3544
+	.dbg	line, "main.c", 3545
 	jsr     decsp3
-	lda     #<(L17D5)
+	lda     #<(L17D7)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L17D5)
+	lda     #>(L17D7)
 ;
 ; else
 ;
-	.dbg	line, "main.c", 3546
-	jmp     L1CD7
+	.dbg	line, "main.c", 3547
+	jmp     L1CD9
 ;
 ; multi_vram_buffer_horz("     ", 5, get_ppu_addr(cur_nt, (27 << 3), (9 << 3)));
 ;
-	.dbg	line, "main.c", 3548
-L17D2:	jsr     decsp3
-	lda     #<(L17E0)
+	.dbg	line, "main.c", 3549
+L17D4:	jsr     decsp3
+	lda     #<(L17E2)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L17E0)
-L1CD7:	sta     (sp),y
+	lda     #>(L17E2)
+L1CD9:	sta     (sp),y
 	lda     #$05
 	ldy     #$00
 	sta     (sp),y
@@ -11036,7 +11041,7 @@ L1CD7:	sta     (sp),y
 ;
 ; cur_score += (line_score_mod * (4 * is_tspin + 1) * (cur_level + 1));
 ;
-	.dbg	line, "main.c", 3550
+	.dbg	line, "main.c", 3551
 	lda     _line_score_mod
 	ldx     _line_score_mod+1
 	jsr     pushax
@@ -11045,17 +11050,17 @@ L1CD7:	sta     (sp),y
 	jsr     shlax2
 	clc
 	adc     #$01
-	bcc     L17ED
+	bcc     L17EF
 	inx
-L17ED:	jsr     tosumulax
+L17EF:	jsr     tosumulax
 	jsr     pushax
 	ldx     #$00
 	lda     _cur_level
 	clc
 	adc     #$01
-	bcc     L17EF
+	bcc     L17F1
 	inx
-L17EF:	jsr     tosumulax
+L17F1:	jsr     tosumulax
 	ldy     #$00
 	sty     sreg
 	sty     sreg+1
@@ -11066,121 +11071,121 @@ L17EF:	jsr     tosumulax
 ;
 ; display_score();
 ;
-	.dbg	line, "main.c", 3551
+	.dbg	line, "main.c", 3552
 	jsr     _display_score
 ;
 ; if (is_attack == 0)
 ;
-	.dbg	line, "main.c", 3552
+	.dbg	line, "main.c", 3553
 	ldy     #$00
 	lda     (sp),y
-	bne     L1CC4
+	bne     L1CC6
 ;
 ; combo_count += 1;
 ;
-	.dbg	line, "main.c", 3554
+	.dbg	line, "main.c", 3555
 	inc     _combo_count
 ;
 ; if (hit_reaction_remaining > 0)
 ;
-	.dbg	line, "main.c", 3557
-L1CC4:	lda     _hit_reaction_remaining
-	beq     L17F5
+	.dbg	line, "main.c", 3558
+L1CC6:	lda     _hit_reaction_remaining
+	beq     L17F7
 ;
 ; draw_gameplay_sprites(1);
 ;
-	.dbg	line, "main.c", 3559
+	.dbg	line, "main.c", 3560
 	lda     #$01
 	jsr     _draw_gameplay_sprites
 ;
 ; reveal_empty_rows_to_nt();
 ;
-	.dbg	line, "main.c", 3562
-L17F5:	jsr     _reveal_empty_rows_to_nt
+	.dbg	line, "main.c", 3563
+L17F7:	jsr     _reveal_empty_rows_to_nt
 ;
 ; if (is_perfect_clear())
 ;
-	.dbg	line, "main.c", 3564
+	.dbg	line, "main.c", 3565
 	jsr     _is_perfect_clear
 	tax
-	jeq     L1CC5
+	jeq     L1CC7
 ;
 ; switch (i)
 ;
-	.dbg	line, "main.c", 3566
-	lda     L1703
+	.dbg	line, "main.c", 3567
+	lda     L1705
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3592
+	.dbg	line, "main.c", 3593
 	cmp     #$01
-	beq     L1800
+	beq     L1802
 	cmp     #$02
-	beq     L1804
+	beq     L1806
 	cmp     #$03
-	beq     L1808
+	beq     L180A
 	cmp     #$04
-	beq     L180C
-	jmp     L180C
+	beq     L180E
+	jmp     L180E
 ;
 ; line_score_mod = 800;
 ;
-	.dbg	line, "main.c", 3570
-L1800:	ldx     #$03
+	.dbg	line, "main.c", 3571
+L1802:	ldx     #$03
 	lda     #$20
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 3571
-	jmp     L1CC9
+	.dbg	line, "main.c", 3572
+	jmp     L1CCB
 ;
 ; line_score_mod = 1200;
 ;
-	.dbg	line, "main.c", 3576
-L1804:	ldx     #$04
+	.dbg	line, "main.c", 3577
+L1806:	ldx     #$04
 	lda     #$B0
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 3577
-	jmp     L1CC9
+	.dbg	line, "main.c", 3578
+	jmp     L1CCB
 ;
 ; line_score_mod = 1800;
 ;
-	.dbg	line, "main.c", 3582
-L1808:	ldx     #$07
+	.dbg	line, "main.c", 3583
+L180A:	ldx     #$07
 	lda     #$08
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 3583
-	jmp     L1CC9
+	.dbg	line, "main.c", 3584
+	jmp     L1CCB
 ;
 ; line_score_mod = 2000;
 ;
-	.dbg	line, "main.c", 3589
-L180C:	ldx     #$07
+	.dbg	line, "main.c", 3590
+L180E:	ldx     #$07
 	lda     #$D0
-L1CC9:	sta     _line_score_mod
+L1CCB:	sta     _line_score_mod
 	stx     _line_score_mod+1
 ;
 ; if (last_lines == i & i == 4) //Back to Back Tetris
 ;
-	.dbg	line, "main.c", 3593
-	lda     L1703
+	.dbg	line, "main.c", 3594
+	lda     L1705
 	cmp     _last_lines
 	jsr     booleq
 	jsr     pusha0
-	lda     L1703
+	lda     L1705
 	cmp     #$04
 	jsr     booleq
 	jsr     tosanda0
 	cmp     #$00
-	beq     L1810
+	beq     L1812
 ;
 ; line_score_mod = 3200;
 ;
-	.dbg	line, "main.c", 3595
+	.dbg	line, "main.c", 3596
 	ldx     #$0C
 	lda     #$80
 	sta     _line_score_mod
@@ -11188,17 +11193,17 @@ L1CC9:	sta     _line_score_mod
 ;
 ; cur_score += (line_score_mod * (cur_level + 1));
 ;
-	.dbg	line, "main.c", 3597
-L1810:	lda     _line_score_mod
+	.dbg	line, "main.c", 3598
+L1812:	lda     _line_score_mod
 	ldx     _line_score_mod+1
 	jsr     pushax
 	ldx     #$00
 	lda     _cur_level
 	clc
 	adc     #$01
-	bcc     L1818
+	bcc     L181A
 	inx
-L1818:	jsr     tosumulax
+L181A:	jsr     tosumulax
 	ldy     #$00
 	sty     sreg
 	sty     sreg+1
@@ -11209,13 +11214,13 @@ L1818:	jsr     tosumulax
 ;
 ; multi_vram_buffer_horz("CLEAR", 5, get_ppu_addr(cur_nt, (27 << 3), (9 << 3)));
 ;
-	.dbg	line, "main.c", 3598
+	.dbg	line, "main.c", 3599
 	jsr     decsp3
-	lda     #<(L181A)
+	lda     #<(L181C)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L181A)
+	lda     #>(L181C)
 	sta     (sp),y
 	lda     #$05
 	ldy     #$00
@@ -11233,13 +11238,13 @@ L1818:	jsr     tosumulax
 ;
 ; last_lines = i; //Set last line equal to lines cleared
 ;
-	.dbg	line, "main.c", 3600
-L1CC5:	lda     L1703
+	.dbg	line, "main.c", 3601
+L1CC7:	lda     L1705
 	sta     _last_lines
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3603
+	.dbg	line, "main.c", 3604
 	jmp     incsp2
 	.dbg	line
 
@@ -11257,9 +11262,9 @@ L1CC5:	lda     L1703
 
 .segment	"BSS"
 
-L1826:
+L1828:
 	.res	1,$00
-L1827:
+L1829:
 	.res	1,$00
 
 .segment	"CODE"
@@ -11267,59 +11272,59 @@ L1827:
 ;
 ; delay(1);
 ;
-	.dbg	line, "main.c", 3616
+	.dbg	line, "main.c", 3617
 	lda     #$01
 	jsr     _delay
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 3617
+	.dbg	line, "main.c", 3618
 	jsr     _clear_vram_buffer
 ;
 ; for (ix = 4; ix >= 0; --ix)
 ;
-	.dbg	line, "main.c", 3620
+	.dbg	line, "main.c", 3621
 	lda     #$04
-	sta     L1826
-L1CDC:	ldx     L1826
-	bpl     L1CDF
+	sta     L1828
+L1CDE:	ldx     L1828
+	bpl     L1CE1
 ;
 ; try_collapse_empty_row_data();
 ;
-	.dbg	line, "main.c", 3659
+	.dbg	line, "main.c", 3660
 	jmp     _try_collapse_empty_row_data
 ;
 ; for (iy = 0; iy < BOARD_HEIGHT; ++iy)
 ;
-	.dbg	line, "main.c", 3625
-L1CDF:	lda     #$00
-	sta     L1827
-L1CDD:	lda     L1827
+	.dbg	line, "main.c", 3626
+L1CE1:	lda     #$00
+	sta     L1829
+L1CDF:	lda     L1829
 	cmp     #$14
-	bcs     L1836
+	bcs     L1838
 ;
 ; copy_board_data[iy] = game_board[TILE_TO_BOARD_INDEX(ix, iy + BOARD_OOB_END + 1)];
 ;
-	.dbg	line, "main.c", 3627
+	.dbg	line, "main.c", 3628
 	lda     #<(_copy_board_data)
 	ldx     #>(_copy_board_data)
 	clc
-	adc     L1827
-	bcc     L1840
+	adc     L1829
+	bcc     L1842
 	inx
-L1840:	sta     sreg
+L1842:	sta     sreg
 	stx     sreg+1
 	ldx     #$00
-	lda     L1827
+	lda     L1829
 	clc
 	adc     #$03
-	bcc     L1CDA
+	bcc     L1CDC
 	inx
 	clc
-L1CDA:	adc     #$01
-	bcc     L1848
+L1CDC:	adc     #$01
+	bcc     L184A
 	inx
-L1848:	sta     ptr1
+L184A:	sta     ptr1
 	txa
 	clc
 	adc     #>(_board_lookup_y)
@@ -11328,14 +11333,14 @@ L1848:	sta     ptr1
 	lda     (ptr1),y
 	sta     ptr1
 	ldx     #$00
-	lda     L1826
-	bpl     L184A
+	lda     L1828
+	bpl     L184C
 	dex
-L184A:	clc
+L184C:	clc
 	adc     ptr1
-	bcc     L1CD9
+	bcc     L1CDB
 	inx
-L1CD9:	sta     ptr1
+L1CDB:	sta     ptr1
 	txa
 	clc
 	adc     #>(_game_board)
@@ -11347,14 +11352,14 @@ L1CD9:	sta     ptr1
 ;
 ; for (iy = 0; iy < BOARD_HEIGHT; ++iy)
 ;
-	.dbg	line, "main.c", 3625
-	inc     L1827
-	jmp     L1CDD
+	.dbg	line, "main.c", 3626
+	inc     L1829
+	jmp     L1CDF
 ;
 ; copy_board_data,
 ;
-	.dbg	line, "main.c", 3631
-L1836:	jsr     decsp3
+	.dbg	line, "main.c", 3632
+L1838:	jsr     decsp3
 	lda     #<(_copy_board_data)
 	ldy     #$01
 	sta     (sp),y
@@ -11364,14 +11369,14 @@ L1836:	jsr     decsp3
 ;
 ; BOARD_HEIGHT,
 ;
-	.dbg	line, "main.c", 3632
+	.dbg	line, "main.c", 3633
 	lda     #$14
 	ldy     #$00
 	sta     (sp),y
 ;
 ; cur_nt,
 ;
-	.dbg	line, "main.c", 3634
+	.dbg	line, "main.c", 3635
 	jsr     decsp2
 	lda     _cur_nt
 	iny
@@ -11379,8 +11384,8 @@ L1836:	jsr     decsp3
 ;
 ; BOARD_START_X_PX + (ix << 3),
 ;
-	.dbg	line, "main.c", 3635
-	lda     L1826
+	.dbg	line, "main.c", 3636
+	lda     L1828
 	asl     a
 	asl     a
 	asl     a
@@ -11391,41 +11396,41 @@ L1836:	jsr     decsp3
 ;
 ; BOARD_START_Y_PX + ((BOARD_OOB_END + 1) << 3)));
 ;
-	.dbg	line, "main.c", 3636
+	.dbg	line, "main.c", 3637
 	lda     #$30
 	jsr     _get_ppu_addr
 	jsr     _multi_vram_buffer_vert
 ;
 ; for (iy = 0; iy < BOARD_HEIGHT; ++iy)
 ;
-	.dbg	line, "main.c", 3640
+	.dbg	line, "main.c", 3641
 	lda     #$00
-	sta     L1827
-L1CDE:	lda     L1827
+	sta     L1829
+L1CE0:	lda     L1829
 	cmp     #$14
-	bcs     L1859
+	bcs     L185B
 ;
 ; copy_board_data[iy] = game_board[TILE_TO_BOARD_INDEX(BOARD_END_X_PX_BOARD - ix, iy + BOARD_OOB_END + 1)];
 ;
-	.dbg	line, "main.c", 3642
+	.dbg	line, "main.c", 3643
 	lda     #<(_copy_board_data)
 	ldx     #>(_copy_board_data)
 	clc
-	adc     L1827
-	bcc     L1863
+	adc     L1829
+	bcc     L1865
 	inx
-L1863:	jsr     pushax
+L1865:	jsr     pushax
 	ldx     #$00
-	lda     L1827
+	lda     L1829
 	clc
 	adc     #$03
-	bcc     L1CDB
+	bcc     L1CDD
 	inx
 	clc
-L1CDB:	adc     #$01
-	bcc     L186B
+L1CDD:	adc     #$01
+	bcc     L186D
 	inx
-L186B:	sta     ptr1
+L186D:	sta     ptr1
 	txa
 	clc
 	adc     #>(_board_lookup_y)
@@ -11435,10 +11440,10 @@ L186B:	sta     ptr1
 	jsr     pusha0
 	lda     #$09
 	jsr     pusha0
-	lda     L1826
-	bpl     L186D
+	lda     L1828
+	bpl     L186F
 	ldx     #$FF
-L186D:	jsr     tossubax
+L186F:	jsr     tossubax
 	jsr     tosaddax
 	sta     ptr1
 	txa
@@ -11452,14 +11457,14 @@ L186D:	jsr     tossubax
 ;
 ; for (iy = 0; iy < BOARD_HEIGHT; ++iy)
 ;
-	.dbg	line, "main.c", 3640
-	inc     L1827
-	jmp     L1CDE
+	.dbg	line, "main.c", 3641
+	inc     L1829
+	jmp     L1CE0
 ;
 ; copy_board_data,
 ;
-	.dbg	line, "main.c", 3646
-L1859:	jsr     decsp3
+	.dbg	line, "main.c", 3647
+L185B:	jsr     decsp3
 	lda     #<(_copy_board_data)
 	ldy     #$01
 	sta     (sp),y
@@ -11469,14 +11474,14 @@ L1859:	jsr     decsp3
 ;
 ; BOARD_HEIGHT,
 ;
-	.dbg	line, "main.c", 3647
+	.dbg	line, "main.c", 3648
 	lda     #$14
 	ldy     #$00
 	sta     (sp),y
 ;
 ; cur_nt,
 ;
-	.dbg	line, "main.c", 3649
+	.dbg	line, "main.c", 3650
 	jsr     decsp2
 	lda     _cur_nt
 	iny
@@ -11484,13 +11489,13 @@ L1859:	jsr     decsp3
 ;
 ; BOARD_START_X_PX + ((BOARD_END_X_PX_BOARD - ix) << 3),
 ;
-	.dbg	line, "main.c", 3650
+	.dbg	line, "main.c", 3651
 	lda     #$09
 	jsr     pusha0
-	lda     L1826
-	bpl     L1877
+	lda     L1828
+	bpl     L1879
 	ldx     #$FF
-L1877:	jsr     tossubax
+L1879:	jsr     tossubax
 	asl     a
 	asl     a
 	asl     a
@@ -11501,28 +11506,28 @@ L1877:	jsr     tossubax
 ;
 ; BOARD_START_Y_PX + ((BOARD_OOB_END + 1) << 3)));
 ;
-	.dbg	line, "main.c", 3651
+	.dbg	line, "main.c", 3652
 	lda     #$30
 	jsr     _get_ppu_addr
 	jsr     _multi_vram_buffer_vert
 ;
 ; delay(5);
 ;
-	.dbg	line, "main.c", 3654
+	.dbg	line, "main.c", 3655
 	lda     #$05
 	jsr     _delay
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 3655
+	.dbg	line, "main.c", 3656
 	jsr     _clear_vram_buffer
 ;
 ; for (ix = 4; ix >= 0; --ix)
 ;
-	.dbg	line, "main.c", 3620
-	dec     L1826
-	jpl     L1CDC
-	jmp     L1CDC
+	.dbg	line, "main.c", 3621
+	dec     L1828
+	jpl     L1CDE
+	jmp     L1CDE
 	.dbg	line
 
 .endproc
@@ -11539,11 +11544,11 @@ L1877:	jsr     tossubax
 
 .segment	"BSS"
 
-L1881:
-	.res	1,$00
-L1882:
-	.res	1,$00
 L1883:
+	.res	1,$00
+L1884:
+	.res	1,$00
+L1885:
 	.res	1,$00
 
 .segment	"CODE"
@@ -11551,51 +11556,51 @@ L1883:
 ;
 ; iy = BOARD_END_Y_PX_BOARD - lines_cleared_y[0];
 ;
-	.dbg	line, "main.c", 3672
+	.dbg	line, "main.c", 3673
 	lda     #$17
 	sec
 	sbc     _lines_cleared_y
-	sta     L1882
+	sta     L1884
 ;
 ; for (ix = 0; ix < BOARD_WIDTH; ++ix)
 ;
-	.dbg	line, "main.c", 3676
+	.dbg	line, "main.c", 3677
 	lda     #$00
-	sta     L1881
-L1CE0:	lda     L1881
+	sta     L1883
+L1CE2:	lda     L1883
 	cmp     #$0A
-	bcs     L1CE5
+	bcs     L1CE7
 ;
 ; if (attack_row_status[ix] > ATTACK_QUEUE_SIZE && attack_row_status[ix] - (ATTACK_QUEUE_SIZE + 1) >= (iy))
 ;
-	.dbg	line, "main.c", 3678
-	ldy     L1881
+	.dbg	line, "main.c", 3679
+	ldy     L1883
 	lda     _attack_row_status,y
 	cmp     #$04
-	bcc     L1CE4
-	ldy     L1881
+	bcc     L1CE6
+	ldy     L1883
 	ldx     #$00
 	lda     _attack_row_status,y
 	sec
 	sbc     #$04
-	bcs     L1898
+	bcs     L189A
 	dex
-L1898:	cmp     L1882
+L189A:	cmp     L1884
 	txa
 	sbc     #$00
-	bcs     L189D
-	jmp     L1CE4
+	bcs     L189F
+	jmp     L1CE6
 ;
 ; --attack_row_status[ix];
 ;
-	.dbg	line, "main.c", 3683
-L189B:	lda     #<(_attack_row_status)
+	.dbg	line, "main.c", 3684
+L189D:	lda     #<(_attack_row_status)
 	ldx     #>(_attack_row_status)
 	clc
-	adc     L1881
-	bcc     L18A3
+	adc     L1883
+	bcc     L18A5
 	inx
-L18A3:	sta     ptr1
+L18A5:	sta     ptr1
 	stx     ptr1+1
 	ldy     #$00
 	lda     (ptr1),y
@@ -11605,68 +11610,68 @@ L18A3:	sta     ptr1
 ;
 ; delay(1);
 ;
-	.dbg	line, "main.c", 3684
+	.dbg	line, "main.c", 3685
 	lda     #$01
 	jsr     _delay
 ;
 ; draw_gameplay_sprites(1);
 ;
-	.dbg	line, "main.c", 3685
+	.dbg	line, "main.c", 3686
 	lda     #$01
 	jsr     _draw_gameplay_sprites
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 3686
+	.dbg	line, "main.c", 3687
 	jsr     _clear_vram_buffer
 ;
 ; while (attack_row_status[ix] > 0)
 ;
-	.dbg	line, "main.c", 3680
-L189D:	ldy     L1881
+	.dbg	line, "main.c", 3681
+L189F:	ldy     L1883
 	lda     _attack_row_status,y
-	bne     L189B
+	bne     L189D
 ;
 ; for (ix = 0; ix < BOARD_WIDTH; ++ix)
 ;
-	.dbg	line, "main.c", 3676
-L1CE4:	inc     L1881
-	jmp     L1CE0
+	.dbg	line, "main.c", 3677
+L1CE6:	inc     L1883
+	jmp     L1CE2
 ;
 ; for (i = 3; i >= 0; --i)
 ;
-	.dbg	line, "main.c", 3692
-L1CE5:	lda     #$03
-	sta     L1883
-L1CE6:	ldx     L1883
-	bmi     L18AA
+	.dbg	line, "main.c", 3693
+L1CE7:	lda     #$03
+	sta     L1885
+L1CE8:	ldx     L1885
+	bmi     L18AC
 ;
 ; iy = lines_cleared_y[i];
 ;
-	.dbg	line, "main.c", 3697
-	ldy     L1883
+	.dbg	line, "main.c", 3698
+	ldy     L1885
 	lda     _lines_cleared_y,y
-	sta     L1882
+	sta     L1884
 ;
 ; if (iy != 0xff)
 ;
-	.dbg	line, "main.c", 3699
+	.dbg	line, "main.c", 3700
 	cmp     #$FF
-	beq     L1CE7
+	beq     L1CE9
 ;
 ; memcpy(game_board_temp, game_board, sizeof(game_board));
 ;
-	.dbg	line, "main.c", 3703
+	.dbg	line, "main.c", 3704
 	ldy     #$00
-L18BF:	lda     _game_board,y
+L18C1:	lda     _game_board,y
 	sta     _game_board_temp,y
 	iny
 	cpy     #$F0
-	bne     L18BF
+	bne     L18C1
 ;
 ; memcpy(&game_board[10], game_board_temp, iy * 10);
 ;
-	.dbg	line, "main.c", 3705
+	.dbg	line, "main.c", 3706
 	lda     #<(_game_board+10)
 	ldx     #>(_game_board+10)
 	jsr     pushax
@@ -11674,21 +11679,21 @@ L18BF:	lda     _game_board,y
 	ldx     #>(_game_board_temp)
 	jsr     pushax
 	ldx     #$00
-	lda     L1882
+	lda     L1884
 	jsr     mulax10
 	jsr     _memcpy
 ;
 ; for (i = 3; i >= 0; --i)
 ;
-	.dbg	line, "main.c", 3692
-L1CE7:	dec     L1883
-	bpl     L1CE6
-	jmp     L1CE6
+	.dbg	line, "main.c", 3693
+L1CE9:	dec     L1885
+	bpl     L1CE8
+	jmp     L1CE8
 ;
 ; copy_board_to_nt();
 ;
-	.dbg	line, "main.c", 3710
-L18AA:	jmp     _copy_board_to_nt
+	.dbg	line, "main.c", 3711
+L18AC:	jmp     _copy_board_to_nt
 	.dbg	line
 
 .endproc
@@ -11708,62 +11713,62 @@ L18AA:	jmp     _copy_board_to_nt
 ;
 ; if (state == STATE_GAME)
 ;
-	.dbg	line, "main.c", 3719
+	.dbg	line, "main.c", 3720
 	lda     _state
 	cmp     #$04
-	bne     L1CEA
+	bne     L1CEC
 ;
 ; draw_gameplay_sprites(1);
 ;
-	.dbg	line, "main.c", 3721
+	.dbg	line, "main.c", 3722
 	lda     #$01
 	jsr     _draw_gameplay_sprites
 ;
 ; for (local_ix = 0; local_ix <= BOARD_END_X_PX_BOARD; ++local_ix)
 ;
-	.dbg	line, "main.c", 3727
-L1CEA:	lda     #$00
+	.dbg	line, "main.c", 3728
+L1CEC:	lda     #$00
 	sta     _local_ix
-L1CEB:	lda     _local_ix
+L1CED:	lda     _local_ix
 	cmp     #$0A
-	bcc     L1CED
+	bcc     L1CEF
 ;
 ; }
 ;
-	.dbg	line, "main.c", 3771
+	.dbg	line, "main.c", 3772
 	rts
 ;
 ; for (local_iy = 0; local_iy < BOARD_HEIGHT; ++local_iy)
 ;
-	.dbg	line, "main.c", 3730
-L1CED:	lda     #$00
+	.dbg	line, "main.c", 3731
+L1CEF:	lda     #$00
 	sta     _local_iy
-L1CEC:	lda     _local_iy
+L1CEE:	lda     _local_iy
 	cmp     #$14
-	bcs     L18D4
+	bcs     L18D6
 ;
 ; copy_board_data[local_iy] = game_board[TILE_TO_BOARD_INDEX(local_ix, local_iy + BOARD_OOB_END + 1)];
 ;
-	.dbg	line, "main.c", 3732
+	.dbg	line, "main.c", 3733
 	lda     #<(_copy_board_data)
 	ldx     #>(_copy_board_data)
 	clc
 	adc     _local_iy
-	bcc     L18DE
+	bcc     L18E0
 	inx
-L18DE:	sta     sreg
+L18E0:	sta     sreg
 	stx     sreg+1
 	ldx     #$00
 	lda     _local_iy
 	clc
 	adc     #$03
-	bcc     L1CE9
+	bcc     L1CEB
 	inx
 	clc
-L1CE9:	adc     #$01
-	bcc     L18E6
+L1CEB:	adc     #$01
+	bcc     L18E8
 	inx
-L18E6:	sta     ptr1
+L18E8:	sta     ptr1
 	txa
 	clc
 	adc     #>(_board_lookup_y)
@@ -11773,9 +11778,9 @@ L18E6:	sta     ptr1
 	lda     (ptr1),y
 	clc
 	adc     _local_ix
-	bcc     L1CE8
+	bcc     L1CEA
 	inx
-L1CE8:	sta     ptr1
+L1CEA:	sta     ptr1
 	txa
 	clc
 	adc     #>(_game_board)
@@ -11787,14 +11792,14 @@ L1CE8:	sta     ptr1
 ;
 ; for (local_iy = 0; local_iy < BOARD_HEIGHT; ++local_iy)
 ;
-	.dbg	line, "main.c", 3730
+	.dbg	line, "main.c", 3731
 	inc     _local_iy
-	jmp     L1CEC
+	jmp     L1CEE
 ;
 ; copy_board_data,
 ;
-	.dbg	line, "main.c", 3741
-L18D4:	jsr     decsp3
+	.dbg	line, "main.c", 3742
+L18D6:	jsr     decsp3
 	lda     #<(_copy_board_data)
 	ldy     #$01
 	sta     (sp),y
@@ -11804,14 +11809,14 @@ L18D4:	jsr     decsp3
 ;
 ; BOARD_HEIGHT,
 ;
-	.dbg	line, "main.c", 3742
+	.dbg	line, "main.c", 3743
 	lda     #$14
 	ldy     #$00
 	sta     (sp),y
 ;
 ; cur_nt,
 ;
-	.dbg	line, "main.c", 3744
+	.dbg	line, "main.c", 3745
 	jsr     decsp2
 	lda     _cur_nt
 	iny
@@ -11819,7 +11824,7 @@ L18D4:	jsr     decsp3
 ;
 ; BOARD_START_X_PX + (local_ix << 3),
 ;
-	.dbg	line, "main.c", 3745
+	.dbg	line, "main.c", 3746
 	lda     _local_ix
 	asl     a
 	asl     a
@@ -11831,39 +11836,39 @@ L18D4:	jsr     decsp3
 ;
 ; BOARD_START_Y_PX + ((BOARD_OOB_END + 1) << 3)));
 ;
-	.dbg	line, "main.c", 3746
+	.dbg	line, "main.c", 3747
 	lda     #$30
 	jsr     _get_ppu_addr
 	jsr     _multi_vram_buffer_vert
 ;
 ; if (local_ix % 3 == 0)
 ;
-	.dbg	line, "main.c", 3749
+	.dbg	line, "main.c", 3750
 	lda     _local_ix
 	jsr     pusha0
 	lda     #$03
 	jsr     tosumoda0
 	cpx     #$00
-	bne     L18CD
+	bne     L18CF
 	cmp     #$00
-	bne     L18CD
+	bne     L18CF
 ;
 ; delay(1);
 ;
-	.dbg	line, "main.c", 3755
+	.dbg	line, "main.c", 3756
 	lda     #$01
 	jsr     _delay
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 3756
+	.dbg	line, "main.c", 3757
 	jsr     _clear_vram_buffer
 ;
 ; for (local_ix = 0; local_ix <= BOARD_END_X_PX_BOARD; ++local_ix)
 ;
-	.dbg	line, "main.c", 3727
-L18CD:	inc     _local_ix
-	jmp     L1CEB
+	.dbg	line, "main.c", 3728
+L18CF:	inc     _local_ix
+	jmp     L1CED
 	.dbg	line
 
 .endproc
@@ -11880,11 +11885,11 @@ L18CD:	inc     _local_ix
 
 .segment	"BSS"
 
-L18FB:
-	.res	1,$00
-L18FC:
-	.res	1,$00
 L18FD:
+	.res	1,$00
+L18FE:
+	.res	1,$00
+L18FF:
 	.res	1,$00
 
 .segment	"CODE"
@@ -11892,62 +11897,62 @@ L18FD:
 ;
 ; attacks = 0;
 ;
-	.dbg	line, "main.c", 3780
+	.dbg	line, "main.c", 3781
 	lda     #$00
-	sta     L18FD
+	sta     L18FF
 ;
 ; for (ix = 0; ix < BOARD_WIDTH; ++ix)
 ;
-	.dbg	line, "main.c", 3787
-	sta     L18FB
-L1CF4:	lda     L18FB
+	.dbg	line, "main.c", 3788
+	sta     L18FD
+L1CF6:	lda     L18FD
 	sec
 	sbc     #$0A
-	bvc     L1909
+	bvc     L190B
 	eor     #$80
-L1909:	jpl     L1CFC
+L190B:	jpl     L1CFE
 ;
 ; if (attack_row_status[ix] > 0)
 ;
-	.dbg	line, "main.c", 3789
-	ldy     L18FB
+	.dbg	line, "main.c", 3790
+	ldy     L18FD
 	lda     _attack_row_status,y
-	jeq     L1CFB
+	jeq     L1CFD
 ;
 ; if (attack_row_status[ix] >= ATTACK_MAX)
 ;
-	.dbg	line, "main.c", 3791
-	ldy     L18FB
+	.dbg	line, "main.c", 3792
+	ldy     L18FD
 	lda     _attack_row_status,y
 	cmp     #$0A
-	bcc     L1CF5
+	bcc     L1CF7
 ;
 ; row_to_clear = ix;
 ;
-	.dbg	line, "main.c", 3803
-	lda     L18FB
+	.dbg	line, "main.c", 3804
+	lda     L18FD
 	sta     _row_to_clear
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 3810
-	jmp     L1CFC
+	.dbg	line, "main.c", 3811
+	jmp     L1CFE
 ;
 ; ++attacks;
 ;
-	.dbg	line, "main.c", 3812
-L1CF5:	inc     L18FD
+	.dbg	line, "main.c", 3813
+L1CF7:	inc     L18FF
 ;
 ; ++attack_row_status[ix];
 ;
-	.dbg	line, "main.c", 3813
+	.dbg	line, "main.c", 3814
 	lda     #<(_attack_row_status)
 	ldx     #>(_attack_row_status)
 	clc
-	adc     L18FB
-	bcc     L191D
+	adc     L18FD
+	bcc     L191F
 	inx
-L191D:	sta     ptr1
+L191F:	sta     ptr1
 	stx     ptr1+1
 	ldy     #$00
 	lda     #$01
@@ -11957,78 +11962,78 @@ L191D:	sta     ptr1
 ;
 ; if (attack_row_status[ix] > ATTACK_QUEUE_SIZE)
 ;
-	.dbg	line, "main.c", 3815
-	ldy     L18FB
+	.dbg	line, "main.c", 3816
+	ldy     L18FD
 	lda     _attack_row_status,y
 	cmp     #$04
-	jcc     L1CFB
+	jcc     L1CFD
 ;
 ; for (iy = BOARD_END_Y_PX_BOARD; iy > BOARD_OOB_END; --iy)
 ;
-	.dbg	line, "main.c", 3817
+	.dbg	line, "main.c", 3818
 	lda     #$17
-	sta     L18FC
-L1CF6:	lda     L18FC
+	sta     L18FE
+L1CF8:	lda     L18FE
 	cmp     #$04
 	ldx     #$00
-	jcc     L1CFA
+	jcc     L1CFC
 ;
 ; if (game_board[TILE_TO_BOARD_INDEX(ix, iy)] == 0)
 ;
-	.dbg	line, "main.c", 3820
-	ldy     L18FC
+	.dbg	line, "main.c", 3821
+	ldy     L18FE
 	lda     _board_lookup_y,y
 	sta     ptr1
-	lda     L18FB
-	bpl     L1934
+	lda     L18FD
+	bpl     L1936
 	dex
-L1934:	clc
+L1936:	clc
 	adc     ptr1
-	bcc     L1CEE
+	bcc     L1CF0
 	inx
-L1CEE:	sta     ptr1
+L1CF0:	sta     ptr1
 	txa
 	clc
 	adc     #>(_game_board)
 	sta     ptr1+1
 	ldy     #<(_game_board)
 	lda     (ptr1),y
-	bne     L1CF8
+	bne     L1CFA
 ;
 ; for (; iy <= BOARD_END_Y_PX_BOARD; ++iy)
 ;
-	.dbg	line, "main.c", 3823
+	.dbg	line, "main.c", 3824
 	tax
-L1CF7:	lda     L18FC
+L1CF9:	lda     L18FE
 	cmp     #$18
-	bcs     L1CFA
+	bcs     L1CFC
 ;
 ; game_board[TILE_TO_BOARD_INDEX(ix, iy)] = game_board[TILE_TO_BOARD_INDEX(ix, iy + 1)];
 ;
-	.dbg	line, "main.c", 3825
-	ldy     L18FC
+	.dbg	line, "main.c", 3826
+	ldy     L18FE
 	lda     _board_lookup_y,y
 	sta     ptr1
-	lda     L18FB
-	bpl     L1943
+	lda     L18FD
+	bpl     L1945
 	dex
-L1943:	clc
+L1945:	clc
 	adc     ptr1
-	bcc     L1CF2
+	bcc     L1CF4
 	inx
 	clc
-L1CF2:	adc     #<(_game_board)
+L1CF4:	adc     #<(_game_board)
 	sta     sreg
 	txa
 	adc     #>(_game_board)
 	sta     sreg+1
 	ldx     #$00
-	lda     L18FC
+	lda     L18FE
 	clc
 	adc     #$01
-	bcc     L194A
+	bcc     L194C
 	inx
-L194A:	sta     ptr1
+L194C:	sta     ptr1
 	txa
 	clc
 	adc     #>(_board_lookup_y)
@@ -12037,14 +12042,14 @@ L194A:	sta     ptr1
 	lda     (ptr1),y
 	sta     ptr1
 	ldx     #$00
-	lda     L18FB
-	bpl     L194C
+	lda     L18FD
+	bpl     L194E
 	dex
-L194C:	clc
+L194E:	clc
 	adc     ptr1
-	bcc     L1CF0
+	bcc     L1CF2
 	inx
-L1CF0:	sta     ptr1
+L1CF2:	sta     ptr1
 	txa
 	clc
 	adc     #>(_game_board)
@@ -12056,29 +12061,29 @@ L1CF0:	sta     ptr1
 ;
 ; for (; iy <= BOARD_END_Y_PX_BOARD; ++iy)
 ;
-	.dbg	line, "main.c", 3823
+	.dbg	line, "main.c", 3824
 	ldx     #$00
-	inc     L18FC
-	jmp     L1CF7
+	inc     L18FE
+	jmp     L1CF9
 ;
 ; for (iy = BOARD_END_Y_PX_BOARD; iy > BOARD_OOB_END; --iy)
 ;
-	.dbg	line, "main.c", 3817
-L1CF8:	dec     L18FC
-	jmp     L1CF6
+	.dbg	line, "main.c", 3818
+L1CFA:	dec     L18FE
+	jmp     L1CF8
 ;
 ; game_board[TILE_TO_BOARD_INDEX(ix, BOARD_END_Y_PX_BOARD)] = garbage_types[cur_garbage_type]; //     0x60; //0xf7; //(attack_row_status[ix] == (ATTACK_QUEUE_SIZE + 1)) ? 0xf9 : 0xf8;
 ;
-	.dbg	line, "main.c", 3832
-L1CFA:	lda     L18FB
-	bpl     L1954
+	.dbg	line, "main.c", 3833
+L1CFC:	lda     L18FD
+	bpl     L1956
 	dex
-L1954:	clc
+L1956:	clc
 	adc     _board_lookup_y+23
-	bcc     L1CF3
+	bcc     L1CF5
 	inx
 	clc
-L1CF3:	adc     #<(_game_board)
+L1CF5:	adc     #<(_game_board)
 	sta     ptr1
 	txa
 	adc     #>(_game_board)
@@ -12090,37 +12095,37 @@ L1CF3:	adc     #<(_game_board)
 ;
 ; ++cur_garbage_type;
 ;
-	.dbg	line, "main.c", 3833
+	.dbg	line, "main.c", 3834
 	inc     _cur_garbage_type
 ;
 ; if (cur_garbage_type >= NUM_GARBAGE_TYPES)
 ;
-	.dbg	line, "main.c", 3834
+	.dbg	line, "main.c", 3835
 	lda     _cur_garbage_type
 	cmp     #$03
-	bcc     L1CFB
+	bcc     L1CFD
 ;
 ; cur_garbage_type = 0;
 ;
-	.dbg	line, "main.c", 3836
+	.dbg	line, "main.c", 3837
 	sty     _cur_garbage_type
 ;
 ; for (ix = 0; ix < BOARD_WIDTH; ++ix)
 ;
-	.dbg	line, "main.c", 3787
-L1CFB:	inc     L18FB
-	jpl     L1CF4
-	jmp     L1CF4
+	.dbg	line, "main.c", 3788
+L1CFD:	inc     L18FD
+	jpl     L1CF6
+	jmp     L1CF6
 ;
 ; if (attacks == 0)
 ;
-	.dbg	line, "main.c", 3845
-L1CFC:	lda     L18FD
-	bne     L195D
+	.dbg	line, "main.c", 3846
+L1CFE:	lda     L18FF
+	bne     L195F
 ;
 ; attack_row_status[rand() % BOARD_WIDTH] = 1;
 ;
-	.dbg	line, "main.c", 3848
+	.dbg	line, "main.c", 3849
 	jsr     _rand
 	jsr     pushax
 	ldx     #$00
@@ -12138,8 +12143,8 @@ L1CFC:	lda     L18FD
 ;
 ; copy_board_to_nt();
 ;
-	.dbg	line, "main.c", 3852
-L195D:	jmp     _copy_board_to_nt
+	.dbg	line, "main.c", 3853
+L195F:	jmp     _copy_board_to_nt
 	.dbg	line
 
 .endproc
@@ -12159,7 +12164,7 @@ L195D:	jmp     _copy_board_to_nt
 ;
 ; memfill(&game_board[TILE_TO_BOARD_INDEX(0, BOARD_END_Y_PX_BOARD - kill_row_cur)], 1, BOARD_WIDTH);
 ;
-	.dbg	line, "main.c", 3857
+	.dbg	line, "main.c", 3858
 	jsr     decsp3
 	lda     #$17
 	sec
@@ -12192,12 +12197,12 @@ L195D:	jmp     _copy_board_to_nt
 ;
 ; ++kill_row_cur;
 ;
-	.dbg	line, "main.c", 3858
+	.dbg	line, "main.c", 3859
 	inc     _kill_row_cur
 ;
 ; copy_board_to_nt();
 ;
-	.dbg	line, "main.c", 3859
+	.dbg	line, "main.c", 3860
 	jmp     _copy_board_to_nt
 	.dbg	line
 
@@ -12218,7 +12223,7 @@ L195D:	jmp     _copy_board_to_nt
 ;
 ; memfill(game_board, 0, BOARD_SIZE);
 ;
-	.dbg	line, "main.c", 3864
+	.dbg	line, "main.c", 3865
 	jsr     decsp3
 	lda     #<(_game_board)
 	ldy     #$01
@@ -12235,7 +12240,7 @@ L195D:	jmp     _copy_board_to_nt
 ;
 ; lines_cleared_one = lines_cleared_ten = lines_cleared_hundred = cur_score = 0;
 ;
-	.dbg	line, "main.c", 3867
+	.dbg	line, "main.c", 3868
 	lda     #$00
 	sta     _cur_score
 	sta     _cur_score+1
@@ -12247,31 +12252,31 @@ L195D:	jmp     _copy_board_to_nt
 ;
 ; held_cluster_id = 255; // Doesn't exist
 ;
-	.dbg	line, "main.c", 3869
+	.dbg	line, "main.c", 3870
 	lda     #$FF
 	sta     _held_cluster_id
 ;
 ; held_cluster_rot = 0;
 ;
-	.dbg	line, "main.c", 3870
+	.dbg	line, "main.c", 3871
 	lda     #$00
 	sta     _held_cluster_rot
 ;
 ; cur_level = saved_starting_level;
 ;
-	.dbg	line, "main.c", 3872
+	.dbg	line, "main.c", 3873
 	lda     _saved_starting_level
 	sta     _cur_level
 ;
 ; fall_rate = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 ;
-	.dbg	line, "main.c", 3873
+	.dbg	line, "main.c", 3874
 	cmp     #$1E
-	bcs     L1CFD
+	bcs     L1CFF
 	lda     _cur_level
-	jmp     L198C
-L1CFD:	lda     #$1E
-L198C:	sta     ptr1
+	jmp     L198E
+L1CFF:	lda     #$1E
+L198E:	sta     ptr1
 	lda     #$00
 	clc
 	adc     #>(_fall_rates_per_level)
@@ -12282,46 +12287,46 @@ L198C:	sta     ptr1
 ;
 ; row_to_clear = -1;
 ;
-	.dbg	line, "main.c", 3874
+	.dbg	line, "main.c", 3875
 	lda     #$FF
 	sta     _row_to_clear
 ;
 ; delay_lock_remaining = -1;
 ;
-	.dbg	line, "main.c", 3875
+	.dbg	line, "main.c", 3876
 	sta     _delay_lock_remaining
 ;
 ; kill_row_cur = 0;
 ;
-	.dbg	line, "main.c", 3876
+	.dbg	line, "main.c", 3877
 	lda     #$00
 	sta     _kill_row_cur
 ;
 ; last_lines = 0;
 ;
-	.dbg	line, "main.c", 3877
+	.dbg	line, "main.c", 3878
 	sta     _last_lines
 ;
 ; combo_count = 0;
 ;
-	.dbg	line, "main.c", 3878
+	.dbg	line, "main.c", 3879
 	sta     _combo_count
 ;
 ; start_delay_remaining = START_DELAY;
 ;
-	.dbg	line, "main.c", 3879
+	.dbg	line, "main.c", 3880
 	lda     #$78
 	sta     _start_delay_remaining
 ;
 ; bag_index = 0; //rand() % NUM_CLUSTERS
 ;
-	.dbg	line, "main.c", 3882
+	.dbg	line, "main.c", 3883
 	lda     #$00
 	sta     _bag_index
 ;
 ; randomize_bag(bag, NUM_CLUSTERS);
 ;
-	.dbg	line, "main.c", 3883
+	.dbg	line, "main.c", 3884
 	lda     #<(_bag)
 	ldx     #>(_bag)
 	jsr     pushax
@@ -12330,13 +12335,13 @@ L198C:	sta     ptr1
 ;
 ; time_of_day = 0;
 ;
-	.dbg	line, "main.c", 3887
+	.dbg	line, "main.c", 3888
 	lda     #$00
 	sta     _time_of_day
 ;
 ; pal_bg(palette_bg_list[time_of_day]);
 ;
-	.dbg	line, "main.c", 3888
+	.dbg	line, "main.c", 3889
 	tax
 	lda     _time_of_day
 	jsr     aslax4
@@ -12351,14 +12356,14 @@ L198C:	sta     ptr1
 ;
 ; pal_spr(palette_sp);
 ;
-	.dbg	line, "main.c", 3889
+	.dbg	line, "main.c", 3890
 	lda     #<(_palette_sp)
 	ldx     #>(_palette_sp)
 	jsr     _pal_spr
 ;
 ; one_vram_buffer(0x8, get_ppu_addr(2, 4 << 3, 9 << 3));
 ;
-	.dbg	line, "main.c", 3892
+	.dbg	line, "main.c", 3893
 	lda     #$08
 	jsr     pusha
 	jsr     decsp2
@@ -12374,18 +12379,18 @@ L198C:	sta     ptr1
 ;
 ; display_lines_cleared();
 ;
-	.dbg	line, "main.c", 3894
+	.dbg	line, "main.c", 3895
 	jsr     _display_lines_cleared
 ;
 ; multi_vram_buffer_horz("  00000", 7, get_ppu_addr(cur_nt, 0, 6 << 3)); // clear old score
 ;
-	.dbg	line, "main.c", 3895
+	.dbg	line, "main.c", 3896
 	jsr     decsp3
-	lda     #<(L19B0)
+	lda     #<(L19B2)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L19B0)
+	lda     #>(L19B2)
 	sta     (sp),y
 	lda     #$07
 	ldy     #$00
@@ -12403,17 +12408,17 @@ L198C:	sta     ptr1
 ;
 ; display_level();
 ;
-	.dbg	line, "main.c", 3896
+	.dbg	line, "main.c", 3897
 	jsr     _display_level
 ;
 ; oam_clear();
 ;
-	.dbg	line, "main.c", 3898
+	.dbg	line, "main.c", 3899
 	jsr     _oam_clear
 ;
 ; multi_vram_buffer_horz(empty_row, 4, get_ppu_addr(cur_nt, 120, 16));
 ;
-	.dbg	line, "main.c", 3901
+	.dbg	line, "main.c", 3902
 	jsr     decsp3
 	lda     #<(_empty_row)
 	ldy     #$01
@@ -12437,7 +12442,7 @@ L198C:	sta     ptr1
 ;
 ; multi_vram_buffer_horz(empty_row, 4, get_ppu_addr(cur_nt, 120, 24));
 ;
-	.dbg	line, "main.c", 3902
+	.dbg	line, "main.c", 3903
 	jsr     decsp3
 	lda     #<(_empty_row)
 	ldy     #$01
@@ -12461,7 +12466,7 @@ L198C:	sta     ptr1
 ;
 ; multi_vram_buffer_horz(empty_row_hold, 4, get_ppu_addr(cur_nt, 220, 32));
 ;
-	.dbg	line, "main.c", 3909
+	.dbg	line, "main.c", 3910
 	jsr     decsp3
 	lda     #<(_empty_row_hold)
 	ldy     #$01
@@ -12485,7 +12490,7 @@ L198C:	sta     ptr1
 ;
 ; multi_vram_buffer_horz(empty_row_hold, 4, get_ppu_addr(cur_nt, 220, 40));
 ;
-	.dbg	line, "main.c", 3910
+	.dbg	line, "main.c", 3911
 	jsr     decsp3
 	lda     #<(_empty_row_hold)
 	ldy     #$01
@@ -12509,18 +12514,18 @@ L198C:	sta     ptr1
 ;
 ; delay(1);
 ;
-	.dbg	line, "main.c", 3912
+	.dbg	line, "main.c", 3913
 	lda     #$01
 	jsr     _delay
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 3913
+	.dbg	line, "main.c", 3914
 	jsr     _clear_vram_buffer
 ;
 ; multi_vram_buffer_horz(empty_row_hold, 4, get_ppu_addr(cur_nt, 220, 48));
 ;
-	.dbg	line, "main.c", 3915
+	.dbg	line, "main.c", 3916
 	jsr     decsp3
 	lda     #<(_empty_row_hold)
 	ldy     #$01
@@ -12544,7 +12549,7 @@ L198C:	sta     ptr1
 ;
 ; multi_vram_buffer_horz(empty_row_hold_sky, 4, get_ppu_addr(cur_nt, 220, 56));
 ;
-	.dbg	line, "main.c", 3916
+	.dbg	line, "main.c", 3917
 	jsr     decsp3
 	lda     #<(_empty_row_hold_sky)
 	ldy     #$01
@@ -12568,7 +12573,7 @@ L198C:	sta     ptr1
 ;
 ; copy_board_to_nt();
 ;
-	.dbg	line, "main.c", 3919
+	.dbg	line, "main.c", 3920
 	jmp     _copy_board_to_nt
 	.dbg	line
 
@@ -12586,9 +12591,9 @@ L198C:	sta     ptr1
 
 .segment	"BSS"
 
-L19E8:
+L19EA:
 	.res	1,$00
-L19E9:
+L19EB:
 	.res	1,$00
 
 .segment	"CODE"
@@ -12596,33 +12601,33 @@ L19E9:
 ;
 ; temp = test_song;
 ;
-	.dbg	line, "main.c", 3928
+	.dbg	line, "main.c", 3929
 	lda     _test_song
-	sta     L19E8
+	sta     L19EA
 ;
 ; i = 0;
 ;
-	.dbg	line, "main.c", 3929
+	.dbg	line, "main.c", 3930
 	lda     #$00
-	sta     L19E9
+	sta     L19EB
 ;
 ; if (test_song < 100)
 ;
-	.dbg	line, "main.c", 3931
+	.dbg	line, "main.c", 3932
 	tax
 	lda     _test_song
 	cmp     #$64
-	bcs     L1CFF
+	bcs     L1D01
 ;
 ; multi_vram_buffer_horz("000", 3, get_ppu_addr(0, (4 << 3), (14 << 3)));
 ;
-	.dbg	line, "main.c", 3933
+	.dbg	line, "main.c", 3934
 	jsr     decsp3
-	lda     #<(L19F1)
+	lda     #<(L19F3)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L19F1)
+	lda     #>(L19F3)
 	sta     (sp),y
 	lda     #$03
 	ldy     #$00
@@ -12640,13 +12645,13 @@ L19E9:
 ;
 ; while (temp != 0)
 ;
-	.dbg	line, "main.c", 3936
-	jmp     L19FC
+	.dbg	line, "main.c", 3937
+	jmp     L19FE
 ;
 ; unsigned char digit = temp % 10;
 ;
-	.dbg	line, "main.c", 3938
-L1CFE:	lda     L19E8
+	.dbg	line, "main.c", 3939
+L1D00:	lda     L19EA
 	jsr     pushax
 	lda     #$0A
 	jsr     tosumodax
@@ -12654,7 +12659,7 @@ L1CFE:	lda     L19E8
 ;
 ; one_vram_buffer('0' + digit, get_ppu_addr(0, (6 << 3) - (i << 3), (14 << 3)));
 ;
-	.dbg	line, "main.c", 3939
+	.dbg	line, "main.c", 3940
 	ldy     #$00
 	lda     (sp),y
 	clc
@@ -12666,7 +12671,7 @@ L1CFE:	lda     L19E8
 	sta     (sp),y
 	lda     #$30
 	jsr     pusha0
-	lda     L19E9
+	lda     L19EB
 	jsr     aslax3
 	jsr     tossubax
 	ldy     #$00
@@ -12677,33 +12682,33 @@ L1CFE:	lda     L19E8
 ;
 ; temp = temp / 10;
 ;
-	.dbg	line, "main.c", 3941
-	lda     L19E8
+	.dbg	line, "main.c", 3942
+	lda     L19EA
 	jsr     pusha0
 	lda     #$0A
 	jsr     tosudiva0
-	sta     L19E8
+	sta     L19EA
 ;
 ; ++i;
 ;
-	.dbg	line, "main.c", 3942
-	inc     L19E9
-;
-; }
-;
 	.dbg	line, "main.c", 3943
-	jsr     incsp1
-;
-; while (temp != 0)
-;
-	.dbg	line, "main.c", 3936
-L19FC:	ldx     #$00
-L1CFF:	lda     L19E8
-	bne     L1CFE
+	inc     L19EB
 ;
 ; }
 ;
 	.dbg	line, "main.c", 3944
+	jsr     incsp1
+;
+; while (temp != 0)
+;
+	.dbg	line, "main.c", 3937
+L19FE:	ldx     #$00
+L1D01:	lda     L19EA
+	bne     L1D00
+;
+; }
+;
+	.dbg	line, "main.c", 3945
 	rts
 	.dbg	line
 
@@ -12721,9 +12726,9 @@ L1CFF:	lda     L19E8
 
 .segment	"BSS"
 
-L1A0D:
+L1A0F:
 	.res	1,$00
-L1A0E:
+L1A10:
 	.res	1,$00
 
 .segment	"CODE"
@@ -12731,33 +12736,33 @@ L1A0E:
 ;
 ; temp = test_sound;
 ;
-	.dbg	line, "main.c", 3952
+	.dbg	line, "main.c", 3953
 	lda     _test_sound
-	sta     L1A0D
+	sta     L1A0F
 ;
 ; i = 0;
 ;
-	.dbg	line, "main.c", 3953
+	.dbg	line, "main.c", 3954
 	lda     #$00
-	sta     L1A0E
+	sta     L1A10
 ;
 ; if (test_song < 100)
 ;
-	.dbg	line, "main.c", 3955
+	.dbg	line, "main.c", 3956
 	tax
 	lda     _test_song
 	cmp     #$64
-	bcs     L1D01
+	bcs     L1D03
 ;
 ; multi_vram_buffer_horz("000", 3, get_ppu_addr(0, (25 << 3), (14 << 3)));
 ;
-	.dbg	line, "main.c", 3957
+	.dbg	line, "main.c", 3958
 	jsr     decsp3
-	lda     #<(L1A16)
+	lda     #<(L1A18)
 	ldy     #$01
 	sta     (sp),y
 	iny
-	lda     #>(L1A16)
+	lda     #>(L1A18)
 	sta     (sp),y
 	lda     #$03
 	ldy     #$00
@@ -12775,13 +12780,13 @@ L1A0E:
 ;
 ; while (temp != 0)
 ;
-	.dbg	line, "main.c", 3960
-	jmp     L1A21
+	.dbg	line, "main.c", 3961
+	jmp     L1A23
 ;
 ; unsigned char digit = temp % 10;
 ;
-	.dbg	line, "main.c", 3962
-L1D00:	lda     L1A0D
+	.dbg	line, "main.c", 3963
+L1D02:	lda     L1A0F
 	jsr     pushax
 	lda     #$0A
 	jsr     tosumodax
@@ -12789,7 +12794,7 @@ L1D00:	lda     L1A0D
 ;
 ; one_vram_buffer('0' + digit, get_ppu_addr(0, (27 << 3) - (i << 3), (14 << 3)));
 ;
-	.dbg	line, "main.c", 3963
+	.dbg	line, "main.c", 3964
 	ldy     #$00
 	lda     (sp),y
 	clc
@@ -12801,7 +12806,7 @@ L1D00:	lda     L1A0D
 	sta     (sp),y
 	lda     #$D8
 	jsr     pusha0
-	lda     L1A0E
+	lda     L1A10
 	jsr     aslax3
 	jsr     tossubax
 	ldy     #$00
@@ -12812,33 +12817,33 @@ L1D00:	lda     L1A0D
 ;
 ; temp = temp / 10;
 ;
-	.dbg	line, "main.c", 3965
-	lda     L1A0D
+	.dbg	line, "main.c", 3966
+	lda     L1A0F
 	jsr     pusha0
 	lda     #$0A
 	jsr     tosudiva0
-	sta     L1A0D
+	sta     L1A0F
 ;
 ; ++i;
 ;
-	.dbg	line, "main.c", 3966
-	inc     L1A0E
-;
-; }
-;
 	.dbg	line, "main.c", 3967
-	jsr     incsp1
-;
-; while (temp != 0)
-;
-	.dbg	line, "main.c", 3960
-L1A21:	ldx     #$00
-L1D01:	lda     L1A0D
-	bne     L1D00
+	inc     L1A10
 ;
 ; }
 ;
 	.dbg	line, "main.c", 3968
+	jsr     incsp1
+;
+; while (temp != 0)
+;
+	.dbg	line, "main.c", 3961
+L1A23:	ldx     #$00
+L1D03:	lda     L1A0F
+	bne     L1D02
+;
+; }
+;
+	.dbg	line, "main.c", 3969
 	rts
 	.dbg	line
 
@@ -12856,7 +12861,7 @@ L1D01:	lda     L1A0D
 
 .segment	"DATA"
 
-L1A32:
+L1A34:
 	.byte	$10
 
 .segment	"CODE"
@@ -12864,26 +12869,26 @@ L1A32:
 ;
 ; delay(1);
 ;
-	.dbg	line, "main.c", 3977
+	.dbg	line, "main.c", 3978
 	lda     #$01
 	jsr     _delay
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 3978
+	.dbg	line, "main.c", 3979
 	jsr     _clear_vram_buffer
 ;
 ; multi_vram_buffer_horz(&starting_levels[cur_level], 1, get_ppu_addr(0, 17 << 3, start_y << 3));
 ;
-	.dbg	line, "main.c", 3980
+	.dbg	line, "main.c", 3981
 	jsr     decsp3
 	lda     #<(_starting_levels)
 	ldx     #>(_starting_levels)
 	clc
 	adc     _cur_level
-	bcc     L1A3A
+	bcc     L1A3C
 	inx
-L1A3A:	ldy     #$01
+L1A3C:	ldy     #$01
 	sta     (sp),y
 	iny
 	txa
@@ -12898,7 +12903,7 @@ L1A3A:	ldy     #$01
 	lda     #$88
 	dey
 	sta     (sp),y
-	lda     L1A32
+	lda     L1A34
 	asl     a
 	asl     a
 	asl     a
@@ -12907,7 +12912,7 @@ L1A3A:	ldy     #$01
 ;
 ; multi_vram_buffer_horz(attack_style_strings[attack_style], ATTACK_STRING_LEN, get_ppu_addr(0, 17 << 3, (start_y + 2) << 3));
 ;
-	.dbg	line, "main.c", 3981
+	.dbg	line, "main.c", 3982
 	jsr     decsp3
 	ldx     #$00
 	lda     _attack_style
@@ -12934,7 +12939,7 @@ L1A3A:	ldy     #$01
 	lda     #$88
 	dey
 	sta     (sp),y
-	lda     L1A32
+	lda     L1A34
 	clc
 	adc     #$02
 	asl     a
@@ -12945,7 +12950,7 @@ L1A3A:	ldy     #$01
 ;
 ; multi_vram_buffer_horz(off_on_string[music_on], OFF_ON_STRING_LEN, get_ppu_addr(0, 17 << 3, (start_y + 4) << 3));
 ;
-	.dbg	line, "main.c", 3982
+	.dbg	line, "main.c", 3983
 	jsr     decsp3
 	ldx     #$00
 	lda     _music_on
@@ -12972,7 +12977,7 @@ L1A3A:	ldy     #$01
 	lda     #$88
 	dey
 	sta     (sp),y
-	lda     L1A32
+	lda     L1A34
 	clc
 	adc     #$04
 	asl     a
@@ -12983,7 +12988,7 @@ L1A3A:	ldy     #$01
 ;
 ; multi_vram_buffer_horz(off_on_string[sfx_on], OFF_ON_STRING_LEN, get_ppu_addr(0, 17 << 3, (start_y + 6) << 3));
 ;
-	.dbg	line, "main.c", 3983
+	.dbg	line, "main.c", 3984
 	jsr     decsp3
 	ldx     #$00
 	lda     _sfx_on
@@ -13010,7 +13015,7 @@ L1A3A:	ldy     #$01
 	lda     #$88
 	dey
 	sta     (sp),y
-	lda     L1A32
+	lda     L1A34
 	clc
 	adc     #$06
 	asl     a
@@ -13021,7 +13026,7 @@ L1A3A:	ldy     #$01
 ;
 ; multi_vram_buffer_horz(hard_drop_types[hard_drops_on], HARD_DROP_STRING_LEN, get_ppu_addr(0, 17 << 3, (start_y + 8) << 3));
 ;
-	.dbg	line, "main.c", 3984
+	.dbg	line, "main.c", 3985
 	jsr     decsp3
 	ldx     #$00
 	lda     _hard_drops_on
@@ -13048,7 +13053,7 @@ L1A3A:	ldy     #$01
 	lda     #$88
 	dey
 	sta     (sp),y
-	lda     L1A32
+	lda     L1A34
 	clc
 	adc     #$08
 	asl     a
@@ -13058,33 +13063,6 @@ L1A3A:	ldy     #$01
 	jsr     _multi_vram_buffer_horz
 ;
 ; multi_vram_buffer_horz(option_empty, 2, get_ppu_addr(0, 7 << 3, (start_y) << 3));
-;
-	.dbg	line, "main.c", 3987
-	jsr     decsp3
-	lda     #<(_option_empty)
-	ldy     #$01
-	sta     (sp),y
-	iny
-	lda     #>(_option_empty)
-	sta     (sp),y
-	tya
-	ldy     #$00
-	sta     (sp),y
-	jsr     decsp2
-	tya
-	iny
-	sta     (sp),y
-	lda     #$38
-	dey
-	sta     (sp),y
-	lda     L1A32
-	asl     a
-	asl     a
-	asl     a
-	jsr     _get_ppu_addr
-	jsr     _multi_vram_buffer_horz
-;
-; multi_vram_buffer_horz(option_empty, 2, get_ppu_addr(0, 7 << 3, (start_y + 2) << 3));
 ;
 	.dbg	line, "main.c", 3988
 	jsr     decsp3
@@ -13104,16 +13082,14 @@ L1A3A:	ldy     #$01
 	lda     #$38
 	dey
 	sta     (sp),y
-	lda     L1A32
-	clc
-	adc     #$02
+	lda     L1A34
 	asl     a
 	asl     a
 	asl     a
 	jsr     _get_ppu_addr
 	jsr     _multi_vram_buffer_horz
 ;
-; multi_vram_buffer_horz(option_empty, 2, get_ppu_addr(0, 7 << 3, (start_y + 4) << 3));
+; multi_vram_buffer_horz(option_empty, 2, get_ppu_addr(0, 7 << 3, (start_y + 2) << 3));
 ;
 	.dbg	line, "main.c", 3989
 	jsr     decsp3
@@ -13133,16 +13109,16 @@ L1A3A:	ldy     #$01
 	lda     #$38
 	dey
 	sta     (sp),y
-	lda     L1A32
+	lda     L1A34
 	clc
-	adc     #$04
+	adc     #$02
 	asl     a
 	asl     a
 	asl     a
 	jsr     _get_ppu_addr
 	jsr     _multi_vram_buffer_horz
 ;
-; multi_vram_buffer_horz(option_empty, 2, get_ppu_addr(0, 7 << 3, (start_y + 6) << 3));
+; multi_vram_buffer_horz(option_empty, 2, get_ppu_addr(0, 7 << 3, (start_y + 4) << 3));
 ;
 	.dbg	line, "main.c", 3990
 	jsr     decsp3
@@ -13162,16 +13138,16 @@ L1A3A:	ldy     #$01
 	lda     #$38
 	dey
 	sta     (sp),y
-	lda     L1A32
+	lda     L1A34
 	clc
-	adc     #$06
+	adc     #$04
 	asl     a
 	asl     a
 	asl     a
 	jsr     _get_ppu_addr
 	jsr     _multi_vram_buffer_horz
 ;
-; multi_vram_buffer_horz(option_empty, 2, get_ppu_addr(0, 7 << 3, (start_y + 8) << 3));
+; multi_vram_buffer_horz(option_empty, 2, get_ppu_addr(0, 7 << 3, (start_y + 6) << 3));
 ;
 	.dbg	line, "main.c", 3991
 	jsr     decsp3
@@ -13191,7 +13167,36 @@ L1A3A:	ldy     #$01
 	lda     #$38
 	dey
 	sta     (sp),y
-	lda     L1A32
+	lda     L1A34
+	clc
+	adc     #$06
+	asl     a
+	asl     a
+	asl     a
+	jsr     _get_ppu_addr
+	jsr     _multi_vram_buffer_horz
+;
+; multi_vram_buffer_horz(option_empty, 2, get_ppu_addr(0, 7 << 3, (start_y + 8) << 3));
+;
+	.dbg	line, "main.c", 3992
+	jsr     decsp3
+	lda     #<(_option_empty)
+	ldy     #$01
+	sta     (sp),y
+	iny
+	lda     #>(_option_empty)
+	sta     (sp),y
+	tya
+	ldy     #$00
+	sta     (sp),y
+	jsr     decsp2
+	tya
+	iny
+	sta     (sp),y
+	lda     #$38
+	dey
+	sta     (sp),y
+	lda     L1A34
 	clc
 	adc     #$08
 	asl     a
@@ -13202,7 +13207,7 @@ L1A3A:	ldy     #$01
 ;
 ; multi_vram_buffer_horz(option_icon, 2, get_ppu_addr(0, 7 << 3, (start_y + (cur_option << 1) << 3)));
 ;
-	.dbg	line, "main.c", 3993
+	.dbg	line, "main.c", 3994
 	jsr     decsp3
 	lda     #<(_option_icon)
 	ldy     #$01
@@ -13222,9 +13227,9 @@ L1A3A:	ldy     #$01
 	sta     (sp),y
 	lda     _cur_option
 	asl     a
-	bcc     L1D04
+	bcc     L1D06
 	clc
-L1D04:	adc     L1A32
+L1D06:	adc     L1A34
 	asl     a
 	asl     a
 	asl     a
@@ -13233,13 +13238,13 @@ L1D04:	adc     L1A32
 ;
 ; delay(1);
 ;
-	.dbg	line, "main.c", 3996
+	.dbg	line, "main.c", 3997
 	lda     #$01
 	jsr     _delay
 ;
 ; clear_vram_buffer();
 ;
-	.dbg	line, "main.c", 3997
+	.dbg	line, "main.c", 3998
 	jmp     _clear_vram_buffer
 	.dbg	line
 
@@ -13260,49 +13265,49 @@ L1D04:	adc     L1A32
 ;
 ; pal_bright(3);
 ;
-	.dbg	line, "main.c", 4003
+	.dbg	line, "main.c", 4004
 	lda     #$03
 	jsr     _pal_bright
 ;
 ; delay(2);
 ;
-	.dbg	line, "main.c", 4004
+	.dbg	line, "main.c", 4005
 	lda     #$02
 	jsr     _delay
 ;
 ; pal_bright(2);
 ;
-	.dbg	line, "main.c", 4005
+	.dbg	line, "main.c", 4006
 	lda     #$02
 	jsr     _pal_bright
 ;
 ; delay(2);
 ;
-	.dbg	line, "main.c", 4006
+	.dbg	line, "main.c", 4007
 	lda     #$02
 	jsr     _delay
 ;
 ; pal_bright(1);
 ;
-	.dbg	line, "main.c", 4007
+	.dbg	line, "main.c", 4008
 	lda     #$01
 	jsr     _pal_bright
 ;
 ; delay(2);
 ;
-	.dbg	line, "main.c", 4008
+	.dbg	line, "main.c", 4009
 	lda     #$02
 	jsr     _delay
 ;
 ; pal_bright(0);
 ;
-	.dbg	line, "main.c", 4009
+	.dbg	line, "main.c", 4010
 	lda     #$00
 	jsr     _pal_bright
 ;
 ; delay(2);
 ;
-	.dbg	line, "main.c", 4010
+	.dbg	line, "main.c", 4011
 	lda     #$02
 	jmp     _delay
 	.dbg	line
@@ -13324,49 +13329,49 @@ L1D04:	adc     L1A32
 ;
 ; pal_bright(1);
 ;
-	.dbg	line, "main.c", 4015
+	.dbg	line, "main.c", 4016
 	lda     #$01
 	jsr     _pal_bright
 ;
 ; delay(2);
 ;
-	.dbg	line, "main.c", 4016
+	.dbg	line, "main.c", 4017
 	lda     #$02
 	jsr     _delay
 ;
 ; pal_bright(2);
 ;
-	.dbg	line, "main.c", 4017
+	.dbg	line, "main.c", 4018
 	lda     #$02
 	jsr     _pal_bright
 ;
 ; delay(2);
 ;
-	.dbg	line, "main.c", 4018
+	.dbg	line, "main.c", 4019
 	lda     #$02
 	jsr     _delay
 ;
 ; pal_bright(3);
 ;
-	.dbg	line, "main.c", 4019
+	.dbg	line, "main.c", 4020
 	lda     #$03
 	jsr     _pal_bright
 ;
 ; delay(2);
 ;
-	.dbg	line, "main.c", 4020
+	.dbg	line, "main.c", 4021
 	lda     #$02
 	jsr     _delay
 ;
 ; pal_bright(4);
 ;
-	.dbg	line, "main.c", 4021
+	.dbg	line, "main.c", 4022
 	lda     #$04
 	jsr     _pal_bright
 ;
 ; delay(2);
 ;
-	.dbg	line, "main.c", 4022
+	.dbg	line, "main.c", 4023
 	lda     #$02
 	jmp     _delay
 	.dbg	line
@@ -13389,84 +13394,84 @@ L1D04:	adc     L1A32
 ;
 ; {
 ;
-	.dbg	line, "main.c", 4026
+	.dbg	line, "main.c", 4027
 	jsr     pusha
 ;
 ; switch (dif)
 ;
-	.dbg	line, "main.c", 4027
+	.dbg	line, "main.c", 4028
 	ldy     #$00
 	lda     (sp),y
 ;
 ; }
 ;
-	.dbg	line, "main.c", 4045
-	beq     L1D06
-	cmp     #$01
-	beq     L1D07
-	cmp     #$02
+	.dbg	line, "main.c", 4046
 	beq     L1D08
-	cmp     #$03
+	cmp     #$01
 	beq     L1D09
+	cmp     #$02
+	beq     L1D0A
+	cmp     #$03
+	beq     L1D0B
 	jmp     incsp1
 ;
 ; in_x = 4;
 ;
-	.dbg	line, "main.c", 4030
-L1D06:	lda     #$04
+	.dbg	line, "main.c", 4031
+L1D08:	lda     #$04
 	sta     _in_x
 ;
 ; in_y = 12;
 ;
-	.dbg	line, "main.c", 4031
+	.dbg	line, "main.c", 4032
 	lda     #$0C
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 4032
-	jmp     L1D05
+	.dbg	line, "main.c", 4033
+	jmp     L1D07
 ;
 ; in_x = 18;
 ;
-	.dbg	line, "main.c", 4034
-L1D07:	lda     #$12
+	.dbg	line, "main.c", 4035
+L1D09:	lda     #$12
 	sta     _in_x
 ;
 ; in_y = 12;
 ;
-	.dbg	line, "main.c", 4035
+	.dbg	line, "main.c", 4036
 	lda     #$0C
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 4036
-	jmp     L1D05
+	.dbg	line, "main.c", 4037
+	jmp     L1D07
 ;
 ; in_x = 4;
 ;
-	.dbg	line, "main.c", 4038
-L1D08:	lda     #$04
+	.dbg	line, "main.c", 4039
+L1D0A:	lda     #$04
 ;
 ; break;
 ;
-	.dbg	line, "main.c", 4040
-	jmp     L1D0B
+	.dbg	line, "main.c", 4041
+	jmp     L1D0D
 ;
 ; in_x = 18;
 ;
-	.dbg	line, "main.c", 4042
-L1D09:	lda     #$12
-L1D0B:	sta     _in_x
+	.dbg	line, "main.c", 4043
+L1D0B:	lda     #$12
+L1D0D:	sta     _in_x
 ;
 ; in_y = 22;
 ;
-	.dbg	line, "main.c", 4043
+	.dbg	line, "main.c", 4044
 	lda     #$16
-L1D05:	sta     _in_y
+L1D07:	sta     _in_y
 ;
 ; }
 ;
-	.dbg	line, "main.c", 4046
+	.dbg	line, "main.c", 4047
 	jmp     incsp1
 	.dbg	line
 
@@ -13697,23 +13702,23 @@ L0D0C:	lda     #$00
 	.dbg	line, "main.c", 578
 	lda     _state
 	cmp     #$02
-	beq     L1D18
+	beq     L1D1A
 ;
 ; if (pad_all & PAD_A && pad_all & PAD_B && pad_all & PAD_SELECT && pad_all & PAD_START)
 ;
 	.dbg	line, "main.c", 580
 	lda     _pad_all
 	and     #$80
-	beq     L1D18
+	beq     L1D1A
 	lda     _pad_all
 	and     #$40
-	beq     L1D18
+	beq     L1D1A
 	lda     _pad_all
 	and     #$20
-	beq     L1D18
+	beq     L1D1A
 	lda     _pad_all
 	and     #$10
-	beq     L1D18
+	beq     L1D1A
 ;
 ; go_to_state(STATE_MENU);
 ;
@@ -13724,42 +13729,42 @@ L0D0C:	lda     #$00
 ; switch (state)
 ;
 	.dbg	line, "main.c", 587
-L1D18:	lda     _state
+L1D1A:	lda     _state
 ;
 ; }
 ;
 	.dbg	line, "main.c", 1530
-	beq     L1D19
-	cmp     #$01
 	beq     L1D1B
+	cmp     #$01
+	beq     L1D1D
 	cmp     #$02
 	beq     L0D3E
 	cmp     #$03
-	jeq     L1D22
+	jeq     L1D24
 	cmp     #$04
-	jeq     L1D3C
+	jeq     L1D3E
 	cmp     #$05
 	jeq     L0EB7
 	cmp     #$06
-	jeq     L1D54
-	cmp     #$07
 	jeq     L1D56
-	jmp     L1D6B
+	cmp     #$07
+	jeq     L1D58
+	jmp     L1D6D
 ;
 ; if (tick_count == 120 || pad_all_new & PAD_ALL_BUTTONS)
 ;
 	.dbg	line, "main.c", 591
-L1D19:	lda     _tick_count
+L1D1B:	lda     _tick_count
 	cmp     #$78
-	beq     L1D1A
+	beq     L1D1C
 	lda     _pad_all_new
 	and     #$F0
-	jeq     L1D6B
+	jeq     L1D6D
 ;
 ; fade_to_black();
 ;
 	.dbg	line, "main.c", 593
-L1D1A:	jsr     _fade_to_black
+L1D1C:	jsr     _fade_to_black
 ;
 ; go_to_state(STATE_TY);
 ;
@@ -13775,22 +13780,22 @@ L1D1A:	jsr     _fade_to_black
 ; break;
 ;
 	.dbg	line, "main.c", 597
-	jmp     L1D6B
+	jmp     L1D6D
 ;
 ; if (tick_count == 104 || pad_all_new & PAD_ALL_BUTTONS)
 ;
 	.dbg	line, "main.c", 602
-L1D1B:	lda     _tick_count
+L1D1D:	lda     _tick_count
 	cmp     #$68
-	beq     L1D1C
+	beq     L1D1E
 	lda     _pad_all_new
 	and     #$F0
-	jeq     L1D6B
+	jeq     L1D6D
 ;
 ; fade_to_black();
 ;
 	.dbg	line, "main.c", 604
-L1D1C:	jsr     _fade_to_black
+L1D1E:	jsr     _fade_to_black
 ;
 ; go_to_state(STATE_MENU);
 ;
@@ -13806,7 +13811,7 @@ L1D1C:	jsr     _fade_to_black
 ; break;
 ;
 	.dbg	line, "main.c", 608
-	jmp     L1D6B
+	jmp     L1D6D
 ;
 ; draw_menu_sprites();
 ;
@@ -13818,7 +13823,7 @@ L0D3E:	jsr     _draw_menu_sprites
 	.dbg	line, "main.c", 614
 	lda     _tick_count
 	and     #$7F
-	bne     L1D1D
+	bne     L1D1F
 ;
 ; multi_vram_buffer_horz(text_push_start, sizeof(text_push_start) - 1, get_ppu_addr(0, 12 << 3, 12 << 3));
 ;
@@ -13833,11 +13838,11 @@ L0D3E:	jsr     _draw_menu_sprites
 ; else if (tick_count % 128 == 96)
 ;
 	.dbg	line, "main.c", 640
-	jmp     L1D85
-L1D1D:	lda     _tick_count
+	jmp     L1D87
+L1D1F:	lda     _tick_count
 	and     #$7F
 	cmp     #$60
-	bne     L1D1E
+	bne     L1D20
 ;
 ; multi_vram_buffer_horz(clear_push_start, sizeof(clear_push_start) - 1, get_ppu_addr(0, 12 << 3, 12 << 3));
 ;
@@ -13848,7 +13853,7 @@ L1D1D:	lda     _tick_count
 	sta     (sp),y
 	iny
 	lda     #>(_clear_push_start)
-L1D85:	sta     (sp),y
+L1D87:	sta     (sp),y
 	lda     #$0A
 	ldy     #$00
 	sta     (sp),y
@@ -13865,8 +13870,8 @@ L1D85:	sta     (sp),y
 ; if (pad_all_new != 0)
 ;
 	.dbg	line, "main.c", 650
-L1D1E:	lda     _pad_all_new
-	beq     L1D21
+L1D20:	lda     _pad_all_new
+	beq     L1D23
 ;
 ; if (pad_all_new & konami_code[cur_konami_index])
 ;
@@ -13876,7 +13881,7 @@ L1D1E:	lda     _pad_all_new
 	and     _pad_all_new
 	pha
 	pla
-	beq     L1D20
+	beq     L1D22
 ;
 ; ++cur_konami_index;
 ;
@@ -13886,19 +13891,19 @@ L1D1E:	lda     _pad_all_new
 ; else
 ;
 	.dbg	line, "main.c", 656
-	jmp     L1D21
+	jmp     L1D23
 ;
 ; cur_konami_index = 0;
 ;
 	.dbg	line, "main.c", 658
-L1D20:	sta     _cur_konami_index
+L1D22:	sta     _cur_konami_index
 ;
 ; if (pad_all_new & PAD_START)
 ;
 	.dbg	line, "main.c", 674
-L1D21:	lda     _pad_all_new
+L1D23:	lda     _pad_all_new
 	and     #$10
-	jeq     L1D6B
+	jeq     L1D6D
 ;
 ; srand(tick_count_large);
 ;
@@ -13937,7 +13942,7 @@ L0D67:	jsr     _music_stop
 ; else
 ;
 	.dbg	line, "main.c", 686
-	jmp     L1D0F
+	jmp     L1D11
 ;
 ; fade_to_black();
 ;
@@ -13958,14 +13963,14 @@ L0D65:	jsr     _fade_to_black
 ; break;
 ;
 	.dbg	line, "main.c", 706
-	jmp     L1D6B
+	jmp     L1D6D
 ;
 ; if (tick_count % 128 == 0)
 ;
 	.dbg	line, "main.c", 899
-L1D22:	lda     _tick_count
+L1D24:	lda     _tick_count
 	and     #$7F
-	bne     L1D23
+	bne     L1D25
 ;
 ; multi_vram_buffer_horz(text_push_start, sizeof(text_push_start) - 1, get_ppu_addr(0, 12 << 3, 12 << 3));
 ;
@@ -13980,11 +13985,11 @@ L1D22:	lda     _tick_count
 ; else if (tick_count % 128 == 96)
 ;
 	.dbg	line, "main.c", 903
-	jmp     L1D86
-L1D23:	lda     _tick_count
+	jmp     L1D88
+L1D25:	lda     _tick_count
 	and     #$7F
 	cmp     #$60
-	bne     L1D24
+	bne     L1D26
 ;
 ; multi_vram_buffer_horz(clear_push_start, sizeof(clear_push_start) - 1, get_ppu_addr(0, 12 << 3, 12 << 3));
 ;
@@ -13995,7 +14000,7 @@ L1D23:	lda     _tick_count
 	sta     (sp),y
 	iny
 	lda     #>(_clear_push_start)
-L1D86:	sta     (sp),y
+L1D88:	sta     (sp),y
 	lda     #$0A
 	ldy     #$00
 	sta     (sp),y
@@ -14012,9 +14017,9 @@ L1D86:	sta     (sp),y
 ; if (pad_all_new & PAD_START)
 ;
 	.dbg	line, "main.c", 908
-L1D24:	lda     _pad_all_new
+L1D26:	lda     _pad_all_new
 	and     #$10
-	beq     L1D29
+	beq     L1D2B
 ;
 ; music_stop();
 ;
@@ -14070,7 +14075,7 @@ L0D91:	jsr     _fade_to_black
 	.dbg	line, "main.c", 919
 	lda     _pad_all
 	and     #$20
-	beq     L1D25
+	beq     L1D27
 ;
 ; select_gameplay_music = MUSIC_MUSICA;
 ;
@@ -14080,23 +14085,23 @@ L0D91:	jsr     _fade_to_black
 ; else
 ;
 	.dbg	line, "main.c", 923
-	jmp     L1D11
+	jmp     L1D13
 ;
 ; select_gameplay_music = MUSIC_GAMEPLAY;
 ;
 	.dbg	line, "main.c", 925
-L1D25:	lda     #$01
-L1D11:	sta     _select_gameplay_music
+L1D27:	lda     #$01
+L1D13:	sta     _select_gameplay_music
 ;
 ; if (cur_level == 9 && pad_all & PAD_SELECT)
 ;
 	.dbg	line, "main.c", 928
 	lda     _cur_level
 	cmp     #$09
-	bne     L1D28
+	bne     L1D2A
 	lda     _pad_all
 	and     #$20
-	beq     L1D28
+	beq     L1D2A
 ;
 ; cur_level = 29;
 ;
@@ -14106,8 +14111,8 @@ L1D11:	sta     _select_gameplay_music
 ; else if (pad_all & PAD_A)
 ;
 	.dbg	line, "main.c", 932
-	jmp     L1D12
-L1D28:	lda     _pad_all
+	jmp     L1D14
+L1D2A:	lda     _pad_all
 	and     #$80
 	beq     L0DB2
 ;
@@ -14117,7 +14122,7 @@ L1D28:	lda     _pad_all
 	lda     #$0A
 	clc
 	adc     _cur_level
-L1D12:	sta     _cur_level
+L1D14:	sta     _cur_level
 ;
 ; go_to_state(STATE_GAME);
 ;
@@ -14128,9 +14133,9 @@ L0DB2:	lda     #$04
 ; if (pad_all_new & PAD_B)
 ;
 	.dbg	line, "main.c", 939
-L1D29:	lda     _pad_all_new
+L1D2B:	lda     _pad_all_new
 	and     #$40
-	beq     L1D2A
+	beq     L1D2C
 ;
 ; fade_to_black();
 ;
@@ -14151,10 +14156,10 @@ L1D29:	lda     _pad_all_new
 ; else if (pad_all_new & PAD_RIGHT)
 ;
 	.dbg	line, "main.c", 945
-	jmp     L1D6B
-L1D2A:	lda     _pad_all_new
+	jmp     L1D6D
+L1D2C:	lda     _pad_all_new
 	and     #$01
-	jeq     L1D32
+	jeq     L1D34
 ;
 ; switch (cur_option)
 ;
@@ -14164,23 +14169,23 @@ L1D2A:	lda     _pad_all_new
 ; }
 ;
 	.dbg	line, "main.c", 1013
-	beq     L1D2B
-	cmp     #$01
 	beq     L1D2D
+	cmp     #$01
+	beq     L1D2F
 	cmp     #$02
-	beq     L1D2E
-	cmp     #$03
 	beq     L1D30
+	cmp     #$03
+	beq     L1D32
 	cmp     #$04
-	beq     L1D31
+	beq     L1D33
 	jmp     L0DC3
 ;
 ; if (cur_level < 9)
 ;
 	.dbg	line, "main.c", 952
-L1D2B:	lda     _cur_level
+L1D2D:	lda     _cur_level
 	cmp     #$09
-	bcs     L1D2C
+	bcs     L1D2E
 ;
 ; ++cur_level;
 ;
@@ -14195,7 +14200,7 @@ L1D2B:	lda     _cur_level
 ; cur_level = 0;
 ;
 	.dbg	line, "main.c", 958
-L1D2C:	lda     #$00
+L1D2E:	lda     #$00
 	sta     _cur_level
 ;
 ; break;
@@ -14206,7 +14211,7 @@ L1D2C:	lda     #$00
 ; if (attack_style < ATTACK_NUM - 1)
 ;
 	.dbg	line, "main.c", 966
-L1D2D:	lda     _attack_style
+L1D2F:	lda     _attack_style
 	cmp     #$02
 	bcs     L0DC3
 ;
@@ -14228,7 +14233,7 @@ L1D2D:	lda     _attack_style
 ; if (music_on == 0)
 ;
 	.dbg	line, "main.c", 977
-L1D2E:	lda     _music_on
+L1D30:	lda     _music_on
 	bne     L0DC3
 ;
 ; music_on = 1;
@@ -14241,7 +14246,7 @@ L1D2E:	lda     _music_on
 ;
 	.dbg	line, "main.c", 980
 	lda     _music_on
-	beq     L1D2F
+	beq     L1D31
 	lda     #$00
 	jsr     _music_play
 ;
@@ -14249,7 +14254,7 @@ L1D2E:	lda     _music_on
 ;
 	.dbg	line, "main.c", 981
 	lda     #$00
-L1D2F:	jsr     _music_pause
+L1D31:	jsr     _music_pause
 ;
 ; break;
 ;
@@ -14259,7 +14264,7 @@ L1D2F:	jsr     _music_pause
 ; if (sfx_on == 0)
 ;
 	.dbg	line, "main.c", 996
-L1D30:	lda     _sfx_on
+L1D32:	lda     _sfx_on
 	bne     L0DC3
 ;
 ; sfx_on = 1;
@@ -14276,7 +14281,7 @@ L1D30:	lda     _sfx_on
 ; if (hard_drops_on < NUM_HARD_DROP_SETTINGS - 1)
 ;
 	.dbg	line, "main.c", 1005
-L1D31:	lda     _hard_drops_on
+L1D33:	lda     _hard_drops_on
 	cmp     #$02
 	bcs     L0DC3
 ;
@@ -14303,10 +14308,10 @@ L0DEB:	jsr     _display_options
 ; else if (pad_all_new & PAD_LEFT)
 ;
 	.dbg	line, "main.c", 1018
-	jmp     L1D6B
-L1D32:	lda     _pad_all_new
+	jmp     L1D6D
+L1D34:	lda     _pad_all_new
 	and     #$02
-	beq     L1D39
+	beq     L1D3B
 ;
 ; switch (cur_option)
 ;
@@ -14316,22 +14321,22 @@ L1D32:	lda     _pad_all_new
 ; }
 ;
 	.dbg	line, "main.c", 1094
-	beq     L1D33
-	cmp     #$01
 	beq     L1D35
-	cmp     #$02
-	beq     L1D36
-	cmp     #$03
+	cmp     #$01
 	beq     L1D37
-	cmp     #$04
+	cmp     #$02
 	beq     L1D38
+	cmp     #$03
+	beq     L1D39
+	cmp     #$04
+	beq     L1D3A
 	jmp     L0DF7
 ;
 ; if (cur_level != 0)
 ;
 	.dbg	line, "main.c", 1025
-L1D33:	lda     _cur_level
-	beq     L1D34
+L1D35:	lda     _cur_level
+	beq     L1D36
 ;
 ; --cur_level;
 ;
@@ -14346,7 +14351,7 @@ L1D33:	lda     _cur_level
 ; cur_level = 9;
 ;
 	.dbg	line, "main.c", 1031
-L1D34:	lda     #$09
+L1D36:	lda     #$09
 	sta     _cur_level
 ;
 ; break;
@@ -14357,7 +14362,7 @@ L1D34:	lda     #$09
 ; if (attack_style != 0)
 ;
 	.dbg	line, "main.c", 1042
-L1D35:	lda     _attack_style
+L1D37:	lda     _attack_style
 	beq     L0DF7
 ;
 ; --attack_style;
@@ -14378,7 +14383,7 @@ L1D35:	lda     _attack_style
 ; if (music_on != 0)
 ;
 	.dbg	line, "main.c", 1057
-L1D36:	lda     _music_on
+L1D38:	lda     _music_on
 	beq     L0DF7
 ;
 ; music_on = 0;
@@ -14406,7 +14411,7 @@ L1D36:	lda     _music_on
 ; if (sfx_on != 0)
 ;
 	.dbg	line, "main.c", 1077
-L1D37:	lda     _sfx_on
+L1D39:	lda     _sfx_on
 	beq     L0DF7
 ;
 ; sfx_on = 0;
@@ -14423,7 +14428,7 @@ L1D37:	lda     _sfx_on
 ; if (hard_drops_on != 0)
 ;
 	.dbg	line, "main.c", 1085
-L1D38:	lda     _hard_drops_on
+L1D3A:	lda     _hard_drops_on
 	beq     L0DF7
 ;
 ; --hard_drops_on;
@@ -14449,10 +14454,10 @@ L0E1B:	jsr     _display_options
 ; else if (pad_all_new & PAD_DOWN)
 ;
 	.dbg	line, "main.c", 1099
-	jmp     L1D6B
-L1D39:	lda     _pad_all_new
+	jmp     L1D6D
+L1D3B:	lda     _pad_all_new
 	and     #$04
-	beq     L1D3A
+	beq     L1D3C
 ;
 ; cur_option = (cur_option + 1) % NUM_OPTIONS;
 ;
@@ -14486,17 +14491,17 @@ L0E29:	jsr     _display_options
 ; else if (pad_all_new & PAD_UP)
 ;
 	.dbg	line, "main.c", 1105
-	jmp     L1D6B
-L1D3A:	lda     _pad_all_new
+	jmp     L1D6D
+L1D3C:	lda     _pad_all_new
 	ldx     #$00
 	and     #$08
-	jeq     L1D6B
+	jeq     L1D6D
 ;
 ; if (cur_option == 0)
 ;
 	.dbg	line, "main.c", 1107
 	lda     _cur_option
-	bne     L1D3B
+	bne     L1D3D
 ;
 ; cur_option = NUM_OPTIONS;
 ;
@@ -14507,7 +14512,7 @@ L1D3A:	lda     _pad_all_new
 ; cur_option = (cur_option - 1) % NUM_OPTIONS;
 ;
 	.dbg	line, "main.c", 1111
-L1D3B:	lda     _cur_option
+L1D3D:	lda     _cur_option
 	sec
 	sbc     #$01
 	bcs     L0E3A
@@ -14535,13 +14540,13 @@ L0E3B:	jsr     _display_options
 ; break;
 ;
 	.dbg	line, "main.c", 1116
-	jmp     L1D6B
+	jmp     L1D6D
 ;
 ; if (hit_reaction_remaining > 0)
 ;
 	.dbg	line, "main.c", 1121
-L1D3C:	lda     _hit_reaction_remaining
-	beq     L1D3D
+L1D3E:	lda     _hit_reaction_remaining
+	beq     L1D3F
 ;
 ; --hit_reaction_remaining;
 ;
@@ -14551,8 +14556,8 @@ L1D3C:	lda     _hit_reaction_remaining
 ; if (row_to_clear >= 0)
 ;
 	.dbg	line, "main.c", 1126
-L1D3D:	ldx     _row_to_clear
-	bmi     L1D3E
+L1D3F:	ldx     _row_to_clear
+	bmi     L1D40
 ;
 ; --attack_row_status[row_to_clear];
 ;
@@ -14576,7 +14581,7 @@ L0E4D:	sta     ptr1
 	.dbg	line, "main.c", 1130
 	ldy     _row_to_clear
 	lda     _attack_row_status,y
-	bne     L1D3E
+	bne     L1D40
 ;
 ; row_to_clear = -1;
 ;
@@ -14587,7 +14592,7 @@ L0E4D:	sta     ptr1
 ; if (attack_style != ATTACK_NEVER && attack_queued)
 ;
 	.dbg	line, "main.c", 1137
-L1D3E:	lda     _attack_style
+L1D40:	lda     _attack_style
 	cmp     #$02
 	beq     L0E55
 	lda     _attack_queued
@@ -14624,7 +14629,7 @@ L1D3E:	lda     _attack_style
 ;
 	.dbg	line, "main.c", 1148
 L0E55:	lda     _kill_row_queued
-	beq     L1D41
+	beq     L1D43
 ;
 ; add_row_at_bottom();
 ;
@@ -14640,7 +14645,7 @@ L0E55:	lda     _kill_row_queued
 ; if (delay_spawn_remaining != -1)
 ;
 	.dbg	line, "main.c", 1156
-L1D41:	lda     _delay_spawn_remaining
+L1D43:	lda     _delay_spawn_remaining
 	cmp     #$FF
 	beq     L0E66
 ;
@@ -14648,7 +14653,7 @@ L1D41:	lda     _delay_spawn_remaining
 ;
 	.dbg	line, "main.c", 1160
 	lda     _horz_button_delay
-	beq     L1D42
+	beq     L1D44
 ;
 ; --horz_button_delay;
 ;
@@ -14658,7 +14663,7 @@ L1D41:	lda     _delay_spawn_remaining
 ; --delay_spawn_remaining;
 ;
 	.dbg	line, "main.c", 1164
-L1D42:	dec     _delay_spawn_remaining
+L1D44:	dec     _delay_spawn_remaining
 ;
 ; if (delay_spawn_remaining == 0)
 ;
@@ -14696,7 +14701,7 @@ L0E74:	lda     #$01
 ;
 	.dbg	line, "main.c", 1182
 	lda     _lock_delay_remaining
-	beq     L1D44
+	beq     L1D46
 ;
 ; --lock_delay_remaining;
 ;
@@ -14706,12 +14711,12 @@ L0E74:	lda     #$01
 ; if (attack_style == ATTACK_ON_TIME && attack_queue_ticks_remaining != 0)
 ;
 	.dbg	line, "main.c", 1186
-L1D44:	lda     _attack_style
+L1D46:	lda     _attack_style
 	cmp     #$01
 	bne     L0E82
 	lda     _attack_queue_ticks_remaining
 	ora     _attack_queue_ticks_remaining+1
-	beq     L1D70
+	beq     L1D72
 ;
 ; --attack_queue_ticks_remaining;
 ;
@@ -14748,14 +14753,14 @@ L0E81:	lda     _attack_queue_ticks_remaining
 ;
 	.dbg	line, "main.c", 1203
 L0E82:	lda     #$00
-L1D70:	sta     _local_t
+L1D72:	sta     _local_t
 	sta     _local_t+1
 ;
 ; for (local_iy = 0; local_iy < STRESS_MUSIC_LEVEL * 10; ++local_iy)
 ;
 	.dbg	line, "main.c", 1204
 	sta     _local_iy
-L1D49:	lda     _local_iy
+L1D4B:	lda     _local_iy
 	cmp     #$46
 	bcs     L0E8C
 ;
@@ -14775,7 +14780,7 @@ L0E98:	sta     ptr1
 	sta     ptr1+1
 	ldy     #<(_game_board)
 	lda     (ptr1),y
-	beq     L1D4E
+	beq     L1D50
 ;
 ; local_t = 1;
 ;
@@ -14790,9 +14795,9 @@ L0E98:	sta     ptr1
 	.dbg	line, "main.c", 1211
 	lda     _select_gameplay_music
 	cmp     _cur_gameplay_music
-	bne     L1D4E
+	bne     L1D50
 	cmp     #$01
-	bne     L1D4E
+	bne     L1D50
 ;
 ; cur_gameplay_music = MUSIC_STRESS;
 ;
@@ -14816,21 +14821,21 @@ L0E98:	sta     ptr1
 ; for (local_iy = 0; local_iy < STRESS_MUSIC_LEVEL * 10; ++local_iy)
 ;
 	.dbg	line, "main.c", 1204
-L1D4E:	inc     _local_iy
-	jmp     L1D49
+L1D50:	inc     _local_iy
+	jmp     L1D4B
 ;
 ; if (local_t == 0 && cur_gameplay_music == MUSIC_STRESS && select_gameplay_music == MUSIC_GAMEPLAY)
 ;
 	.dbg	line, "main.c", 1220
 L0E8C:	lda     _local_t
 	ora     _local_t+1
-	bne     L1D53
+	bne     L1D55
 	lda     _cur_gameplay_music
 	cmp     #$02
-	bne     L1D53
+	bne     L1D55
 	lda     _select_gameplay_music
 	cmp     #$01
-	bne     L1D53
+	bne     L1D55
 ;
 ; cur_gameplay_music = select_gameplay_music;
 ;
@@ -14841,16 +14846,16 @@ L0E8C:	lda     _local_t
 ;
 	.dbg	line, "main.c", 1223
 	lda     _music_on
-	beq     L1D53
+	beq     L1D55
 	lda     _select_gameplay_music
 	jsr     _music_play
 ;
 ; if (pad_all_new & PAD_START)
 ;
 	.dbg	line, "main.c", 1229
-L1D53:	lda     _pad_all_new
+L1D55:	lda     _pad_all_new
 	and     #$10
-	jeq     L1D6B
+	jeq     L1D6D
 ;
 ; go_to_state(STATE_PAUSE);
 ;
@@ -14860,7 +14865,7 @@ L1D53:	lda     _pad_all_new
 ; break;
 ;
 	.dbg	line, "main.c", 1236
-	jmp     L1D0F
+	jmp     L1D11
 ;
 ; oam_clear();
 ;
@@ -14872,7 +14877,7 @@ L0EB7:	jsr     _oam_clear
 	.dbg	line, "main.c", 1253
 	lda     _pad_all_new
 	and     #$10
-	jeq     L1D6B
+	jeq     L1D6D
 ;
 ; go_to_state(STATE_GAME);
 ;
@@ -14882,14 +14887,14 @@ L0EB7:	jsr     _oam_clear
 ; break;
 ;
 	.dbg	line, "main.c", 1257
-	jmp     L1D0F
+	jmp     L1D11
 ;
 ; if (pad_all_new & PAD_B)
 ;
 	.dbg	line, "main.c", 1272
-L1D54:	lda     _pad_all_new
+L1D56:	lda     _pad_all_new
 	and     #$40
-	beq     L1D55
+	beq     L1D57
 ;
 ; go_to_state(STATE_MENU);
 ;
@@ -14900,9 +14905,9 @@ L1D54:	lda     _pad_all_new
 ; if (pad_all_new & PAD_A)
 ;
 	.dbg	line, "main.c", 1277
-L1D55:	lda     _pad_all_new
+L1D57:	lda     _pad_all_new
 	and     #$80
-	jeq     L1D6B
+	jeq     L1D6D
 ;
 ; cur_score = 0;
 ;
@@ -14926,17 +14931,17 @@ L1D55:	lda     _pad_all_new
 ; break;
 ;
 	.dbg	line, "main.c", 1287
-	jmp     L1D0F
+	jmp     L1D11
 ;
 ; if (pad_all_new & PAD_DOWN && test_song < 15)
 ;
 	.dbg	line, "main.c", 1296
-L1D56:	lda     _pad_all_new
+L1D58:	lda     _pad_all_new
 	and     #$04
-	beq     L1D5A
+	beq     L1D5C
 	lda     _test_song
 	cmp     #$0F
-	bcs     L1D5A
+	bcs     L1D5C
 ;
 ; ++test_song;
 ;
@@ -14946,12 +14951,12 @@ L1D56:	lda     _pad_all_new
 ; else if (pad_all_new & PAD_UP && test_song > 0)
 ;
 	.dbg	line, "main.c", 1301
-	jmp     L1D13
-L1D5A:	lda     _pad_all_new
+	jmp     L1D15
+L1D5C:	lda     _pad_all_new
 	and     #$08
-	beq     L1D5E
+	beq     L1D60
 	lda     _test_song
-	beq     L1D5E
+	beq     L1D60
 ;
 ; --test_song;
 ;
@@ -14961,21 +14966,21 @@ L1D5A:	lda     _pad_all_new
 ; display_song();
 ;
 	.dbg	line, "main.c", 1304
-L1D13:	jsr     _display_song
+L1D15:	jsr     _display_song
 ;
 ; if (pad_all_new & PAD_B)
 ;
 	.dbg	line, "main.c", 1307
-L1D5E:	lda     _pad_all_new
+L1D60:	lda     _pad_all_new
 	and     #$40
-	beq     L1D60
+	beq     L1D62
 ;
 ; if (test_song == test_song_active)
 ;
 	.dbg	line, "main.c", 1309
 	lda     _test_song_active
 	cmp     _test_song
-	bne     L1D5F
+	bne     L1D61
 ;
 ; test_song_active = 0xff;
 ;
@@ -14991,12 +14996,12 @@ L1D5E:	lda     _pad_all_new
 ; else
 ;
 	.dbg	line, "main.c", 1314
-	jmp     L1D60
+	jmp     L1D62
 ;
 ; test_song_active = test_song;
 ;
 	.dbg	line, "main.c", 1316
-L1D5F:	lda     _test_song
+L1D61:	lda     _test_song
 	sta     _test_song_active
 ;
 ; music_play(test_song);
@@ -15008,12 +15013,12 @@ L1D5F:	lda     _test_song
 ; if (pad_all_new & PAD_RIGHT && test_sound < 31)
 ;
 	.dbg	line, "main.c", 1325
-L1D60:	lda     _pad_all_new
+L1D62:	lda     _pad_all_new
 	and     #$01
-	beq     L1D64
+	beq     L1D66
 	lda     _test_sound
 	cmp     #$1F
-	bcs     L1D64
+	bcs     L1D66
 ;
 ; ++test_sound;
 ;
@@ -15023,12 +15028,12 @@ L1D60:	lda     _pad_all_new
 ; else if (pad_all_new & PAD_LEFT && test_sound > 0)
 ;
 	.dbg	line, "main.c", 1330
-	jmp     L1D14
-L1D64:	lda     _pad_all_new
+	jmp     L1D16
+L1D66:	lda     _pad_all_new
 	and     #$02
-	beq     L1D68
+	beq     L1D6A
 	lda     _test_sound
-	beq     L1D68
+	beq     L1D6A
 ;
 ; --test_sound;
 ;
@@ -15038,14 +15043,14 @@ L1D64:	lda     _pad_all_new
 ; display_sound();
 ;
 	.dbg	line, "main.c", 1333
-L1D14:	jsr     _display_sound
+L1D16:	jsr     _display_sound
 ;
 ; if (pad_all_new & PAD_A)
 ;
 	.dbg	line, "main.c", 1336
-L1D68:	lda     _pad_all_new
+L1D6A:	lda     _pad_all_new
 	and     #$80
-	beq     L1D69
+	beq     L1D6B
 ;
 ; sfx_play(test_sound, 0);
 ;
@@ -15058,24 +15063,24 @@ L1D68:	lda     _pad_all_new
 ; if (pad_all_new & PAD_SELECT || pad_all_new & PAD_START)
 ;
 	.dbg	line, "main.c", 1345
-L1D69:	lda     _pad_all_new
+L1D6B:	lda     _pad_all_new
 	and     #$20
-	bne     L1D6A
+	bne     L1D6C
 	lda     _pad_all_new
 	and     #$10
-	beq     L1D6B
+	beq     L1D6D
 ;
 ; go_to_state(STATE_MENU);
 ;
 	.dbg	line, "main.c", 1347
-L1D6A:	lda     #$02
-L1D0F:	jsr     _go_to_state
+L1D6C:	lda     #$02
+L1D11:	jsr     _go_to_state
 ;
 ; if (screen_shake_remaining > 0)
 ;
 	.dbg	line, "main.c", 1534
-L1D6B:	lda     _screen_shake_remaining
-	beq     L1D6D
+L1D6D:	lda     _screen_shake_remaining
+	beq     L1D6F
 ;
 ; --screen_shake_remaining;
 ;
@@ -15110,7 +15115,7 @@ L1D6B:	lda     _screen_shake_remaining
 ; scroll(0, scroll_y); // shift the bg down 1 pixel
 ;
 	.dbg	line, "main.c", 1541
-L1D6D:	jsr     push0
+L1D6F:	jsr     push0
 	lda     _scroll_y
 	ldx     _scroll_y+1
 	jsr     _scroll
