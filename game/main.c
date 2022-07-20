@@ -1994,8 +1994,10 @@ void movement(void)
 				{
 					++cur_block.y;
 					cur_score += 2;
-					is_last_rotate = 0;
+					
 				}
+				is_last_rotate = 0;
+				old_is_last_rotate = 0;
 				old_lock_delay_remaining = lock_delay_remaining;
 				lock_delay_remaining = 0;
 				display_score();
