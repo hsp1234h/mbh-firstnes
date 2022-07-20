@@ -1232,22 +1232,6 @@ void main(void)
 			}
 #endif // !VS_SYS_ENABLED
 
-#if DEBUG_ENABLED
-			// if (pad_all_new & PAD_START)
-			// {
-
-			// 	memcpy(temp_pal, palette_bg, sizeof(palette_bg));
-			// 	pal_id += 2;
-			// 	pal_id = pal_id % 20;
-			// 	temp_pal[1] = pal_changes[pal_id];
-			// 	temp_pal[2] = pal_changes[pal_id + 1];
-			// 	pal_bg(temp_pal);
-			// 	debug_display_number(pal_id >> 1, 0);
-
-			// 	//debug_copy_board_data_to_nt();
-			// 	//go_to_state(STATE_OVER);
-			// }
-#endif
 			//PROFILE_POKE(PROF_CLEAR);
 			break;
 		}
@@ -1840,7 +1824,7 @@ void draw_gameplay_sprites(unsigned char draw_cluster)
 void movement(void)
 {
 	static unsigned char hard_drop_performed, old_is_last_rotate, old_lock_delay_remaining;
-
+	
 	hit = 0;
 	temp_fall_frame_counter = 0;
 	old_x = 0;
@@ -1935,16 +1919,10 @@ void movement(void)
 		// {
 		old_x = cur_block.x;
 		cur_block.x += 1;
-		old_is_last_rotate = is_last_rotate;
 		is_last_rotate = 0;
 		old_lock_delay_remaining = lock_delay_remaining;
 		lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
 		
-		// }
-		// else
-		// {
-		// 	cur_block.x = BOARD_END_X_PX_BOARD;
-		// }
 	}
 	else if (((pad_all & PAD_LEFT) && horz_button_delay == 0) || pad_all_new & PAD_LEFT)
 	{
@@ -1954,17 +1932,9 @@ void movement(void)
 			// normal delay * 8
 			horz_button_delay <<= 1;
 		}
-		// handle here since x is unsigned.
-		// if (cur_block.x > 0)
-		// {
+		
 		old_x = cur_block.x;
-		cur_block.x -= 1; // note: wrap around
-						  // }
-						  // else
-						  // {
-						  // 	cur_block.x = 0;
-						  // }
-		old_is_last_rotate = is_last_rotate;
+		cur_block.x -= 1; 
 		is_last_rotate = 0;
 		old_lock_delay_remaining = lock_delay_remaining;
 		lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
@@ -1976,7 +1946,6 @@ void movement(void)
 	if (cur_block.x != old_x && is_cluster_colliding())
 	{
 		cur_block.x = old_x;
-		is_last_rotate = old_is_last_rotate;
 		lock_delay_remaining = old_lock_delay_remaining;
 		// This pains me, but I am NOT implementing this fix for the NES version to avoid
 		// complicating high scores ("which version did you get the score on!?").
@@ -2025,9 +1994,8 @@ void movement(void)
 				{
 					++cur_block.y;
 					cur_score += 2;
+					is_last_rotate = 0;
 				}
-				old_is_last_rotate = is_last_rotate;
-				is_last_rotate = 0;
 				old_lock_delay_remaining = lock_delay_remaining;
 				lock_delay_remaining = 0;
 				display_score();
@@ -2079,7 +2047,6 @@ void movement(void)
 			// fall every other frame.
 			fall_frame_counter = MIN(fall_frame_counter, 1);
 			cur_score += 1;
-			old_is_last_rotate = is_last_rotate;
 			is_last_rotate = 0;
 			old_lock_delay_remaining = lock_delay_remaining;
 			lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
@@ -2111,6 +2078,9 @@ void movement(void)
 
 	hit = 0;
 
+#if DEBUG_ENABLED
+	debug_display_number(is_last_rotate, 1);
+#endif
 	// Offset from the bottom.
 	if (is_cluster_colliding())
 	{
@@ -2129,10 +2099,10 @@ void movement(void)
 
 		// Move it above the collided tile.
 		cur_block.y -= 1;
+		is_last_rotate = old_is_last_rotate; //revert last move
 		if ((delay_lock_remaining == 0 || delay_lock_skip) && lock_delay_remaining == 0)
 		{
 			hit = 1;
-			is_last_rotate = old_is_last_rotate;
 			delay_lock_remaining = -1;
 			old_lock_delay_remaining = lock_delay_remaining;
 			lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
@@ -2369,6 +2339,7 @@ unsigned char is_cluster_colliding()
 	return 0;
 }
 
+
 #if GHOST_PIECE_ENABLED
 unsigned char find_ghost_delta_y()
 {
@@ -2453,10 +2424,6 @@ unsigned char find_ghost_delta_y()
 		}
 	}
 
-#if DEBUG_ENABLED
-	debug_display_number(lock_delay_remaining, 1);
-#endif
-
 	i = (cur_block.x + local_ix + x);
 	j = (cur_block.y + local_iy + y);
 	for (delta_y = 0; delta_y < (BOARD_END_Y_PX_BOARD - ((cur_block.y + local_iy + y) - 1)); ++delta_y)
@@ -2501,10 +2468,6 @@ unsigned char find_ghost_delta_y()
 
 	//return delta_y-1;
 }
-#endif
-
-#if HOLD_PIECE_ENABLED
-
 #endif
 
 void spawn_new_cluster()
