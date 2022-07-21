@@ -1823,8 +1823,9 @@ void draw_gameplay_sprites(unsigned char draw_cluster)
 
 void movement(void)
 {
-	static unsigned char hard_drop_performed, old_is_last_rotate, old_lock_delay_remaining;
+	static unsigned char hard_drop_performed, old_is_last_rotate, old_srs_lock_delay_remaining, srs_lock_delay_fall_rate;
 	
+	srs_lock_delay_fall_rate = MAX(fall_rate,15);
 	hit = 0;
 	temp_fall_frame_counter = 0;
 	old_x = 0;
@@ -1891,14 +1892,14 @@ void movement(void)
 	if (pad_all_new & PAD_A)
 	{
 		rotate_cur_cluster(1);
-		old_lock_delay_remaining = lock_delay_remaining;
-		lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
+		old_srs_lock_delay_remaining = lock_delay_remaining;
+		lock_delay_remaining = srs_lock_delay_fall_rate;
 	}
 	else if (pad_all_new & PAD_B)
 	{
 		rotate_cur_cluster(-1);
-		old_lock_delay_remaining = lock_delay_remaining;
-		lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
+		old_srs_lock_delay_remaining = lock_delay_remaining;
+		lock_delay_remaining = srs_lock_delay_fall_rate;
 	}
 
 	if (horz_button_delay > 0)
@@ -1920,8 +1921,8 @@ void movement(void)
 		old_x = cur_block.x;
 		cur_block.x += 1;
 		is_last_rotate = 0;
-		old_lock_delay_remaining = lock_delay_remaining;
-		lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
+		old_srs_lock_delay_remaining = lock_delay_remaining;
+		lock_delay_remaining = srs_lock_delay_fall_rate;
 		
 	}
 	else if (((pad_all & PAD_LEFT) && horz_button_delay == 0) || pad_all_new & PAD_LEFT)
@@ -1936,8 +1937,8 @@ void movement(void)
 		old_x = cur_block.x;
 		cur_block.x -= 1; 
 		is_last_rotate = 0;
-		old_lock_delay_remaining = lock_delay_remaining;
-		lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
+		old_srs_lock_delay_remaining = lock_delay_remaining;
+		lock_delay_remaining = srs_lock_delay_fall_rate;
 	}
 
 	// Only check for collision if we actually moved horz.
@@ -1946,7 +1947,7 @@ void movement(void)
 	if (cur_block.x != old_x && is_cluster_colliding())
 	{
 		cur_block.x = old_x;
-		lock_delay_remaining = old_lock_delay_remaining;
+		lock_delay_remaining = old_srs_lock_delay_remaining;
 		// This pains me, but I am NOT implementing this fix for the NES version to avoid
 		// complicating high scores ("which version did you get the score on!?").
 #if VS_SYS_ENABLED
@@ -1998,7 +1999,7 @@ void movement(void)
 				}
 				is_last_rotate = 0;
 				old_is_last_rotate = 0;
-				old_lock_delay_remaining = lock_delay_remaining;
+				old_srs_lock_delay_remaining = 0;
 				lock_delay_remaining = 0;
 				display_score();
 				// No delay lock on hard drops.
@@ -2048,12 +2049,9 @@ void movement(void)
 		{
 			// fall every other frame.
 			fall_frame_counter = MIN(fall_frame_counter, 1);
-			cur_score += 1;
-			is_last_rotate = 0;
-			old_is_last_rotate = 0;
-			old_lock_delay_remaining = lock_delay_remaining;
-			lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
-			//display_score();
+
+			old_srs_lock_delay_remaining = lock_delay_remaining;
+			lock_delay_remaining = srs_lock_delay_fall_rate;
 		}
 
 		if (fall_frame_counter == 0)
@@ -2062,7 +2060,7 @@ void movement(void)
 			// NOTE: We don't do this for Hard Drops, allowing a sort of "boosted start"
 			//		 if the player wants to try a place a few pieces before they start falling.
 			start_delay_remaining = 0;
-
+			cur_score += 1;
 			cur_block.y += 1;
 			old_is_last_rotate = is_last_rotate;
 			is_last_rotate = 0;
@@ -2107,8 +2105,8 @@ void movement(void)
 		{
 			hit = 1;
 			delay_lock_remaining = -1;
-			old_lock_delay_remaining = lock_delay_remaining;
-			lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
+			old_srs_lock_delay_remaining = lock_delay_remaining;
+			lock_delay_remaining = srs_lock_delay_fall_rate;
 		}
 	}
 	else
@@ -2265,7 +2263,7 @@ void put_cur_cluster()
 		//PROFILE_POKE(0x3f); //red
 		// hide the sprite while we work.
 		cur_block.y = 255;
-		//lock_delay_remaining = fall_rates_per_level[MIN(cur_level, sizeof(fall_rates_per_level))];
+		//lock_delay_remaining = srs_lock_delay_fall_rate;
 		// We want to hid the sprite that just landed.
 		// TODO: Shouldn't this only be if we clear a line?
 		oam_set(0);
