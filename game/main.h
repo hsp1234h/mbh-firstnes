@@ -140,7 +140,7 @@ unsigned char tick_count;
 unsigned int tick_count_large;
 unsigned int ticks_in_state_large;
 unsigned char hit_reaction_remaining;
-unsigned char lock_delay_remaining;
+unsigned char srs_lock_delay_remaining;
 unsigned int attack_queue_ticks_remaining;
 const unsigned int attack_delay = 600;
 unsigned char pad_all;

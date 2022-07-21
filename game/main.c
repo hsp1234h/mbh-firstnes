@@ -1179,9 +1179,9 @@ void main(void)
 			draw_gameplay_sprites(1);
 
 			//PROFILE_POKE(PROF_W);
-			if (lock_delay_remaining != 0)
+			if (srs_lock_delay_remaining != 0)
 			{
-				--lock_delay_remaining;
+				--srs_lock_delay_remaining;
 			}
 			if (attack_style == ATTACK_ON_TIME && attack_queue_ticks_remaining != 0)
 			{
@@ -1892,14 +1892,14 @@ void movement(void)
 	if (pad_all_new & PAD_A)
 	{
 		rotate_cur_cluster(1);
-		old_srs_lock_delay_remaining = lock_delay_remaining;
-		lock_delay_remaining = srs_lock_delay_fall_rate;
+		old_srs_lock_delay_remaining = srs_lock_delay_remaining;
+		srs_lock_delay_remaining = srs_lock_delay_fall_rate;
 	}
 	else if (pad_all_new & PAD_B)
 	{
 		rotate_cur_cluster(-1);
-		old_srs_lock_delay_remaining = lock_delay_remaining;
-		lock_delay_remaining = srs_lock_delay_fall_rate;
+		old_srs_lock_delay_remaining = srs_lock_delay_remaining;
+		srs_lock_delay_remaining = srs_lock_delay_fall_rate;
 	}
 
 	if (horz_button_delay > 0)
@@ -1921,8 +1921,8 @@ void movement(void)
 		old_x = cur_block.x;
 		cur_block.x += 1;
 		is_last_rotate = 0;
-		old_srs_lock_delay_remaining = lock_delay_remaining;
-		lock_delay_remaining = srs_lock_delay_fall_rate;
+		old_srs_lock_delay_remaining = srs_lock_delay_remaining;
+		srs_lock_delay_remaining = srs_lock_delay_fall_rate;
 		
 	}
 	else if (((pad_all & PAD_LEFT) && horz_button_delay == 0) || pad_all_new & PAD_LEFT)
@@ -1937,8 +1937,8 @@ void movement(void)
 		old_x = cur_block.x;
 		cur_block.x -= 1; 
 		is_last_rotate = 0;
-		old_srs_lock_delay_remaining = lock_delay_remaining;
-		lock_delay_remaining = srs_lock_delay_fall_rate;
+		old_srs_lock_delay_remaining = srs_lock_delay_remaining;
+		srs_lock_delay_remaining = srs_lock_delay_fall_rate;
 	}
 
 	// Only check for collision if we actually moved horz.
@@ -1947,7 +1947,7 @@ void movement(void)
 	if (cur_block.x != old_x && is_cluster_colliding())
 	{
 		cur_block.x = old_x;
-		lock_delay_remaining = old_srs_lock_delay_remaining;
+		srs_lock_delay_remaining = old_srs_lock_delay_remaining;
 		// This pains me, but I am NOT implementing this fix for the NES version to avoid
 		// complicating high scores ("which version did you get the score on!?").
 #if VS_SYS_ENABLED
@@ -2000,7 +2000,7 @@ void movement(void)
 				is_last_rotate = 0;
 				old_is_last_rotate = 0;
 				old_srs_lock_delay_remaining = 0;
-				lock_delay_remaining = 0;
+				srs_lock_delay_remaining = 0;
 				display_score();
 				// No delay lock on hard drops.
 				delay_lock_skip = 1;
@@ -2050,8 +2050,8 @@ void movement(void)
 			// fall every other frame.
 			fall_frame_counter = MIN(fall_frame_counter, 1);
 
-			old_srs_lock_delay_remaining = lock_delay_remaining;
-			lock_delay_remaining = srs_lock_delay_fall_rate;
+			old_srs_lock_delay_remaining = srs_lock_delay_remaining;
+			srs_lock_delay_remaining = srs_lock_delay_fall_rate;
 		}
 
 		if (fall_frame_counter == 0)
@@ -2101,12 +2101,12 @@ void movement(void)
 		// Move it above the collided tile.
 		cur_block.y -= 1;
 		is_last_rotate = old_is_last_rotate; //revert last move
-		if ((delay_lock_remaining == 0 || delay_lock_skip) && lock_delay_remaining == 0)
+		if ((delay_lock_remaining == 0 || delay_lock_skip) && srs_lock_delay_remaining == 0)
 		{
 			hit = 1;
 			delay_lock_remaining = -1;
-			old_srs_lock_delay_remaining = lock_delay_remaining;
-			lock_delay_remaining = srs_lock_delay_fall_rate;
+			old_srs_lock_delay_remaining = srs_lock_delay_remaining;
+			srs_lock_delay_remaining = srs_lock_delay_fall_rate;
 		}
 	}
 	else
@@ -2125,7 +2125,7 @@ void movement(void)
 		display_combo();
 	}
 	//PROFILE_POKE(0x1e); //none
-	//lock_delay_remaining--;
+	//srs_lock_delay_remaining--;
 }
 
 unsigned char check_tspin()
@@ -2263,7 +2263,7 @@ void put_cur_cluster()
 		//PROFILE_POKE(0x3f); //red
 		// hide the sprite while we work.
 		cur_block.y = 255;
-		//lock_delay_remaining = srs_lock_delay_fall_rate;
+		//srs_lock_delay_remaining = srs_lock_delay_fall_rate;
 		// We want to hid the sprite that just landed.
 		// TODO: Shouldn't this only be if we clear a line?
 		oam_set(0);

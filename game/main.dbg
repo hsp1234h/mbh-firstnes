@@ -95,12 +95,12 @@ file	id=1,name="..\asminc/zeropage.inc",size=747,mtime=0x62D9DAD9,mod=0
 file	id=2,name="LIB/neslib.s",size=29631,mtime=0x62D9DAD9,mod=0
 file	id=3,name="LIB/nesdoug.s",size=12431,mtime=0x62D9DAD9,mod=0
 file	id=4,name="MUSIC/famitone2.s",size=28839,mtime=0x62D9DAD9,mod=0
-file	id=5,name="MUSIC/songs.s",size=60926,mtime=0x62D9E2EE,mod=0
-file	id=6,name="MUSIC/sounds.s",size=12813,mtime=0x62D9E2EE,mod=0
+file	id=5,name="MUSIC/songs.s",size=60926,mtime=0x62D9E50C,mod=0
+file	id=6,name="MUSIC/sounds.s",size=12813,mtime=0x62D9E50C,mod=0
 file	id=7,name="chrrom.chr",size=8192,mtime=0x62D9DAD9,mod=0
-file	id=8,name="main.s",size=248822,mtime=0x62D9E2EF,mod=1
+file	id=8,name="main.s",size=248934,mtime=0x62D9E50D,mod=1
 file	id=9,name="..\asminc/longbranch.mac",size=2720,mtime=0x62D9DAD9,mod=1
-file	id=10,name="main.c",size=108268,mtime=0x62D9E2E9,mod=1
+file	id=10,name="main.c",size=108344,mtime=0x62D9E507,mod=1
 file	id=11,name="LIB/neslib.h",size=9361,mtime=0x62D9DAD9,mod=1
 file	id=12,name="LIB/nesdoug.h",size=6862,mtime=0x62D9DAD9,mod=1
 file	id=13,name="BG/game_area.h",size=4059,mtime=0x62D9DAD9,mod=1
@@ -110,7 +110,7 @@ file	id=16,name="BG/options_screen.h",size=2359,mtime=0x62D9DAD9,mod=1
 file	id=17,name="BG/sound_screen.h",size=1418,mtime=0x62D9DAD9,mod=1
 file	id=18,name="BG/ty_screen.h",size=1872,mtime=0x62D9DAD9,mod=1
 file	id=19,name="../include/stdlib.h",size=6147,mtime=0x62D9DADA,mod=1
-file	id=20,name="main.h",size=27485,mtime=0x62D9DADA,mod=1
+file	id=20,name="main.h",size=27489,mtime=0x62D9E503,mod=1
 file	id=21,name="/home/travis/build/cc65/cc65/asminc/cpu.mac",size=843,mtime=0x5ED0C156,mod=2+4+15+18+23+24+26+35+37+45
 file	id=22,name="/home/travis/build/cc65/cc65/asminc/generic.mac",size=956,mtime=0x5ED0C156,mod=39
 file	id=23,name="/home/travis/build/cc65/cc65/asminc/zeropage.inc",size=721,mtime=0x5ED0C156,mod=49
@@ -28742,7 +28742,7 @@ sym	id=888,name="_pad_all_new",addrsize=zeropage,scope=0,def=10850,ref=10360+848
 sym	id=889,name="_pad_all",addrsize=zeropage,scope=0,def=8354,ref=11249+14227+8903+8784+8687+13181+14861+8459+9897+13220+7306+6990+9013+13785+13834+15482,val=0x3A,seg=4,type=lab
 sym	id=890,name="_attack_delay",addrsize=absolute,scope=0,def=12511,ref=13885+6047+12526+13948+6265+8399+9271,val=0xFC37,seg=1,type=lab
 sym	id=891,name="_attack_queue_ticks_remaining",addrsize=zeropage,scope=0,def=8403,ref=9519+10896+11021+7071+14589+6031+11168+7863+11042+10983+12332+12925+7137+11688+9838+8560+5886+7366,val=0x38,seg=4,type=lab
-sym	id=892,name="_lock_delay_remaining",addrsize=zeropage,scope=0,def=11956,ref=12820+14474+11918+14509+10354+10287+8018+16127+10936+8585+10528+11341+6260+14938,val=0x37,seg=4,type=lab
+sym	id=892,name="_srs_lock_delay_remaining",addrsize=zeropage,scope=0,def=11956,ref=12820+14474+11918+14509+10354+10287+8018+16127+10936+8585+10528+11341+6260+14938,val=0x37,seg=4,type=lab
 sym	id=893,name="_hit_reaction_remaining",addrsize=zeropage,scope=0,def=14168,ref=15091+10930+15588+9003+10744+6970,val=0x36,seg=4,type=lab
 sym	id=894,name="_ticks_in_state_large",addrsize=zeropage,scope=0,def=16208,ref=12181+11984+10787+10629+9824,val=0x34,seg=4,type=lab
 sym	id=895,name="_tick_count_large",addrsize=zeropage,scope=0,def=16118,ref=10741+11427+5729+12965+14422+13962+15015+7351+11298,val=0x32,seg=4,type=lab

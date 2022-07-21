@@ -10,7 +10,7 @@
 	.importzp	sp, sreg, regsave, regbank
 	.importzp	tmp1, tmp2, tmp3, tmp4, ptr1, ptr2, ptr3, ptr4
 	.macpack	longbranch
-	.dbg		file, "main.c", 108268, 1658446569
+	.dbg		file, "main.c", 108344, 1658447111
 	.dbg		file, "LIB/neslib.h", 9361, 1658444505
 	.dbg		file, "LIB/nesdoug.h", 6862, 1658444505
 	.dbg		file, "BG/game_area.h", 4059, 1658444505
@@ -20,7 +20,7 @@
 	.dbg		file, "BG/sound_screen.h", 1418, 1658444505
 	.dbg		file, "BG/ty_screen.h", 1872, 1658444505
 	.dbg		file, "../include/stdlib.h", 6147, 1658444506
-	.dbg		file, "main.h", 27485, 1658444506
+	.dbg		file, "main.h", 27489, 1658447107
 	.forceimport	__STARTUP__
 	.dbg		sym, "pal_bg", "00", extern, "_pal_bg"
 	.dbg		sym, "pal_spr", "00", extern, "_pal_spr"
@@ -94,7 +94,7 @@
 	.export		_tick_count_large
 	.export		_ticks_in_state_large
 	.export		_hit_reaction_remaining
-	.export		_lock_delay_remaining
+	.export		_srs_lock_delay_remaining
 	.export		_attack_queue_ticks_remaining
 	.export		_attack_delay
 	.export		_pad_all
@@ -3572,7 +3572,7 @@ _ticks_in_state_large:
 	.res	2,$00
 _hit_reaction_remaining:
 	.res	1,$00
-_lock_delay_remaining:
+_srs_lock_delay_remaining:
 	.res	1,$00
 _attack_queue_ticks_remaining:
 	.res	2,$00
@@ -5870,17 +5870,17 @@ L1BCB:	lda     _pad_all_new
 	lda     #$FF
 L1C08:	jsr     _rotate_cur_cluster
 ;
-; old_srs_lock_delay_remaining = lock_delay_remaining;
+; old_srs_lock_delay_remaining = srs_lock_delay_remaining;
 ;
 	.dbg	line, "main.c", 1901
-	lda     _lock_delay_remaining
+	lda     _srs_lock_delay_remaining
 	sta     L100A
 ;
-; lock_delay_remaining = srs_lock_delay_fall_rate;
+; srs_lock_delay_remaining = srs_lock_delay_fall_rate;
 ;
 	.dbg	line, "main.c", 1902
 	lda     L100B
-	sta     _lock_delay_remaining
+	sta     _srs_lock_delay_remaining
 ;
 ; if (horz_button_delay > 0)
 ;
@@ -5992,17 +5992,17 @@ L1BDE:	lda     _cur_block
 L1C0A:	lda     #$00
 	sta     _is_last_rotate
 ;
-; old_srs_lock_delay_remaining = lock_delay_remaining;
+; old_srs_lock_delay_remaining = srs_lock_delay_remaining;
 ;
 	.dbg	line, "main.c", 1940
-	lda     _lock_delay_remaining
+	lda     _srs_lock_delay_remaining
 	sta     L100A
 ;
-; lock_delay_remaining = srs_lock_delay_fall_rate;
+; srs_lock_delay_remaining = srs_lock_delay_fall_rate;
 ;
 	.dbg	line, "main.c", 1941
 	lda     L100B
-	sta     _lock_delay_remaining
+	sta     _srs_lock_delay_remaining
 ;
 ; if (cur_block.x != old_x && is_cluster_colliding())
 ;
@@ -6020,11 +6020,11 @@ L1BDF:	lda     _old_x
 	lda     _old_x
 	sta     _cur_block
 ;
-; lock_delay_remaining = old_srs_lock_delay_remaining;
+; srs_lock_delay_remaining = old_srs_lock_delay_remaining;
 ;
 	.dbg	line, "main.c", 1950
 	lda     L100A
-	sta     _lock_delay_remaining
+	sta     _srs_lock_delay_remaining
 ;
 ; temp_fall_frame_counter = fall_frame_counter;
 ;
@@ -6131,10 +6131,10 @@ L1095:	jsr     _is_cluster_colliding
 	.dbg	line, "main.c", 2002
 	sta     L100A
 ;
-; lock_delay_remaining = 0;
+; srs_lock_delay_remaining = 0;
 ;
 	.dbg	line, "main.c", 2003
-	sta     _lock_delay_remaining
+	sta     _srs_lock_delay_remaining
 ;
 ; display_score();
 ;
@@ -6241,17 +6241,17 @@ L1BF4:	lda     _pad_all
 L1BF8:	lda     #$01
 L1BF9:	sta     _fall_frame_counter
 ;
-; old_srs_lock_delay_remaining = lock_delay_remaining;
+; old_srs_lock_delay_remaining = srs_lock_delay_remaining;
 ;
 	.dbg	line, "main.c", 2053
-	lda     _lock_delay_remaining
+	lda     _srs_lock_delay_remaining
 	sta     L100A
 ;
-; lock_delay_remaining = srs_lock_delay_fall_rate;
+; srs_lock_delay_remaining = srs_lock_delay_fall_rate;
 ;
 	.dbg	line, "main.c", 2054
 	lda     L100B
-	sta     _lock_delay_remaining
+	sta     _srs_lock_delay_remaining
 ;
 ; if (fall_frame_counter == 0)
 ;
@@ -6354,14 +6354,14 @@ L10EF:	dec     _delay_lock_remaining
 	lda     L1009
 	sta     _is_last_rotate
 ;
-; if ((delay_lock_remaining == 0 || delay_lock_skip) && lock_delay_remaining == 0)
+; if ((delay_lock_remaining == 0 || delay_lock_skip) && srs_lock_delay_remaining == 0)
 ;
 	.dbg	line, "main.c", 2104
 	lda     _delay_lock_remaining
 	beq     L10FD
 	lda     _delay_lock_skip
 	beq     L110A
-L10FD:	lda     _lock_delay_remaining
+L10FD:	lda     _srs_lock_delay_remaining
 	bne     L110A
 ;
 ; hit = 1;
@@ -6376,17 +6376,17 @@ L10FD:	lda     _lock_delay_remaining
 	lda     #$FF
 	sta     _delay_lock_remaining
 ;
-; old_srs_lock_delay_remaining = lock_delay_remaining;
+; old_srs_lock_delay_remaining = srs_lock_delay_remaining;
 ;
 	.dbg	line, "main.c", 2108
-	lda     _lock_delay_remaining
+	lda     _srs_lock_delay_remaining
 	sta     L100A
 ;
-; lock_delay_remaining = srs_lock_delay_fall_rate;
+; srs_lock_delay_remaining = srs_lock_delay_fall_rate;
 ;
 	.dbg	line, "main.c", 2109
 	lda     L100B
-	sta     _lock_delay_remaining
+	sta     _srs_lock_delay_remaining
 ;
 ; else
 ;
@@ -14625,16 +14625,16 @@ L0E66:	jsr     _movement
 L0E74:	lda     #$01
 	jsr     _draw_gameplay_sprites
 ;
-; if (lock_delay_remaining != 0)
+; if (srs_lock_delay_remaining != 0)
 ;
 	.dbg	line, "main.c", 1182
-	lda     _lock_delay_remaining
+	lda     _srs_lock_delay_remaining
 	beq     L1D01
 ;
-; --lock_delay_remaining;
+; --srs_lock_delay_remaining;
 ;
 	.dbg	line, "main.c", 1184
-	dec     _lock_delay_remaining
+	dec     _srs_lock_delay_remaining
 ;
 ; if (attack_style == ATTACK_ON_TIME && attack_queue_ticks_remaining != 0)
 ;

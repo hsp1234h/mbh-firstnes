@@ -164,7 +164,6 @@ al 0000B2 ._local_row_status
 al 0000AB ._local_start_x
 al 0000AC ._local_start_y
 al 0000AF ._local_t
-al 000037 ._lock_delay_remaining
 al 00BB3E ._main
 al 0000C1 ._mask
 al 0000A7 ._max_y
@@ -260,6 +259,7 @@ al 009EAD ._spawn_new_cluster
 al 0000BC ._spawn_queued
 al 00840E ._split
 al 00C544 ._srand
+al 000037 ._srs_lock_delay_remaining
 al 00FCBE ._srs_rotate_lookup
 al 000329 ._staging_cluster_id
 al 00032A ._staging_cluster_rot
@@ -1086,7 +1086,7 @@ al 00003B ._pad_all_new
 al 00003A ._pad_all
 al 00FC37 ._attack_delay
 al 000038 ._attack_queue_ticks_remaining
-al 000037 ._lock_delay_remaining
+al 000037 ._srs_lock_delay_remaining
 al 000036 ._hit_reaction_remaining
 al 000034 ._ticks_in_state_large
 al 000032 ._tick_count_large
