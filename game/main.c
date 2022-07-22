@@ -1825,7 +1825,7 @@ void movement(void)
 {
 	static unsigned char hard_drop_performed, old_is_last_rotate, old_srs_lock_delay_remaining, srs_lock_delay_fall_rate;
 	
-	srs_lock_delay_fall_rate = MAX(fall_rate,15);
+	srs_lock_delay_fall_rate = MAX(fall_rate,DELAY_LOCK_LEN);
 	hit = 0;
 	temp_fall_frame_counter = 0;
 	old_x = 0;
@@ -2050,8 +2050,10 @@ void movement(void)
 			// fall every other frame.
 			fall_frame_counter = MIN(fall_frame_counter, 1);
 
-			old_srs_lock_delay_remaining = srs_lock_delay_remaining;
-			srs_lock_delay_remaining = srs_lock_delay_fall_rate;
+			if(fall_rate > DELAY_LOCK_LEN || fall_frame_counter > 1){
+				old_srs_lock_delay_remaining = srs_lock_delay_remaining;
+				srs_lock_delay_remaining = srs_lock_delay_fall_rate;
+			}
 		}
 
 		if (fall_frame_counter == 0)
@@ -2080,7 +2082,7 @@ void movement(void)
 	hit = 0;
 
 #if DEBUG_ENABLED
-	debug_display_number(is_last_rotate, 1);
+	debug_display_number(srs_lock_delay_remaining, 1);
 #endif
 	// Offset from the bottom.
 	if (is_cluster_colliding())
