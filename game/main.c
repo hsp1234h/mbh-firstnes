@@ -2033,6 +2033,12 @@ void movement(void)
 		// and then dropping again because it happens to be
 		// and then dropping again because it happens to be
 		// the natural fall frame.
+		if (pad_all_new & PAD_DOWN)
+		{
+			old_srs_lock_delay_remaining = srs_lock_delay_remaining;
+			srs_lock_delay_remaining = srs_lock_delay_fall_rate;
+		}
+
 		if (pad_all_new & PAD_DOWN || delay_lock_remaining != -1)
 		{
 			if (pad_all_new & PAD_DOWN)
@@ -2049,11 +2055,6 @@ void movement(void)
 		{
 			// fall every other frame.
 			fall_frame_counter = MIN(fall_frame_counter, 1);
-
-			if(fall_rate > DELAY_LOCK_LEN || fall_frame_counter > 1){
-				old_srs_lock_delay_remaining = srs_lock_delay_remaining;
-				srs_lock_delay_remaining = srs_lock_delay_fall_rate;
-			}
 		}
 
 		if (fall_frame_counter == 0)
