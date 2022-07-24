@@ -1892,14 +1892,18 @@ void movement(void)
 	if (pad_all_new & PAD_A)
 	{
 		rotate_cur_cluster(1);
-		old_srs_lock_delay_remaining = srs_lock_delay_remaining;
-		srs_lock_delay_remaining = srs_lock_delay_fall_rate;
+		if(is_last_rotate == 1){
+			old_srs_lock_delay_remaining = srs_lock_delay_remaining;
+			srs_lock_delay_remaining = srs_lock_delay_fall_rate;
+		}
 	}
 	else if (pad_all_new & PAD_B)
 	{
 		rotate_cur_cluster(-1);
-		old_srs_lock_delay_remaining = srs_lock_delay_remaining;
-		srs_lock_delay_remaining = srs_lock_delay_fall_rate;
+		if(is_last_rotate == 1){
+			old_srs_lock_delay_remaining = srs_lock_delay_remaining;
+			srs_lock_delay_remaining = srs_lock_delay_fall_rate;
+		}
 	}
 
 	if (horz_button_delay > 0)
